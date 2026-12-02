@@ -404,7 +404,7 @@ All source is under `src/main/java/org/jvmxray/`. One Maven module produces both
 | `platform.shared.bin` | CLI tools: `SchemaManager`, `EventPromoterCli`, `VersionTool`, `GuidGenerator`. |
 | `platform.shared.test` | `TurtleTestExecutor`, which launches the Turtle program under the agent for integration tests. |
 
-Tests: `src/test/java/org/jvmxray/shared/integration/TurtleTest.java` (Failsafe entry point) and `turtle/TurtleIntegrationTest.java` (the workload).
+Tests are under `src/test/java/org/jvmxray/shared/integration/`: `TurtleTest.java` (Failsafe entry point) and `turtle/TurtleIntegrationTest.java` (the workload).
 
 ## Important classes
 
@@ -935,7 +935,13 @@ public class MyInterceptor {
 }
 ```
 
-4. Register it: `jvmxray.sensor.myprocess=com.example.MyProcessSensor` in `agent.properties`. Its events go to the nearest configured ancestor logger of its namespace (`org.jvmxray.events` in the examples above); add a `<logger name="org.jvmxray.events.custom">` to route them separately.
+4. Register it in `agent.properties`:
+
+   ```properties
+   jvmxray.sensor.myprocess=com.example.MyProcessSensor
+   ```
+
+   Its events go to the nearest configured ancestor logger of its namespace (`org.jvmxray.events` in the examples above); add a `<logger name="org.jvmxray.events.custom">` to route them separately.
 5. Put the classes where the agent's classloader finds them: inside the agent JAR (add them to this project), or on the JVM classpath, since the agent's `URLClassLoader` delegates to the system classloader. `inject()` reads their bytecode through that loader. The example above, compiled with `javac -cp target/jvmxray-0.0.1-agent.jar` and loaded from `-cp`, produced `org.jvmxray.events.custom.process` events with `caller` and `trace_id` filled in.
 
 Rules that keep the target application safe:
