@@ -1,0 +1,32 @@
+@startuml
+interface Sensor {
+  +getIdentity() : String
+  +getDisplayName() : String
+  +initialize(AgentProperties, String agentArgs, Instrumentation)
+  +shutdown()
+}
+interface InjectableSensor {
+  +inject() : Class<?>[]
+  +configure() : Transform[]
+}
+abstract class AbstractSensor {
+  #AbstractSensor(String propertySuffix)
+  +{static} executeSafely(BooleanSupplier) : boolean
+}
+class Transform {
+  +Transform(Class<?> target, Class<?> interceptor, MethodSpec...)
+}
+class MethodSpec {
+  +MethodSpec(String methodName, Class<?>... parameterTypes)
+}
+class MonitorSensor
+class ProcessSensor
+
+Sensor <|-- InjectableSensor
+Sensor <|.. AbstractSensor
+AbstractSensor <|-- MonitorSensor : standalone
+AbstractSensor <|-- ProcessSensor : injectable
+InjectableSensor <|.. ProcessSensor
+InjectableSensor ..> Transform : configure() returns
+Transform o-- MethodSpec
+@enduml

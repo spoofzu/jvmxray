@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 0
+skinparam maxMessageSize 85
+autonumber 11
+participant "JVM" as JVM
+participant "Agent\nBootstrap" as BS
+participant "jvmxray\nagent" as AG
+participant "SensorUtils" as SU
+participant "Sensors" as S
+participant "Byte Buddy\nAgentBuilder" as BB
+AG -> AG : ModuleOpener\n.openModulesForAgent(inst)
+AG -> SU : loadSensors(properties, "jvmxray.sensor.")
+SU -> S : Class.forName(fqcn)\n.getDeclaredConstructor(String)\n.newInstance(suffix)
+AG -> AG : drop every sensor whose getIdentity() is duplicated
+AG -> S : initialize(properties, agentArgs, inst)
+AG -> S : inject() on each InjectableSensor
+AG -> SU : injectClasses(union of inject() results) into bootstrap loader
+AG -> S : configure() returns Transform[]
+AG -> BB : type(is(target))\n.transform(Advice.to(interceptor)\n.on(named + takesArguments))
+BB -> JVM : installOn(inst) with REDEFINITION (already-loaded classes are redefined too)
+AG -> JVM : addShutdownHook(\njvmxrayagent::shutdown)
+BS --> JVM : premain returns, application main() runs
+@enduml

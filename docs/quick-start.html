@@ -1,0 +1,278 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>/* Otto document base: palette and typography every style builds on, from Otto the Otter's brand
+   kit (docs/brand), Otto Wood (light): walnut ink #3E362E, brown #865D36, tan #AC8968, wood tint
+   #F4E9DC, the kit's blue #32576C for links. dark.css lays Otto Cosmic over it. */
+@page { size: letter; margin: 0.9in 0.85in 0.9in 0.85in;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: 'Otto Sans', sans-serif;
+    font-size: 8.5pt; color: #93785B; } }
+@page :first { @bottom-center { content: none; } }
+/* end of page rules */
+body.otto-doc { font-family: 'Otto Sans', 'Otto Unicode', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 10.5pt; line-height: 1.5; color: #3E362E; margin: 0; }
+@media screen { html { background: #F4E9DC; } body.otto-doc { max-width: 46em; margin: 2.5em auto; padding: 0 1.2em; font-size: 16px; } }
+.otto-doc h1, .otto-doc h2, .otto-doc h3, .otto-doc h4, .otto-doc h5, .otto-doc h6 { color: #865D36;
+  line-height: 1.25; page-break-after: avoid; }
+.otto-doc h1 { font-size: 22pt; margin: 0 0 12pt; }
+.otto-doc h2 { font-size: 15.5pt; margin: 20pt 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #E2D3C1; }
+.otto-doc h3 { font-size: 12.5pt; margin: 15pt 0 6pt; }
+.otto-doc h4, .otto-doc h5, .otto-doc h6 { font-size: 10.5pt; margin: 12pt 0 4pt; }
+.otto-doc p, .otto-doc ul, .otto-doc ol, .otto-doc dl, .otto-doc table, .otto-doc pre, .otto-doc blockquote { margin: 0 0 9pt; }
+.otto-doc li { margin-bottom: 2pt; }
+.otto-doc a { color: #32576C; text-decoration: none; }
+.otto-doc strong { color: #3E362E; }
+.otto-doc code { font-family: 'Otto Mono', 'Otto Unicode', Menlo, Consolas, monospace; font-size: 88%;
+  background: #F4E9DC; color: #865D36; padding: 0 2pt; border-radius: 3px; }
+.otto-doc pre { font-family: 'Otto Mono', 'Otto Unicode', Menlo, Consolas, monospace; font-size: 8.5pt;
+  line-height: 1.4; background: #FAF4EC; border: 1px solid #E2D3C1; border-left: 3pt solid #865D36;
+  border-radius: 3px; padding: 7pt 9pt; white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; }
+.otto-doc pre code { background: none; color: inherit; padding: 0; font-size: 100%; }
+.otto-doc pre.otto-plain { background: none; border: none; padding: 0; font-size: 9.5pt; }
+.otto-doc table { border-collapse: collapse; width: 100%; font-size: 9.5pt; page-break-inside: avoid; }
+.otto-doc th, .otto-doc td { border: 1px solid #E2D3C1; padding: 4pt 7pt; vertical-align: top; text-align: left; }
+.otto-doc th { background: #865D36; color: #ffffff; font-weight: bold; }
+.otto-doc tr:nth-child(even) td { background: #FAF4EC; }
+.otto-doc blockquote { padding: 4pt 10pt; border-left: 3pt solid #AC8968; background: #F8EFE4; color: #5C5043; }
+.otto-doc blockquote p:last-child { margin-bottom: 0; }
+.otto-doc img { display: block; max-width: 100%; margin: 8pt auto; page-break-inside: avoid; }
+/* SP179: drawn diagrams and charts (inline SVG in HTML), and their captions */
+.otto-doc .otto-figure { margin-top: 12pt; }
+.otto-doc .otto-figure svg { display: block; max-width: 100%; height: auto; margin: 8pt auto; }
+.otto-doc .otto-caption { text-align: center; font-size: 0.9em; margin-top: -2pt; }
+.otto-doc hr { border: none; border-top: 1.5pt solid #E2D3C1; margin: 14pt 0; }
+.otto-doc .otto-meta { color: #6F6051; font-size: 9.5pt; margin-bottom: 14pt; }
+
+/* technical: reference and architecture documents (the default). */
+.otto-doc h1 { border-bottom: 2.5pt solid #865D36; padding-bottom: 5pt; }
+
+/* SP180/SP181: Otto Cosmic, the dark theme (the default), over any style: slate page, moon-gray
+   text, the otter's moon gray for headings and rules, ocean blue for panels, the kit's pastel
+   blue for links and sand for highlights (docs/brand, dark). */
+@page { background-color: #212A31;
+  @bottom-center { color: #8DA4AA; } @top-center { color: #8DA4AA; } }
+html, body.otto-doc { background: #212A31; }
+body.otto-doc { color: #D3D9D4; }
+.otto-doc h1, .otto-doc h2, .otto-doc h3, .otto-doc h4, .otto-doc h5, .otto-doc h6 { color: #A6BFC3; }
+.otto-doc h1 { border-bottom-color: #A6BFC3; }
+.otto-doc h2 { border-bottom-color: #2E3944; }
+.otto-doc a { color: #98BDDA; }
+.otto-doc strong { color: #F2F5F1; }
+.otto-doc code { background: #2E3944; color: #C3D7D8; }
+.otto-doc pre { background: #28323B; border-color: #3A4955; border-left-color: #A6BFC3; color: #D3D9D4; }
+.otto-doc pre code { background: none; color: inherit; }
+.otto-doc th, .otto-doc td { border-color: #3A4955; }
+.otto-doc th { background: #124E66; color: #F2F5F1; }
+.otto-doc tr:nth-child(even) td { background: #28323B; }
+.otto-doc blockquote { background: #2E3944; border-left-color: #DFC27F; color: #C9D0CB; }
+.otto-doc hr { border-top-color: #3A4955; }
+.otto-doc .otto-meta { color: #8DA4AA; }
+.otto-doc .otto-caption { color: #A6BFC3; }
+/* memo */
+.otto-memo-head { border-bottom-color: #A6BFC3; }
+.otto-memo-head .otto-memo-title { color: #A6BFC3; }
+.otto-memo-head td.k { color: #8DA4AA; }
+/* book */
+.otto-doc h1 { border-bottom-color: #A6BFC3; }
+.otto-title-page .otto-title { color: #A6BFC3; }
+.otto-title-page .otto-rule { border-top-color: #DFC27F; }
+.otto-title-page .otto-sub { color: #A6BFC3; }
+.otto-toc a { color: #D3D9D4; }
+</style><meta charset="utf-8"><title>JVMXRay Quick Start</title></head><body class="otto-doc"><h1 id="jvmxray-quick-start">JVMXRay Quick Start</h1>
+<p>Build the agent, attach it to a Java program, and read security events within a few minutes. Then deploy the same setup to a server.</p>
+<p>Every command here was run on JDK 25 against <code>target/jvmxray-0.0.1-agent.jar</code> (2026-12-01). For how the agent works, see <a href="architecture.html">architecture.md</a>.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Version</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JDK (build and run)</td>
+<td>17 or later</td>
+<td><code>java -version</code></td>
+</tr>
+<tr>
+<td>Apache Maven</td>
+<td>3.x</td>
+<td><code>mvn -version</code></td>
+</tr>
+<tr>
+<td>Git</td>
+<td>any</td>
+<td><code>git --version</code></td>
+</tr>
+</tbody>
+</table>
+<p>The agent's bytecode targets Java 17, so it attaches to applications running on Java 17 or later. It works on a new JDK only when the bundled Byte Buddy supports that JDK's class-file version; see <a href="java-upgrade.md">java-upgrade.md</a>. It needs no external service.</p>
+<h2 id="1-build">1. Build</h2>
+<pre><code class="language-bash">git clone https://github.com/spoofzu/jvmxray.git
+cd jvmxray
+mvn clean install
+</code></pre>
+<p>The build compiles the code, runs the unit tests, and runs a short integration test (Turtle) under the agent. The file you need is:</p>
+<pre><code class="language-text">target/jvmxray-0.0.1-agent.jar    # the agent; also holds the command-line tools
+</code></pre>
+<h2 id="2-create-a-jvmxray-home">2. Create a JVMXRay home</h2>
+<p>The agent keeps its configuration and logs under a home directory. Create it and seed two files before the first start.</p>
+<pre><code class="language-bash">export JVMXRAY_HOME=$HOME/jvmxray-demo          # any writable directory
+mkdir -p $JVMXRAY_HOME/jvmxray/agent/config
+cp src/main/resources/agent-logback-shaded.xml2 $JVMXRAY_HOME/jvmxray/agent/config/logback.xml
+</code></pre>
+<p>Use <code>agent-logback-shaded.xml2</code>. The agent's default <code>logback.xml</code> names Logback classes that do not exist inside the agent JAR, so on its own it writes no event logs (<a href="architecture.html#known-gaps">Known gaps</a>). The shaded template writes one log file per sensor family.</p>
+<p>Then create <code>$JVMXRAY_HOME/jvmxray/agent/config/agent.properties</code>:</p>
+<pre><code class="language-properties"># Identity, stamped on every event
+AID=quickstart-01
+CID=dev
+
+# Sensors that load. A sensor without a line is not loaded.
+jvmxray.sensor.fileio=org.jvmxray.agent.sensor.io.FileIOSensor
+jvmxray.sensor.process=org.jvmxray.agent.sensor.system.ProcessSensor
+jvmxray.sensor.serialization=org.jvmxray.agent.sensor.serialization.SerializationSensor
+jvmxray.sensor.configuration=org.jvmxray.agent.sensor.configuration.ConfigurationSensor
+jvmxray.sensor.uncaughtexception=org.jvmxray.agent.sensor.uncaughtexception.UncaughtExceptionSensor
+jvmxray.sensor.http=org.jvmxray.agent.sensor.http.HttpSensor
+jvmxray.sensor.lib=org.jvmxray.agent.sensor.system.LibSensor
+jvmxray.sensor.appinit=org.jvmxray.agent.sensor.system.AppInitSensor
+jvmxray.sensor.monitor=org.jvmxray.agent.sensor.monitor.MonitorSensor
+
+# Not loaded: these currently break the application (IllegalAccessError).
+#jvmxray.sensor.socket=org.jvmxray.agent.sensor.net.SocketSensor
+#jvmxray.sensor.crypto=org.jvmxray.agent.sensor.crypto.CryptoSensor
+#jvmxray.sensor.sql=org.jvmxray.agent.sensor.sql.SQLSensor
+#jvmxray.sensor.script=org.jvmxray.agent.sensor.script.ScriptEngineSensor
+#jvmxray.sensor.api=org.jvmxray.agent.sensor.api.APICallSensor
+#jvmxray.sensor.auth=org.jvmxray.agent.sensor.auth.AuthenticationSensor
+
+# File I/O: report Create, Update and Delete
+jvmxray.agent.sensor.fileio.captures=CUD
+</code></pre>
+<p>Without this file the agent writes its own on first start. That default loads the six commented-out sensors. In the current code they throw <code>IllegalAccessError</code> into the application: <code>SocketSensor</code> breaks <code>Socket.connect</code>, and <code>CryptoSensor</code> breaks <code>KeyStore.load</code>, which takes down every TLS connection. Leave them out until they are fixed (<a href="architecture.html#known-gaps">Known gaps</a>).</p>
+<h2 id="3-see-events">3. See events</h2>
+<p>Save this as <code>Hello.java</code>. It writes a file, deletes it, and starts a process:</p>
+<pre><code class="language-java">import java.nio.file.*;
+
+public class Hello {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of("hello.txt");
+        Files.writeString(p, "hello");
+        Files.delete(p);
+        new ProcessBuilder("echo", "hi").inheritIO().start().waitFor();
+    }
+}
+</code></pre>
+<p>Run it with the agent. The Java launcher runs a single source file directly:</p>
+<pre><code class="language-bash">java -Djvmxray.home=$JVMXRAY_HOME \
+     -javaagent:target/jvmxray-0.0.1-agent.jar \
+     Hello.java
+</code></pre>
+<p>The agent prints a startup banner and progress lines, then the program prints <code>hi</code>. Read the events:</p>
+<pre><code class="language-bash">cd $JVMXRAY_HOME/jvmxray/agent/logs
+grep -h -E 'events.io.fileio|events.system.process' agent-IO-events.log agent-SYSTEM-events.log
+</code></pre>
+<pre><code class="language-text">2026-12-01 18:02:54 |  INFO | o.j.events.system.process | args=hi, caller=Hello:8, trace_id=t7zgjcb73hbbzsxyfq5lbxw8, execution_time_ms=6, parent_scope=none, AID=quickstart-01, operation=EXECUTE, scope_depth=1, command=echo, scope_chain=Process, status=started, CID=dev
+</code></pre>
+<p><code>caller=Hello:8</code> is the source line that started the process. <code>AID</code> and <code>CID</code> come from <code>agent.properties</code>. The other files show what any Java program does at startup:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent-SYSTEM-events.log</code></td>
+<td>JVM and OS context, environment variables (secret-looking values redacted), and every JAR on the classpath with its SHA-256</td>
+</tr>
+<tr>
+<td><code>agent-CONFIG-events.log</code></td>
+<td>System properties and environment variables the program read</td>
+</tr>
+<tr>
+<td><code>agent-IO-events.log</code></td>
+<td>Files created, written and deleted</td>
+</tr>
+<tr>
+<td><code>agent-MONITOR-events.log</code></td>
+<td>Heap, threads, GC and agent health, every 60 seconds</td>
+</tr>
+<tr>
+<td><code>agent-PLATFORM.log</code></td>
+<td>The agent's own diagnostics: sensors loaded, classes transformed, errors</td>
+</tr>
+</tbody>
+</table>
+<p>Most of what you see is that startup context, not <code>Hello</code> itself. One run on JDK 25 (2026-12-02) wrote 115 events. Three of them (the file write, the delete and the process start) record what <code>Hello</code> did; the rest are startup context, one classpath JAR and one monitor sample:</p>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, &quot;DejaVu Sans&quot;, sans-serif"><g transform="translate(56,30)"><g class="axis-x" transform="translate(0,282)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><path class="domain" stroke="#3A4955" d="M0.5,6V0.5H568.5V6"></path><g class="tick" opacity="1" transform="translate(53.10569105691059,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">system.settings</text></g><g class="tick" opacity="1" transform="translate(145.46341463414637,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">config.property</text></g><g class="tick" opacity="1" transform="translate(237.82113821138213,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">io.fileio</text></g><g class="tick" opacity="1" transform="translate(330.1788617886179,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">system.process</text></g><g class="tick" opacity="1" transform="translate(422.5365853658537,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">system.lib</text></g><g class="tick" opacity="1" transform="translate(514.8943089430895,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">monitor</text></g></g><g class="axis-y" fill="none" font-size="10" font-family="sans-serif" text-anchor="end"><path class="domain" stroke="#3A4955" d="M-6,282.5H0.5V0.5H-6"></path><g class="tick" opacity="1" transform="translate(0,282.5)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">0</text></g><g class="tick" opacity="1" transform="translate(0,247.25)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">10</text></g><g class="tick" opacity="1" transform="translate(0,212)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">20</text></g><g class="tick" opacity="1" transform="translate(0,176.75)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">30</text></g><g class="tick" opacity="1" transform="translate(0,141.5)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">40</text></g><g class="tick" opacity="1" transform="translate(0,106.25)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">50</text></g><g class="tick" opacity="1" transform="translate(0,71)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">60</text></g><g class="tick" opacity="1" transform="translate(0,35.75)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">70</text></g><g class="tick" opacity="1" transform="translate(0,0.5)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">80</text></g></g><rect class="bar" x="13.853658536585385" y="3.5249999999999875" width="78.5040650406504" height="278.475" fill="#4E8CA3"></rect><rect class="bar" x="106.21138211382116" y="172.72500000000002" width="78.5040650406504" height="109.27499999999998" fill="#4E8CA3"></rect><rect class="bar" x="198.56910569105693" y="274.95" width="78.5040650406504" height="7.050000000000011" fill="#4E8CA3"></rect><rect class="bar" x="290.9268292682927" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#4E8CA3"></rect><rect class="bar" x="383.2845528455285" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#4E8CA3"></rect><rect class="bar" x="475.64227642276427" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#4E8CA3"></rect></g><text class="title" x="320" y="18" text-anchor="middle" fill="#D3D9D4">Events from one run of Hello.java (115 total)</text></svg></p><p class="otto-caption"><em>JDK 25, quick-start agent.properties and agent-logback-shaded.xml2, 2026-12-02.</em></p>
+<p>The share shrinks in a long-running service, since the startup burst happens once per JVM. To keep it out of a terminal or a SIEM, set <code>org.jvmxray.events.config</code> and <code>org.jvmxray.events.system.settings</code> to <code>OFF</code> (see <a href="#turn-a-sensor-up-down-or-off">Turn a sensor up, down or off</a>).</p>
+<p>If the event files stay empty, check <code>agent-PLATFORM.log</code> and confirm that <code>logback.xml</code> came from <code>agent-logback-shaded.xml2</code>.</p>
+<h2 id="4-attach-to-your-application">4. Attach to your application</h2>
+<p>Add the same two options to the application's JVM command line:</p>
+<pre><code class="language-bash">java -Djvmxray.home=$JVMXRAY_HOME \
+     -javaagent:/path/to/jvmxray-0.0.1-agent.jar \
+     -jar yourapp.jar
+</code></pre>
+<p>If you cannot edit the launch command (a service script, a container entrypoint, an application server), set the standard JVM variable instead. Every JVM started from that environment picks it up:</p>
+<pre><code class="language-bash">export JAVA_TOOL_OPTIONS="-Djvmxray.home=/opt/jvmxray -javaagent:/opt/jvmxray/jvmxray-0.0.1-agent.jar"
+</code></pre>
+<p>HTTP request events cover <code>javax.servlet</code> applications. The agent JAR bundles the <code>javax</code> servlet API, so unless <code>jakarta.servlet</code> is on the JVM classpath at startup, the HTTP sensor instruments <code>javax.servlet.http.HttpServlet</code> and Jakarta applications (Spring Boot 3, Tomcat 10 and later) produce no HTTP events (<a href="architecture.html#sensors">Sensors</a>).</p>
+<h2 id="5-deploy-to-a-server">5. Deploy to a server</h2>
+<p>The production layout is the same home directory, installed by your configuration management or image build.</p>
+<ol>
+<li>
+<p><strong>Install the files.</strong></p>
+<pre><code class="language-text">/opt/jvmxray/
+  jvmxray-0.0.1-agent.jar
+  jvmxray/agent/config/logback.xml        # seeded, as in step 2
+  jvmxray/agent/config/agent.properties   # seeded, as in step 2
+  jvmxray/agent/logs/                     # created by the agent
+</code></pre>
+<p>The service user needs write access to <code>jvmxray/agent/</code>. The agent never overwrites an existing <code>logback.xml</code> or <code>agent.properties</code>.</p>
+</li>
+<li>
+<p><strong>Name the instance.</strong> Set <code>AID</code> to a value unique per host or container (<code>payments-api-01</code>) and <code>CID</code> to the environment (<code>production</code>). Every event carries both, so a central log store can tell instances apart.</p>
+</li>
+<li>
+<p><strong>Pick the output.</strong> For a log shipper (Filebeat, Fluent Bit, Vector, Splunk Universal Forwarder, Datadog Agent), replace <code>logback.xml</code> with the <a href="architecture.html#json-lines-for-log-shippers-deployment">JSON-lines configuration</a>: one compressed, size-capped file, written without blocking application threads. Then have the shipper tail <code>jvmxray-events.jsonl</code>. For other destinations, see <a href="architecture.html#integrating-with-centralized-logging">Integrating with centralized logging</a>.</p>
+</li>
+<li>
+<p><strong>Attach the agent</strong> with <code>-javaagent</code> or <code>JAVA_TOOL_OPTIONS</code>, as in step 4.</p>
+</li>
+<li>
+<p><strong>Check it.</strong> After a restart, <code>agent-PLATFORM.log</code> lists each loaded sensor (<code>loadSensors: Loaded sensor ...</code>), and the console shows <code>jvmxray.premain(): Agent premain initialization complete. Agent active.</code></p>
+</li>
+<li>
+<p><strong>Roll out gradually.</strong> Start in staging, then a few production instances. Compare latency and CPU with and without the agent on your own workload; the project publishes no overhead figures.</p>
+</li>
+</ol>
+<p>Treat the event logs as sensitive. They contain file paths, command lines, user names, environment variable names and system properties.</p>
+<h2 id="turn-a-sensor-up-down-or-off">Turn a sensor up, down or off</h2>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remove a sensor and its overhead</td>
+<td>Comment out its <code>jvmxray.sensor.&lt;name&gt;</code> line in <code>agent.properties</code> and restart.</td>
+</tr>
+<tr>
+<td>Keep it loaded but silence it</td>
+<td>Set its logger to <code>OFF</code> in <code>logback.xml</code>, for example <code>&lt;logger name="org.jvmxray.events.config" level="OFF" /&gt;</code>.</td>
+</tr>
+<tr>
+<td>Get more detail</td>
+<td>Set the logger to <code>DEBUG</code>. HTTP adds request and response headers; uncaught exceptions add the full stack and JVM state.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="architecture.html">architecture.md</a>: how the agent starts, what each sensor watches, Logback configurations for testing and deployment, centralized logging, and known gaps.</li>
+</ul>
+</body></html>

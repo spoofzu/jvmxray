@@ -4,7 +4,49 @@ All notable changes to this project are documented in this file.
 
 ---
 
-## [Unreleased] - 2026-03-26
+## [Unreleased]
+
+### Java 25 Support (#77, 2026-11-27)
+
+- **Byte Buddy 1.18.17** (was 1.14.17). Byte Buddy 1.14.17 supports up to Java 23. On Java 25 every JDK class failed to instrument (`Java 25 (69) is not supported`), so the agent recorded no IO, CONFIG, CRYPTO or SERIALIZATION events while the build and tests still passed.
+- **Compile with `--release 17`**: `maven.compiler.release` replaces `source`/`target`, so the build also rejects Java 18+ APIs, not only newer bytecode. The agent still attaches to applications on Java 17 and later.
+- **Upgrade procedure**: [java-upgrade.md](java-upgrade.md) lists the steps for updating the JDK or Byte Buddy, including the sensor event counts to check, since a passing `mvn verify` does not prove instrumentation works.
+
+### Security
+
+- **Logback 1.5.34** (#77): `logback-classic` and `logback-core` move together to 1.5.34, which fixes the three open `logback-core` alerts. SLF4J moves to 2.0.17, the version Logback 1.5.34 is built against.
+
+### Dependencies
+
+- **Jackson removed as a direct dependency** (#73, 2026-06-30): `XRCSVEncoder` builds its JSON view with Gson instead of Jackson. CSV output is unchanged. `jackson-databind`, `logback-jackson` and `logback-json-classic` are no longer declared in `pom.xml`.
+- **XRCSVEncoder**: a throwable with a `null` message no longer crashes the encoder; the exception field is omitted instead.
+
+### Documentation
+
+- **New [quick-start.md](quick-start.md)**: build, attach the agent to a program, read events, and deploy to a server. Commands were run on JDK 25.
+- **New [architecture.md](architecture.md)**: agent startup, sensor event flow, per-sensor state, configuration and CLI reference, Logback configurations for testing and deployment, centralized logging, writing a sensor, and known gaps.
+- `prj-agent-log-samples.txt` renamed to `agent-log-samples.txt`. `prj-agent.md` and `prj-common.md` removed.
+- Earlier documentation fixes (#65–#71): Turtle description in the Quick Start, corrected `jvmxray.home` default (`${user.dir}/.jvmxray`), sample messages for every sensor, README navigation links, `CHANGELOG.md` renamed to `CHANGES.md`, and a fixed Black Hat Arsenal badge.
+
+### Known Issues
+
+Found while writing [architecture.md](architecture.md#known-gaps); not yet fixed in code.
+
+- **Six sensors break the monitored application.** Advice in `socket`, `crypto`, `sql`, `script`, `api` and `auth` calls `private` helper methods, so the instrumented JDK method throws `IllegalAccessError`. `crypto` breaks `KeyStore.load` and with it every TLS connection. Leave these sensors out of `agent.properties`; the Turtle integration test does not reach these methods, so the build passes.
+- **The default `logback.xml` writes no event logs in a standalone application.** It names unrelocated `ch.qos.logback.*` classes. Seed `src/main/resources/agent-logback-shaded.xml2` as `config/logback.xml` before the first start.
+- **The generated `agent.properties` sets `CID=unit-test`** and registers the six breaking sensors plus the inert `memory` and `thread` sensors. Seed your own before the first start.
+
+---
+
+## [0.0.1-alpha] - 2026-03-26
+
+### Project Restructure
+
+- **Single Maven project**: `prj-common`, `prj-agent` and `prj-mcp-client` are collapsed into one project with sources under `src/main/java`. Build output and Turtle test artifacts are under `target/` (logs and SQLite database in `target/test-jvmxray/`).
+- **Removed**: the `prj-service-log`, `prj-service-rest` and `prj-service-ai` modules, the MCP client and its bundled MCP SDK JARs, the legacy shell scripts (`guid-generator`, `versions`, `webgoat-test`, `generate-api-key`), the `API_KEY` table, and the OWASP/CWE analysis code in `ConfigurationUtils`. Analysis belongs in downstream tooling, not the agent.
+- **ETL pipeline**: `EventPromoter` and `EventPromoterCli` copy `STAGE0_EVENT` rows into `STAGE1_EVENT` and split their keypairs into rows. `scripts/etl-stage0-to-stage1.sh` wraps the CLI.
+- **Hybrid test logging**: the Turtle integration test writes sensor events to per-family log files as well as SQLite.
+- **CI**: the workflow builds the single project on JDK 17 only; the JDK 11 and JDK 21 jobs are removed.
 
 ### Event Correlation Infrastructure
 
@@ -47,6 +89,7 @@ All notable changes to this project are documented in this file.
 
 ### Bug Fixes
 
+- **Null `trace_id`** (#64): `LibSensor`, `MonitorSensor`, `AppInitSensor`, `UncaughtExceptionInterceptor`, and the Configuration and Serialization interceptors now enter an MCC scope before logging, so their events carry a `trace_id`. Memory and Thread sensors still have no scope; they are disabled.
 - **BindInterceptor**: Fixed duplicate status field assignment bug where the second `put("status", ...)` overwrote the first. The success value was incorrectly set to `"accepted"` instead of `"bound"`.
 - **Socket interceptors**: Added MCCScope correlation to Accept, Bind, and Close interceptors (previously only Connect had it).
 - **AcceptInterceptor**: Now captures `remote_address`, `remote_port`, `is_loopback`, `is_private_ip`.

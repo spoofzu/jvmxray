@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam ActivityBackgroundColor #F4F6F8
+skinparam ActivityBorderColor #5A6B7B
+
+start
+:App calls ProcessBuilder.start();
+:@OnMethodEnter: MCCScope.enter: scope Process
+first scope on thread: new trace_id;
+:Original method body runs;
+:@OnMethodExit(onThrowable): shouldCapture('E');
+if (SensorGuard busy on this thread,\nor op not in captures?) then (skip)
+else (capture)
+  :Build map: operation, command, args,
+  execution_time_ms, status / error_class;
+  :LogProxy.logMessage(namespace, INFO, map)
+  + caller, + MCC (trace_id, scope_chain, ...);
+  :AgentLogger.logEvent: + AID, + CID;
+  :logger(org.jvmxray.events.system.process).info(k=v, ...);
+  :logback.xml: logger level and appender-refs;
+  :agent-SYSTEM-events.log, JSON, syslog, SQLite ...;
+endif
+:finally: MCCScope.exit: scope Process
+last scope on thread: context cleared;
+stop
+@enduml

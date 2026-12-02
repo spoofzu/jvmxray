@@ -1,0 +1,1577 @@
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>/* Otto document base: palette and typography every style builds on, from Otto the Otter's brand
+   kit (docs/brand), Otto Wood (light): walnut ink #3E362E, brown #865D36, tan #AC8968, wood tint
+   #F4E9DC, the kit's blue #32576C for links. dark.css lays Otto Cosmic over it. */
+@page { size: letter; margin: 0.9in 0.85in 0.9in 0.85in;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: 'Otto Sans', sans-serif;
+    font-size: 8.5pt; color: #93785B; } }
+@page :first { @bottom-center { content: none; } }
+/* end of page rules */
+body.otto-doc { font-family: 'Otto Sans', 'Otto Unicode', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 10.5pt; line-height: 1.5; color: #3E362E; margin: 0; }
+@media screen { html { background: #F4E9DC; } body.otto-doc { max-width: 46em; margin: 2.5em auto; padding: 0 1.2em; font-size: 16px; } }
+.otto-doc h1, .otto-doc h2, .otto-doc h3, .otto-doc h4, .otto-doc h5, .otto-doc h6 { color: #865D36;
+  line-height: 1.25; page-break-after: avoid; }
+.otto-doc h1 { font-size: 22pt; margin: 0 0 12pt; }
+.otto-doc h2 { font-size: 15.5pt; margin: 20pt 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #E2D3C1; }
+.otto-doc h3 { font-size: 12.5pt; margin: 15pt 0 6pt; }
+.otto-doc h4, .otto-doc h5, .otto-doc h6 { font-size: 10.5pt; margin: 12pt 0 4pt; }
+.otto-doc p, .otto-doc ul, .otto-doc ol, .otto-doc dl, .otto-doc table, .otto-doc pre, .otto-doc blockquote { margin: 0 0 9pt; }
+.otto-doc li { margin-bottom: 2pt; }
+.otto-doc a { color: #32576C; text-decoration: none; }
+.otto-doc strong { color: #3E362E; }
+.otto-doc code { font-family: 'Otto Mono', 'Otto Unicode', Menlo, Consolas, monospace; font-size: 88%;
+  background: #F4E9DC; color: #865D36; padding: 0 2pt; border-radius: 3px; }
+.otto-doc pre { font-family: 'Otto Mono', 'Otto Unicode', Menlo, Consolas, monospace; font-size: 8.5pt;
+  line-height: 1.4; background: #FAF4EC; border: 1px solid #E2D3C1; border-left: 3pt solid #865D36;
+  border-radius: 3px; padding: 7pt 9pt; white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; }
+.otto-doc pre code { background: none; color: inherit; padding: 0; font-size: 100%; }
+.otto-doc pre.otto-plain { background: none; border: none; padding: 0; font-size: 9.5pt; }
+.otto-doc table { border-collapse: collapse; width: 100%; font-size: 9.5pt; page-break-inside: avoid; }
+.otto-doc th, .otto-doc td { border: 1px solid #E2D3C1; padding: 4pt 7pt; vertical-align: top; text-align: left; }
+.otto-doc th { background: #865D36; color: #ffffff; font-weight: bold; }
+.otto-doc tr:nth-child(even) td { background: #FAF4EC; }
+.otto-doc blockquote { padding: 4pt 10pt; border-left: 3pt solid #AC8968; background: #F8EFE4; color: #5C5043; }
+.otto-doc blockquote p:last-child { margin-bottom: 0; }
+.otto-doc img { display: block; max-width: 100%; margin: 8pt auto; page-break-inside: avoid; }
+/* SP179: drawn diagrams and charts (inline SVG in HTML), and their captions */
+.otto-doc .otto-figure { margin-top: 12pt; }
+.otto-doc .otto-figure svg { display: block; max-width: 100%; height: auto; margin: 8pt auto; }
+.otto-doc .otto-caption { text-align: center; font-size: 0.9em; margin-top: -2pt; }
+.otto-doc hr { border: none; border-top: 1.5pt solid #E2D3C1; margin: 14pt 0; }
+.otto-doc .otto-meta { color: #6F6051; font-size: 9.5pt; margin-bottom: 14pt; }
+
+/* technical: reference and architecture documents (the default). */
+.otto-doc h1 { border-bottom: 2.5pt solid #865D36; padding-bottom: 5pt; }
+
+/* SP180/SP181: Otto Cosmic, the dark theme (the default), over any style: slate page, moon-gray
+   text, the otter's moon gray for headings and rules, ocean blue for panels, the kit's pastel
+   blue for links and sand for highlights (docs/brand, dark). */
+@page { background-color: #212A31;
+  @bottom-center { color: #8DA4AA; } @top-center { color: #8DA4AA; } }
+html, body.otto-doc { background: #212A31; }
+body.otto-doc { color: #D3D9D4; }
+.otto-doc h1, .otto-doc h2, .otto-doc h3, .otto-doc h4, .otto-doc h5, .otto-doc h6 { color: #A6BFC3; }
+.otto-doc h1 { border-bottom-color: #A6BFC3; }
+.otto-doc h2 { border-bottom-color: #2E3944; }
+.otto-doc a { color: #98BDDA; }
+.otto-doc strong { color: #F2F5F1; }
+.otto-doc code { background: #2E3944; color: #C3D7D8; }
+.otto-doc pre { background: #28323B; border-color: #3A4955; border-left-color: #A6BFC3; color: #D3D9D4; }
+.otto-doc pre code { background: none; color: inherit; }
+.otto-doc th, .otto-doc td { border-color: #3A4955; }
+.otto-doc th { background: #124E66; color: #F2F5F1; }
+.otto-doc tr:nth-child(even) td { background: #28323B; }
+.otto-doc blockquote { background: #2E3944; border-left-color: #DFC27F; color: #C9D0CB; }
+.otto-doc hr { border-top-color: #3A4955; }
+.otto-doc .otto-meta { color: #8DA4AA; }
+.otto-doc .otto-caption { color: #A6BFC3; }
+/* memo */
+.otto-memo-head { border-bottom-color: #A6BFC3; }
+.otto-memo-head .otto-memo-title { color: #A6BFC3; }
+.otto-memo-head td.k { color: #8DA4AA; }
+/* book */
+.otto-doc h1 { border-bottom-color: #A6BFC3; }
+.otto-title-page .otto-title { color: #A6BFC3; }
+.otto-title-page .otto-rule { border-top-color: #DFC27F; }
+.otto-title-page .otto-sub { color: #A6BFC3; }
+.otto-toc a { color: #D3D9D4; }
+</style><meta charset="utf-8"><title>JVMXRay Architecture</title></head><body class="otto-doc"><h1 id="jvmxray-architecture">JVMXRay Architecture</h1>
+<p>JVMXRay is a Java agent that uses Byte Buddy to inject sensors into JDK and framework methods at runtime. Each sensor turns a security-relevant call (file access, socket connect, <code>Runtime.exec</code>, <code>Cipher.getInstance</code>, deserialization, ...) into a structured key=value event and hands it to an isolated Logback context, so the events can go wherever Logback can send them. This document explains how the agent starts, how an event travels from an application call to a log sink, how to configure and deploy it, and where the rough edges are.</p>
+<p>Audience: developers and operators who want to run JVMXRay against real applications, route its events into a logging pipeline, or extend it with new sensors. To get running first, follow <a href="quick-start.html">quick-start.md</a>.</p>
+<blockquote>
+<p><strong>Before deploying:</strong> in the current code, six of the default sensors (<code>socket</code>, <code>crypto</code>, <code>sql</code>, <code>script</code>, <code>api</code>, <code>auth</code>) can throw <code>IllegalAccessError</code> into the monitored application. <code>crypto</code> alone breaks every TLS connection. Use the sensor registry in <a href="quick-start.html#2-create-a-jvmxray-home">quick-start.md</a> until they are fixed. Details are in <a href="#known-gaps">Known gaps</a>.</p>
+</blockquote>
+<p>Facts in this document were checked against the source and against runs of <code>target/jvmxray-0.0.1-agent.jar</code> on JDK 25 (2026-12-01). Examples that could not be run end to end are marked as untested.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#features-and-benefits">Features and benefits</a></li>
+<li><a href="#goals-and-non-goals">Goals and non-goals</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#getting-started">Getting started</a></li>
+<li><a href="#high-level-architecture">High-level architecture</a></li>
+<li><a href="#agent-initialization">Agent initialization</a></li>
+<li><a href="#sensor-event-flow">Sensor event flow</a></li>
+<li><a href="#sensors">Sensors</a></li>
+<li><a href="#what-to-capture">What to capture</a></li>
+<li><a href="#key-distinctions">Key distinctions</a></li>
+<li><a href="#packages">Packages</a></li>
+<li><a href="#important-classes">Important classes</a></li>
+<li><a href="#command-line-and-configuration-reference">Command-line and configuration reference</a></li>
+<li><a href="#event-format">Event format</a></li>
+<li><a href="#logback-configurations">Logback configurations</a></li>
+<li><a href="#integrating-with-centralized-logging">Integrating with centralized logging</a></li>
+<li><a href="#using-jvmxray-in-the-data-center">Using JVMXRay in the data center</a></li>
+<li><a href="#using-jvmxray-with-otto">Using JVMXRay with Otto</a></li>
+<li><a href="#extending-jvmxray-writing-a-sensor">Extending JVMXRay: writing a sensor</a></li>
+<li><a href="#operational-concerns">Operational concerns</a></li>
+<li><a href="#known-gaps">Known gaps</a></li>
+<li><a href="#technology-stack">Technology stack</a></li>
+</ol>
+<h2 id="features-and-benefits">Features and benefits</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attach with <code>-javaagent</code></td>
+<td>No source changes, no recompilation, no library added to the application. Bytecode targets Java 17, so it attaches to Java 17 and later, provided Byte Buddy supports the JDK (<a href="java-upgrade.md">java-upgrade.md</a>).</td>
+</tr>
+<tr>
+<td>19 sensors</td>
+<td>File I/O, sockets, HTTP (servlet), outbound <code>HttpClient</code>, SQL, process execution, crypto, serialization (Java, Jackson, Gson, XStream), configuration access, authentication, script engines, JAR inventory, JVM health, uncaught exceptions, startup context, reflection. The state of each, including which currently break applications, is in <a href="#sensors">Sensors</a>.</td>
+</tr>
+<tr>
+<td>Structured events</td>
+<td>Every event is a set of key=value pairs under a stable logger namespace such as <code>org.jvmxray.events.crypto.digest</code>. Machines and LLMs parse them without regexes over prose.</td>
+</tr>
+<tr>
+<td>Built-in risk hints</td>
+<td>Sensors add fields such as <code>weak_algorithm</code>, <code>risk_level</code>, <code>is_sensitive</code>, <code>dangerous_class</code> and <code>suspicious_patterns</code>. JVMXRay reports; your SIEM or AI tooling decides.</td>
+</tr>
+<tr>
+<td>Correlation</td>
+<td><code>trace_id</code>, <code>scope_chain</code>, <code>parent_scope</code> and <code>scope_depth</code> link nested sensor activity on a thread. A chain like <code>HTTP&gt;Serialization&gt;Reflection&gt;Process</code> reads as an attack path.</td>
+</tr>
+<tr>
+<td>Code location</td>
+<td><code>caller=com.example.Foo:42</code> names the first application frame on the stack, so an event points to a line of code.</td>
+</tr>
+<tr>
+<td>Fleet identity</td>
+<td><code>AID</code> (agent instance) and <code>CID</code> (configuration/environment) are stamped on every event.</td>
+</tr>
+<tr>
+<td>Logback output</td>
+<td>Any Logback appender works: rolling files, JSON lines, syslog, sockets, SQLite. Turn a sensor's output up, down or off per environment by editing <code>logback.xml</code>.</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>Logback and SLF4J are relocated to <code>agent.shadow.*</code> inside the agent JAR, and the agent runs its own <code>LoggerContext</code>, so it does not collide with the application's logging.</td>
+</tr>
+</tbody>
+</table>
+<p>JVMXRay is a source of evidence about what a Java process does. It is not an analysis engine and it does not block anything.</p>
+<h2 id="goals-and-non-goals">Goals and non-goals</h2>
+<p>Goals:</p>
+<ul>
+<li>Observe security-relevant runtime behavior of unmodified Java applications.</li>
+<li>Emit events in a form that existing log pipelines and AI tools can consume.</li>
+<li>Let operators choose verbosity and destinations with standard Logback configuration.</li>
+</ul>
+<p>Non-goals:</p>
+<ul>
+<li>Blocking or enforcing policy (JVMXRay is not a RASP).</li>
+<li>Detection logic or alerting. Those belong in the SIEM or in AI tooling downstream.</li>
+<li>A bundled event store for production. The SQLite, MySQL and Cassandra pieces exist for testing and demos.</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JDK to run the monitored application</td>
+<td>17 or later. The agent's bytecode is Java 17 (<code>maven.compiler.release</code>). Byte Buddy must recognize the JDK's class-file version, or instrumentation records nothing; see <a href="java-upgrade.md">java-upgrade.md</a>.</td>
+</tr>
+<tr>
+<td>JDK and Maven to build</td>
+<td>JDK 17 or later, Apache Maven 3.</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>A writable home directory for <code>config/</code> and <code>logs/</code>. Log volume depends on the sensors and levels you enable.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>None. The agent talks to no external service; Logback appenders you configure may.</td>
+</tr>
+<tr>
+<td>Application changes</td>
+<td>None. The agent attaches with <code>-javaagent</code> or <code>JAVA_TOOL_OPTIONS</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-started">Getting started</h2>
+<p><a href="quick-start.html">quick-start.md</a> is the tested path from build to first events and on to a server deployment. This section summarizes it and explains why each step exists.</p>
+<h3 id="1-build">1. Build</h3>
+<pre><code class="language-bash">git clone https://github.com/spoofzu/jvmxray.git
+cd jvmxray
+mvn clean install
+</code></pre>
+<p>The build produces two JARs:</p>
+<pre><code class="language-text">target/jvmxray-0.0.1-agent.jar   # shaded agent: attach this with -javaagent; also runs the CLI tools
+target/jvmxray-0.0.1.jar         # thin JAR without dependencies
+</code></pre>
+<p>During <code>integration-test</code>, Maven runs the Turtle program under the agent and leaves logs in <code>target/test-jvmxray/agent/logs/</code> and a SQLite database in <code>target/test-jvmxray/common/data/jvmxray-test.db</code>.</p>
+<h3 id="2-seed-a-working-logbackxml">2. Seed a working <code>logback.xml</code></h3>
+<p>The agent JAR relocates Logback to <code>agent.shadow.logback.*</code>. A <code>logback.xml</code> for the agent must name appender classes by their relocated names. The default file the agent writes on first start uses the unrelocated <code>ch.qos.logback.*</code> names and produces no event logs in a standalone application (see <a href="#known-gaps">Known gaps</a>). Seed the shaded template before the first start:</p>
+<pre><code class="language-bash">JVMXRAY_HOME=/opt/jvmxray            # any writable directory
+mkdir -p $JVMXRAY_HOME/jvmxray/agent/config
+cp src/main/resources/agent-logback-shaded.xml2 $JVMXRAY_HOME/jvmxray/agent/config/logback.xml
+</code></pre>
+<p>The agent copies its default only when <code>logback.xml</code> does not exist, so your file is kept.</p>
+<h3 id="3-seed-agentproperties">3. Seed <code>agent.properties</code></h3>
+<p><code>agent.properties</code> holds the instance identity (<code>AID</code>, <code>CID</code>) and the sensor registry. On first start the agent generates one with <code>CID=unit-test</code> and 18 sensors registered, six of which currently break applications (<a href="#known-gaps">Known gaps</a>). Seed your own before the first start; <a href="quick-start.html#2-create-a-jvmxray-home">quick-start.md</a> has a working file. When the file exists and is not empty, the agent adds no defaults, and a sensor without a line is not loaded. See <a href="#agentproperties"><code>agent.properties</code></a>.</p>
+<h3 id="4-attach-to-an-application">4. Attach to an application</h3>
+<pre><code class="language-bash">java -Djvmxray.home=$JVMXRAY_HOME \
+     -javaagent:/path/to/jvmxray/target/jvmxray-0.0.1-agent.jar \
+     -jar yourapp.jar
+</code></pre>
+<p>To attach without touching a launch script, use the standard JVM variable:</p>
+<pre><code class="language-bash">export JAVA_TOOL_OPTIONS="-Djvmxray.home=$JVMXRAY_HOME -javaagent:/path/to/jvmxray-0.0.1-agent.jar"
+</code></pre>
+<h3 id="5-read-the-events">5. Read the events</h3>
+<p>Logs are in <code>$JVMXRAY_HOME/jvmxray/agent/logs/</code>, one file per sensor family. The quick start's <code>Hello.java</code>, which writes a file and runs <code>echo</code>, produced among others:</p>
+<pre><code class="language-text">2026-12-01 18:02:54 |  INFO | o.j.events.system.process | args=hi, caller=Hello:8, trace_id=t7zgjcb73hbbzsxyfq5lbxw8, execution_time_ms=6, parent_scope=none, AID=quickstart-01, operation=EXECUTE, scope_depth=1, command=echo, scope_chain=Process, status=started, CID=dev
+</code></pre>
+<p><code>caller=Hello:8</code> is the line that started the process. <code>agent-PLATFORM.log</code> holds the agent's own diagnostics: sensors loaded, classes transformed and transformation errors.</p>
+<p>For production, set <code>AID</code> to a value unique per instance (<code>payments-api-01</code>) and <code>CID</code> to the environment (<code>production</code>).</p>
+<h2 id="high-level-architecture">High-level architecture</h2>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="DESCRIPTION" height="1067px" preserveAspectRatio="none" style="width:357px;height:1067px;max-width:100%;height:auto" version="1.1" viewBox="0 0 238 711" width="357px" zoomAndPan="magnify"><defs /><g><rect fill="#212A31" height="711" style="stroke:none;stroke-width:1;" width="238" x="0" y="0" /><!--entity App--><g class="entity" data-entity="App" data-source-line="171" data-uid="ent0002" id="entity_App"><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="115.3989" x="42.5" y="12" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="95.3989" x="52.5" y="34.1938">Application code</text></g><!--entity Target--><g class="entity" data-entity="Target" data-source-line="172" data-uid="ent0003" id="entity_Target"><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="188.3716" x="6" y="116" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="109.1035" x="16" y="138.1938">Instrumented class</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="168.3716" x="16" y="153.1426">e.g. java.lang.ProcessBuilder</text></g><!--entity Int--><g class="entity" data-entity="Int" data-source-line="173" data-uid="ent0004" id="entity_Int"><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="126.2217" x="37" y="220" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="106.2217" x="47" y="242.1938">Sensor interceptor</text></g><!--entity LP--><g class="entity" data-entity="LP" data-source-line="174" data-uid="ent0005" id="entity_LP"><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="155.8271" x="22" y="324" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.9199" x="32" y="346.1938">LogProxy</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="135.8271" x="32" y="361.1426">+ caller, + MCC context</text></g><!--entity AL--><g class="entity" data-entity="AL" data-source-line="175" data-uid="ent0006" id="entity_AL"><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="94.4517" x="53" y="428" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="74.4517" x="63" y="450.1938">AgentLogger</text></g><!--entity LB--><g class="entity" data-entity="LB" data-source-line="176" data-uid="ent0007" id="entity_LB"><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="126.939" x="36.5" y="532" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="86.7344" x="46.5" y="554.1938">Agent Logback</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="106.939" x="46.5" y="569.1426">config/logback.xml</text></g><!--entity Sink--><g class="entity" data-entity="Sink" data-source-line="177" data-uid="ent0008" id="entity_Sink"><path d="M41,661 C41,651 99.769,651 99.769,651 C99.769,651 158.5381,651 158.5381,661 L158.5381,684.9487 C158.5381,694.9487 99.769,694.9487 99.769,694.9487 C99.769,694.9487 41,694.9487 41,684.9487 L41,661" fill="#2E3944" style="stroke:#A6BFC3;stroke-width:0.5;" /><path d="M41,661 C41,671 99.769,671 99.769,671 C99.769,671 158.5381,671 158.5381,661" fill="none" style="stroke:#A6BFC3;stroke-width:0.5;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="97.5381" x="51" y="687.1938">Log sinks / SIEM</text></g><g class="link" data-entity-1="App" data-entity-2="Target" data-uid="lnk9" id="link_App_Target"><polygon fill="#D3D9D4" points="100,115.8872,104,106.8872,100,110.8872,96,106.8872,100,115.8872" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M100,47.1307 C100,65.4383 100,89.0348 100,109.8872" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="61.4009" x="113.9209" y="79.1938">calls JDK /</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="85.2427" x="102" y="94.1426">framework API</text></g><g class="link" data-entity-1="Target" data-entity-2="Int" data-uid="lnk10" id="link_Target_Int"><polygon fill="#D3D9D4" points="100,219.9819,104,210.9819,100,214.9819,96,210.9819,100,219.9819" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M100,166.3361 C100,183.1797 100,199.149 100,213.9819" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="93.4121" x="102" y="198.1938">inlined @Advice</text></g><g class="link" data-entity-1="Int" data-entity-2="LP" data-uid="lnk11" id="link_Int_LP"><polygon fill="#D3D9D4" points="100,323.8872,104,314.8872,100,318.8872,96,314.8872,100,323.8872" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M100,255.1307 C100,273.4383 100,297.0348 100,317.8872" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="104.7808" x="102" y="287.1938">namespace, level,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="87.8008" x="110.49" y="302.1426">key=value map</text></g><g class="link" data-entity-1="LP" data-entity-2="AL" data-uid="lnk12" id="link_LP_AL"><polygon fill="#D3D9D4" points="100,427.9819,104,418.9819,100,422.9819,96,418.9819,100,427.9819" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M100,374.3361 C100,391.1797 100,407.149 100,421.9819" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="83.0845" x="102" y="406.1938">adds AID, CID</text></g><g class="link" data-entity-1="AL" data-entity-2="LB" data-uid="lnk13" id="link_AL_LB"><polygon fill="#D3D9D4" points="100,531.8872,104,522.8872,100,526.8872,96,522.8872,100,531.8872" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M100,463.1307 C100,481.4383 100,505.0348 100,525.8872" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="127.1816" x="102" y="495.1938">SLF4J call on isolated</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="85.2808" x="122.9504" y="510.1426">LoggerContext</text></g><g class="link" data-entity-1="LB" data-entity-2="Sink" data-uid="lnk14" id="link_LB_Sink"><polygon fill="#D3D9D4" points="100,650.9245,104,641.9245,100,645.9245,96,641.9245,100,650.9245" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M100,582.1765 C100,602.5684 100,625.4625 100,644.9245" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="68.6245" x="109.595" y="614.1938">files, JSON,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="83.8145" x="102" y="629.1426">syslog, SQLite</text></g><!--SRC=[hLVRSjis47tdLo3fOnGvkbI9EzDEUP5QkOohZlAebnMvOc2100k0ijHE_xrBIeuPa_HaZ3mIv-p1th00NnKQiXoOW9CgBJCvMf3WcJsN1MZ8sHQIVQPLATDG2QNP3-FHs9-C6Wpp6L9rpsN6TY0CDf2BcPQesUXT0qXn1wMm2oNjBUJ8VCr1TEENNQD9T1rDkobh_W-oqQG1-bgh-pxB6dnEEb0wHNr1_Lcm29lQdxWLs33l9vpzcZMWMsKnQ2NqmsGy2PwocZv4Yt3yVj5W90ACOVzwZBNLvfFhwRH2Eg9Wx7S4McrPZSRJ-Mn6k6-jvjlIuZ9HiWxWdVTVizWMDIfxAZ1iYRJSV2GlM-Jh3q4K-PralqKEWs0KHftaUOli_nYE_Uic6VykKIPO9sm5slA45o1jV-wQfCuq-ebLkg-I3t172HcB-GvZBh5RzmlQMw3VQBNebZv3prkUwz_k_gfVZdq1DHiWKNcX94hxWlPhwXHa2HdsgCp6YydxfogNG9igKgNew4WA5hPWN6KWiVp0xUb5fpBYa2kPzZVK0w6pxcjBxVfKSlvu7XwM0dWcayQ2nHSv_stRD_Sg3IRk6K-4AbD73Oq9tNUPSFM51apfgh7JrLNegA44uQwjJCDlH_tiMX_GhkMX0U4yQ0oDulv1ywqgNDADGqbnRbeb1FKSLzAubfexTosT-MJlgF4PZv0fwQYohOn0dvopAwrMmb65UkvbWxmfehPtw7o4SYWS5UwCSssAnyVGzr2gUj-rR-zvBa1-XojRzStAXukt-m7oglkloVCUxvFNVb48da0TRaBFbDSC3AF59cSfZTLbJWs7wVbHlv4up8Ri3Wumf12puKgh18q9IbvDzbha4-WCRLDdZTAGW_MGIh2Wi6hYKdx5YbL6QiVJHhwXuKnpI0_O6_On3EjpWqTR6yMhhwAe9Z0PPfUz_RY5CeAhlyID99aTpwx4-NjupCLPCV2-FB8g9vZXSc_O5LilvnzhnfeMF8-Imzw-_UKI7_kfTjAmc-WFThMHzVLuh_IU-QkbT-5KT8gIk5mAUZUdx5S_FV04lMgrGkCLWP9C3RquSS047b0CDdAFfvyF8EZMfaFc4QiY-p6H8KqfpcKqOE4oycYfbWa8MSUBwKtj5QEYSgC4lPdIZJpd9pmdqIDgPL75H3RLc3O3ThF-yvPsDIT3sHcmzLynj_W_]--></g></svg></p>
+<p>Three pieces carry the design:</p>
+<ul>
+<li><strong>Sensors</strong> decide what to watch. Injectable sensors declare target classes and methods; Byte Buddy inlines their interceptor code into those methods. Standalone sensors run their own threads (JVM health, JAR inventory) or fire once (startup context).</li>
+<li><strong><code>LogProxy</code> / <code>AgentLogger</code></strong> turn a sensor's map into an event. <code>LogProxy</code> is reachable from code injected into JDK classes; it adds the calling application frame and the thread's correlation context. <code>AgentLogger</code> adds <code>AID</code>/<code>CID</code> and writes through the agent's private Logback context.</li>
+<li><strong>Logback configuration</strong> decides where events go and at what verbosity. Loading a sensor (<code>agent.properties</code>) and emitting its events (<code>logback.xml</code>) are separate switches.</li>
+</ul>
+<h2 id="agent-initialization">Agent initialization</h2>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="SEQUENCE" height="1292px" preserveAspectRatio="none" style="width:1200px;height:1292px;max-width:100%;height:auto" version="1.1" viewBox="0 0 800 861" width="1200px" zoomAndPan="magnify"><defs /><g><rect fill="#212A31" height="861" style="stroke:none;stroke-width:1;" width="800" x="0" y="0" /><g><title>JVM</title><rect fill="#000000" fill-opacity="0.00000" height="763.1543" width="8" x="21" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="25" x2="25" y1="49.8975" y2="813.0518" /></g><g><title>Agent</title><rect fill="#000000" fill-opacity="0.00000" height="763.1543" width="8" x="170.3989" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="173.5771" x2="173.5771" y1="49.8975" y2="813.0518" /></g><g><title>jvmxray</title><rect fill="#000000" fill-opacity="0.00000" height="763.1543" width="8" x="331.4814" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="335.0933" x2="335.0933" y1="49.8975" y2="813.0518" /></g><g><title>Agent</title><rect fill="#000000" fill-opacity="0.00000" height="763.1543" width="8" x="442.585" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="445.9373" x2="445.9373" y1="49.8975" y2="813.0518" /></g><g><title>AgentLogger .</title><rect fill="#000000" fill-opacity="0.00000" height="763.1543" width="8" x="652.0938" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="655.2561" x2="655.2561" y1="49.8975" y2="813.0518" /></g><g><title>SensorUtils</title><rect fill="#000000" fill-opacity="0.00000" height="763.1543" width="8" x="750.1646" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="753.9314" x2="753.9314" y1="49.8975" y2="813.0518" /></g><g class="participant participant-head" data-participant="JVM"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="40" x="5" y="19.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="26" x="12" y="39.1426">JVM</text></g><g class="participant participant-tail" data-participant="JVM"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="40" x="5" y="812.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="26" x="12" y="831.2456">JVM</text></g><g class="participant participant-head" data-participant="BS"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="69.6436" x="139.5771" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="33.9727" x="157.4126" y="24.1938">Agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="55.6436" x="146.5771" y="39.1426">Bootstrap</text></g><g class="participant participant-tail" data-participant="BS"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="69.6436" x="139.5771" y="812.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="33.9727" x="157.4126" y="831.2456">Agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="55.6436" x="146.5771" y="846.1943">Bootstrap</text></g><g class="participant participant-head" data-participant="AG"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="58.7764" x="306.0933" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.7764" x="313.0933" y="24.1938">jvmxray</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="32.5317" x="319.2156" y="39.1426">agent</text></g><g class="participant participant-tail" data-participant="AG"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="58.7764" x="306.0933" y="812.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.7764" x="313.0933" y="831.2456">jvmxray</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="32.5317" x="319.2156" y="846.1943">agent</text></g><g class="participant participant-head" data-participant="INIT"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="65.2954" x="413.9373" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="33.9727" x="429.5986" y="24.1938">Agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="51.2954" x="420.9373" y="39.1426">Initializer</text></g><g class="participant participant-tail" data-participant="INIT"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="65.2954" x="413.9373" y="812.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="33.9727" x="429.5986" y="831.2456">Agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="51.2954" x="420.9373" y="846.1943">Initializer</text></g><g class="participant participant-head" data-participant="LOG"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="95.6753" x="608.2561" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="81.6753" x="615.2561" y="24.1938">AgentLogger /</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.9199" x="628.6338" y="39.1426">LogProxy</text></g><g class="participant participant-tail" data-participant="LOG"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="95.6753" x="608.2561" y="812.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="81.6753" x="615.2561" y="831.2456">AgentLogger /</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.9199" x="628.6338" y="846.1943">LogProxy</text></g><g class="participant participant-head" data-participant="SU"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="80.4663" x="713.9314" y="19.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4663" x="720.9314" y="39.1426">SensorUtils</text></g><g class="participant participant-tail" data-participant="SU"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="80.4663" x="713.9314" y="812.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4663" x="720.9314" y="831.2456">SensorUtils</text></g><g class="message" data-participant-1="JVM" data-participant-2="BS"><polygon fill="#D3D9D4" points="162.3989,91.7949,172.3989,95.7949,162.3989,99.7949,166.3989,95.7949" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="25" x2="168.3989" y1="95.7949" y2="95.7949" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="32" y="83.5657">1</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="114.1689" x="43.23" y="76.0913">premain(agentArgs,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="93.9326" x="43.23" y="91.04">Instrumentation)</text></g><g class="message" data-participant-1="BS" data-participant-2="BS"><line style="stroke:#D3D9D4;stroke-width:1;" x1="174.3989" x2="216.3989" y1="169.5898" y2="169.5898" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="216.3989" x2="216.3989" y1="169.5898" y2="182.5898" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="175.3989" x2="216.3989" y1="182.5898" y2="182.5898" /><polygon fill="#D3D9D4" points="185.3989,178.5898,175.3989,182.5898,185.3989,186.5898,181.3989,182.5898" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="181.3989" y="142.4119">2</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="23.8481" x="192.6289" y="119.9888">new</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="135.8525" x="192.6289" y="134.9375">URLClassLoader(agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="28.1709" x="192.6289" y="149.8862">JAR,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="220.7998" y="149.8862">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36.8608" x="224.4116" y="149.8862">parent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="261.2725" y="149.8862">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="7.5918" x="264.8843" y="149.8862">=</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="41.1709" x="192.6289" y="164.835">system</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="233.7998" y="164.835">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="40.4663" x="237.4116" y="164.835">loader)</text></g><g class="message" data-participant-1="BS" data-participant-2="AG"><polygon fill="#D3D9D4" points="323.4814,222.4873,333.4814,226.4873,323.4814,230.4873,327.4814,226.4873" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="174.3989" x2="329.4814" y1="226.4873" y2="226.4873" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="181.3989" y="214.2581">3</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="92.4854" x="192.6289" y="206.7837">start(agentArgs,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="24.5591" x="192.6289" y="221.7324">inst)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="217.188" y="221.7324">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="16.6182" x="220.7998" y="221.7324">via</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="237.418" y="221.7324">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="52.749" x="241.0298" y="221.7324">reflection</text></g><g class="message" data-participant-1="AG" data-participant-2="INIT"><polygon fill="#D3D9D4" points="434.585,251.436,444.585,255.436,434.585,259.436,438.585,255.436" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="335.4814" x2="440.585" y1="255.436" y2="255.436" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="342.4814" y="250.6812">4</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="75.8735" x="353.7114" y="250.6812">getInstance()</text></g><g class="message" data-participant-1="INIT" data-participant-2="INIT"><line style="stroke:#D3D9D4;stroke-width:1;" x1="446.585" x2="488.585" y1="359.1284" y2="359.1284" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="488.585" x2="488.585" y1="359.1284" y2="372.1284" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="447.585" x2="488.585" y1="372.1284" y2="372.1284" /><polygon fill="#D3D9D4" points="457.585,368.1284,447.585,372.1284,457.585,376.1284,453.585,372.1284" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="453.585" y="317.0017">5</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="106.1963" x="464.8149" y="279.6299">setupDirectories():</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="41.9072" x="464.8149" y="294.5786">resolve</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="80.9072" x="464.8149" y="309.5273">jvmxray.home</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="545.7222" y="309.5273">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="549.334" y="309.5273">/</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="109.0845" x="464.8149" y="324.4761">jvmxray.test.home,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36.1309" x="464.8149" y="339.4248">create</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="500.9458" y="339.4248">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="70.8335" x="504.5576" y="339.4248">agent/config</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="21.6899" x="464.8149" y="354.3735">and</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="486.5049" y="354.3735">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="59.9917" x="490.1167" y="354.3735">agent/logs</text></g><g class="message" data-participant-1="INIT" data-participant-2="INIT"><line style="stroke:#D3D9D4;stroke-width:1;" x1="446.585" x2="488.585" y1="445.9233" y2="445.9233" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="488.585" x2="488.585" y1="445.9233" y2="458.9233" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="447.585" x2="488.585" y1="458.9233" y2="458.9233" /><polygon fill="#D3D9D4" points="457.585,454.9233,447.585,458.9233,457.585,462.9233,453.585,458.9233" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="453.585" y="418.7454">6</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="101.8672" x="464.8149" y="396.3223">copyResources():</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="27.4473" x="464.8149" y="411.271">write</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="492.2622" y="411.271">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="39.0317" x="495.874" y="411.271">default</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="68.6372" x="464.8149" y="426.2197">logback.xml</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="533.4521" y="426.2197">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="6.5" x="537.064" y="426.2197">if</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.0654" x="464.8149" y="441.1685">missing</text></g><g class="message" data-participant-1="INIT" data-participant-2="INIT"><line style="stroke:#D3D9D4;stroke-width:1;" x1="446.585" x2="488.585" y1="547.667" y2="547.667" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="488.585" x2="488.585" y1="547.667" y2="560.667" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="447.585" x2="488.585" y1="560.667" y2="560.667" /><polygon fill="#D3D9D4" points="457.585,556.667,447.585,560.667,457.585,564.667,453.585,560.667" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="453.585" y="513.0146">7</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="117.7617" x="464.8149" y="483.1172">initializeProperties():</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="24.5781" x="464.8149" y="498.0659">load</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="97.5635" x="464.8149" y="513.0146">agent.properties,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="27.4473" x="464.8149" y="527.9634">write</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="492.2622" y="527.9634">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="45.5317" x="495.874" y="527.9634">defaults</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="541.4058" y="527.9634">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="6.5" x="545.0176" y="527.9634">if</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="551.5176" y="527.9634">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="23.8481" x="555.1294" y="527.9634">new</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="11.5591" x="464.8149" y="542.9121">or</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="476.374" y="542.9121">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="35.4009" x="479.9858" y="542.9121">empty</text></g><g class="message" data-participant-1="INIT" data-participant-2="INIT"><line style="stroke:#D3D9D4;stroke-width:1;" x1="446.585" x2="488.585" y1="679.3081" y2="679.3081" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="488.585" x2="488.585" y1="679.3081" y2="692.3081" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="447.585" x2="488.585" y1="692.3081" y2="692.3081" /><polygon fill="#D3D9D4" points="457.585,688.3081,447.585,692.3081,457.585,696.3081,453.585,692.3081" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="453.585" y="629.707">8</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="104.7808" x="464.8149" y="584.8608">initializeLogging():</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.8081" x="464.8149" y="599.8096">isolated</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="85.2808" x="464.8149" y="614.7583">LoggerContext</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="550.0957" y="614.7583">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="7.5918" x="553.7075" y="614.7583">+</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="32.519" x="464.8149" y="629.707">Joran</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="184.2788" x="464.8149" y="644.6558">(logback.agent.configurationFile</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="11.5591" x="464.8149" y="659.6045">or</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="111.2681" x="464.8149" y="674.5532">config/logback.xml)</text></g><g class="message" data-participant-1="AG" data-participant-2="LOG"><polygon fill="#D3D9D4" points="644.0938,732.2056,654.0938,736.2056,644.0938,740.2056,648.0938,736.2056" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="335.4814" x2="650.0938" y1="736.2056" y2="736.2056" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="7.23" x="342.4814" y="723.9763">9</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="201.6206" x="353.7114" y="716.502">AgentLogger.configure(properties),</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="134.4053" x="353.7114" y="731.4507">LogProxy.getInstance()</text></g><g class="message" data-participant-1="AG" data-participant-2="SU"><polygon fill="#D3D9D4" points="742.1646,791.0518,752.1646,795.0518,742.1646,799.0518,746.1646,795.0518" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="335.4814" x2="748.1646" y1="795.0518" y2="795.0518" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="342.4814" y="775.3481">10</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="114.1309" x="360.9414" y="760.3994">injectClasses(MCC,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="70.0781" x="360.9414" y="775.3481">MCCScope,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="431.0195" y="775.3481">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36.8291" x="434.6313" y="775.3481">GUID)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="20.96" x="360.9414" y="790.2969">into</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="381.9014" y="790.2969">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.2026" x="385.5132" y="790.2969">bootstrap</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="439.7158" y="790.2969">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36.1372" x="443.3276" y="790.2969">loader</text></g><!--SRC=[hLVVK-Cs47xFNw5UNyWq1PBGt74pxOpj41ecK8OSVU95iJT684kk99EadVlVRsKx81ARtg1xoG_jfszNkvzMqa-vecb62QSRMHYYCp1Kq8v-P2AdYcPaGUF7LCb2997aKf6V1_r1CEmx27rF4xbY8YLBoZKubdgQ4g18_zWn9B2a1JSJASmLpO04Yb7URA-zZeVZq_59CsJE_WNI7ph6G2cvQfjP6j-Y3gLAGDNMO1HE8fVx2pCSdEdjW2gkaMEwaWR2lOH-6Ww6uIxAZM4yYGOV9muYvbHhyb-7a7ssi-7foOcrDAo2a3-1ukZUhFxWv6mqGdjWZ6ABmi0qbg9Sm77dgrji0mgasUGGxP7iXVa2dkw1Jp-5ut7G20xsm54OzgDn8_Xi3npy5Ws2KnSC_nGWOYWJTasLOJ7BgJ3jkND1ZMaCOYDLMoMtveOI4Z9ZIvWn0SsypzRM0ftZQDvCNPdUdbdLVr_zLY_hjWMv0eXbbai1mhn3VYvFZZDf2Yqiey5a-76NfLweoo9a0fw19DJG1TM-D3Gsx8cPpRjsvPZHJ8gaNL1RG6FTvmRbkajvzh8VjaCXVIEJsb03xmh- -zoxlWeDiN_6OowBn9D3GOpdNSfzOy46K_XoB9Kz2Zqv94UxhvIn-IrHpxxreSgtFDWWl1kDnbRStcY-buK9F74mATwYbPoZvfWKshVKp5krkEVZHq-EUrZJL0fFbeMTHDN6Exl2ACazML1pxslaBebSF83t5ifexidmeBrhaxzSXdu4azM-hsvNBEDK_80ZMxRrokt1-tyNaEtTyXAqnYuJS9OAmc5f78npcxocIM9VIiUlYhokPrSFXi5nXnP6YY9Rs7TJnyt_Xuk_BpyGgWb-lpO4jbNUYL1AeusYUOaAvwz13q_PMj7DdIWRQma9pXjvfW8BHJa6f4hOz6hwfG4uascAGHxT2VnrhUHwKw9dV-smpa5egMuDuxe4p6yxk0BownyO8lbCSWKPPUAW32jGgUwHgS1b51d-frOntGu2jt01At9xCuliAsWcxOMscaakWfkULPdz_JlH6tmcP8INY2r1S8u4sbvPN6yClNN94wDu8rZM3Rg3K9nWLuvJKZ0s98grFkXsoi4NemPJv6DcRnDICT07tSz8f2L_0bBd_F1Uukb-zFpNW3RbM8_42kpTgmpd25lOagM4YgGUu3BLk_vYcMzkaBzGSULifHWor6zYN75gd-s7wumJjYGPqnf5jql2dakCXSi1grLnsNnLlW_pPqFljGjjUMqPS5j0bfjDExcL27gtp0mpWYjDI2MR2Birh0tvXLpW4It8mJRkodcLYKALzP_OqmwTLOD7pWgxTPrGS-ZNKUKp0HoyhAFR8rkb7hukQSKolos3jxsxb1Ucv3AAUWG_vfXrhDRvxNJSjVS1YQTMlTbgZNq3]--></g></svg></p>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="SEQUENCE" height="1388px" preserveAspectRatio="none" style="width:1154px;height:1388px;max-width:100%;height:auto" version="1.1" viewBox="0 0 769 925" width="1154px" zoomAndPan="magnify"><defs /><g><rect fill="#212A31" height="925" style="stroke:none;stroke-width:1;" width="769" x="0" y="0" /><g><title>JVM</title><rect fill="#000000" fill-opacity="0.00000" height="826.8979" width="8" x="21" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="25" x2="25" y1="49.8975" y2="876.7954" /></g><g><title>Agent</title><rect fill="#000000" fill-opacity="0.00000" height="826.8979" width="8" x="129.1963" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="132.3745" x2="132.3745" y1="49.8975" y2="876.7954" /></g><g><title>jvmxray</title><rect fill="#000000" fill-opacity="0.00000" height="826.8979" width="8" x="207.9707" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="211.5825" x2="211.5825" y1="49.8975" y2="876.7954" /></g><g><title>SensorUtils</title><rect fill="#000000" fill-opacity="0.00000" height="826.8979" width="8" x="404.4604" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="408.2273" x2="408.2273" y1="49.8975" y2="876.7954" /></g><g><title>Sensors</title><rect fill="#000000" fill-opacity="0.00000" height="826.8979" width="8" x="630.4375" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="633.5925" x2="633.5925" y1="49.8975" y2="876.7954" /></g><g><title>Byte Buddy</title><rect fill="#000000" fill-opacity="0.00000" height="826.8979" width="8" x="715.502" y="49.8975" /><line style="stroke:#A6BFC3;stroke-width:0.5;stroke-dasharray:5,5;" x1="719.2825" x2="719.2825" y1="49.8975" y2="876.7954" /></g><g class="participant participant-head" data-participant="JVM"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="40" x="5" y="19.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="26" x="12" y="39.1426">JVM</text></g><g class="participant participant-tail" data-participant="JVM"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="40" x="5" y="875.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="26" x="12" y="894.9893">JVM</text></g><g class="participant participant-head" data-participant="BS"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="69.6436" x="98.3745" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="33.9727" x="116.21" y="24.1938">Agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="55.6436" x="105.3745" y="39.1426">Bootstrap</text></g><g class="participant participant-tail" data-participant="BS"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="69.6436" x="98.3745" y="875.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="33.9727" x="116.21" y="894.9893">Agent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="55.6436" x="105.3745" y="909.938">Bootstrap</text></g><g class="participant participant-head" data-participant="AG"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="58.7764" x="182.5825" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.7764" x="189.5825" y="24.1938">jvmxray</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="32.5317" x="195.7048" y="39.1426">agent</text></g><g class="participant participant-tail" data-participant="AG"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="58.7764" x="182.5825" y="875.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.7764" x="189.5825" y="894.9893">jvmxray</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="32.5317" x="195.7048" y="909.938">agent</text></g><g class="participant participant-head" data-participant="SU"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="80.4663" x="368.2273" y="19.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4663" x="375.2273" y="39.1426">SensorUtils</text></g><g class="participant participant-tail" data-participant="SU"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="80.4663" x="368.2273" y="875.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4663" x="375.2273" y="894.9893">SensorUtils</text></g><g class="participant participant-head" data-participant="S"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="61.6899" x="603.5925" y="19.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="47.6899" x="610.5925" y="39.1426">Sensors</text></g><g class="participant participant-tail" data-participant="S"><rect fill="#2E3944" height="28.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="61.6899" x="603.5925" y="875.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="47.6899" x="610.5925" y="894.9893">Sensors</text></g><g class="participant participant-head" data-participant="BB"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="88.439" x="675.2825" y="5" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4854" x="686.2593" y="24.1938">Byte Buddy</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="74.439" x="682.2825" y="39.1426">AgentBuilder</text></g><g class="participant participant-tail" data-participant="BB"><rect fill="#2E3944" height="43.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="88.439" x="675.2825" y="875.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4854" x="686.2593" y="894.9893">Byte Buddy</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="74.439" x="682.2825" y="909.938">AgentBuilder</text></g><g class="message" data-participant-1="AG" data-participant-2="AG"><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="253.9707" y1="95.7949" y2="95.7949" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="253.9707" x2="253.9707" y1="95.7949" y2="108.7949" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="212.9707" x2="253.9707" y1="108.7949" y2="108.7949" /><polygon fill="#D3D9D4" points="222.9707,104.7949,212.9707,108.7949,222.9707,112.7949,218.9707,108.7949" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="83.5657">11</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="85.998" x="237.4307" y="76.0913">ModuleOpener</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="164.0298" x="237.4307" y="91.04">.openModulesForAgent(inst)</text></g><g class="message" data-participant-1="AG" data-participant-2="SU"><polygon fill="#D3D9D4" points="396.4604,148.6924,406.4604,152.6924,396.4604,156.6924,400.4604,152.6924" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="402.4604" y1="152.6924" y2="152.6924" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="140.4631">12</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="138.0171" x="237.4307" y="132.9888">loadSensors(properties,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="104.5776" x="237.4307" y="147.9375">"jvmxray.sensor.")</text></g><g class="message" data-participant-1="SU" data-participant-2="S"><polygon fill="#D3D9D4" points="622.4375,207.5386,632.4375,211.5386,622.4375,215.5386,626.4375,211.5386" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="408.4604" x2="628.4375" y1="211.5386" y2="211.5386" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="415.4604" y="191.835">13</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="119.1963" x="433.9204" y="176.8862">Class.forName(fqcn)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="183.5171" x="433.9204" y="191.835">.getDeclaredConstructor(String)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="115.6035" x="433.9204" y="206.7837">.newInstance(suffix)</text></g><g class="message" data-participant-1="AG" data-participant-2="AG"><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="253.9707" y1="285.3335" y2="285.3335" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="253.9707" x2="253.9707" y1="285.3335" y2="298.3335" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="212.9707" x2="253.9707" y1="298.3335" y2="298.3335" /><polygon fill="#D3D9D4" points="222.9707,294.3335,212.9707,298.3335,222.9707,302.3335,218.9707,298.3335" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="258.1555">14</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="26.019" x="237.4307" y="235.7324">drop</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="263.4497" y="235.7324">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="31.7891" x="267.0615" y="235.7324">every</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="39.019" x="237.4307" y="250.6812">sensor</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="276.4497" y="250.6812">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="37.5781" x="280.0615" y="250.6812">whose</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="68.6436" x="237.4307" y="265.6299">getIdentity()</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="306.0742" y="265.6299">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="9.3882" x="309.686" y="265.6299">is</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="59.2681" x="237.4307" y="280.5786">duplicated</text></g><g class="message" data-participant-1="AG" data-participant-2="S"><polygon fill="#D3D9D4" points="622.4375,353.1797,632.4375,357.1797,622.4375,361.1797,626.4375,357.1797" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="628.4375" y1="357.1797" y2="357.1797" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="337.4761">15</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="111.9917" x="237.4307" y="322.5273">initialize(properties,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="62.8735" x="237.4307" y="337.4761">agentArgs,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="24.5591" x="237.4307" y="352.4248">inst)</text></g><g class="message" data-participant-1="AG" data-participant-2="S"><polygon fill="#D3D9D4" points="622.4375,412.0259,632.4375,416.0259,622.4375,420.0259,626.4375,416.0259" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="628.4375" y1="416.0259" y2="416.0259" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="396.3223">16</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="39.0063" x="237.4307" y="381.3735">inject()</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="276.437" y="381.3735">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="14.46" x="280.0488" y="381.3735">on</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="28.1899" x="237.4307" y="396.3223">each</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="96.8398" x="237.4307" y="411.271">InjectableSensor</text></g><g class="message" data-participant-1="AG" data-participant-2="SU"><polygon fill="#D3D9D4" points="396.4604,500.7695,406.4604,504.7695,396.4604,508.7695,400.4604,504.7695" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="402.4604" y1="504.7695" y2="504.7695" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="470.1172">17</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="112.7217" x="237.4307" y="440.2197">injectClasses(union</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="10.8418" x="237.4307" y="455.1685">of</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="248.2725" y="455.1685">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="39.0063" x="251.8843" y="455.1685">inject()</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="42.6182" x="237.4307" y="470.1172">results)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="280.0488" y="470.1172">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="20.96" x="283.6606" y="470.1172">into</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.2026" x="237.4307" y="485.0659">bootstrap</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36.1372" x="237.4307" y="500.0146">loader</text></g><g class="message" data-participant-1="AG" data-participant-2="S"><polygon fill="#D3D9D4" points="622.4375,559.6157,632.4375,563.6157,622.4375,567.6157,626.4375,563.6157" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="628.4375" y1="563.6157" y2="563.6157" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="543.9121">18</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="62.1372" x="237.4307" y="528.9634">configure()</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="40.46" x="237.4307" y="543.9121">returns</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="66.4536" x="237.4307" y="558.8608">Transform[]</text></g><g class="message" data-participant-1="AG" data-participant-2="BB"><polygon fill="#D3D9D4" points="707.502,633.4106,717.502,637.4106,707.502,641.4106,711.502,637.4106" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="211.9707" x2="713.502" y1="637.4106" y2="637.4106" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="218.9707" y="610.2327">19</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="84.519" x="237.4307" y="587.8096">type(is(target))</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="186.3926" x="237.4307" y="602.7583">.transform(Advice.to(interceptor)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="62.1499" x="237.4307" y="617.707">.on(named</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="299.5806" y="617.707">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="7.5918" x="303.1924" y="617.707">+</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="102.5908" x="237.4307" y="632.6558">takesArguments))</text></g><g class="message" data-participant-1="BB" data-participant-2="JVM"><polygon fill="#D3D9D4" points="36,737.103,26,741.103,36,745.103,32,741.103" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="30" x2="718.502" y1="741.103" y2="741.103" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="42" y="698.9763">20</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="79.4663" x="60.46" y="661.6045">installOn(inst)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="23.1182" x="60.46" y="676.5532">with</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="91.7236" x="60.46" y="691.502">REDEFINITION</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="90.3335" x="60.46" y="706.4507">(already-loaded</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="43.3481" x="60.46" y="721.3994">classes</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="103.8081" y="721.3994">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="18.7891" x="107.4199" y="721.3994">are</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.209" x="60.46" y="736.3481">redefined</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="114.6689" y="736.3481">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="22.4009" x="118.2808" y="736.3481">too)</text></g><g class="message" data-participant-1="AG" data-participant-2="JVM"><polygon fill="#D3D9D4" points="36,781.0005,26,785.0005,36,789.0005,32,785.0005" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="30" x2="210.9707" y1="785.0005" y2="785.0005" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="42" y="772.7712">21</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="114.188" x="60.46" y="765.2969">addShutdownHook(</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="144.5107" x="60.46" y="780.2456">jvmxrayagent::shutdown)</text></g><g class="message" data-participant-1="BS" data-participant-2="JVM"><polygon fill="#D3D9D4" points="36,854.7954,26,858.7954,36,862.7954,32,858.7954" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;stroke-dasharray:2,2;" x1="30" x2="132.1963" y1="858.7954" y2="858.7954" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="14.46" x="42" y="831.6174">22</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="46.9663" x="60.46" y="809.1943">premain</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="44.0718" x="60.46" y="824.1431">returns,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="62.1563" x="60.46" y="839.0918">application</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="36.8354" x="60.46" y="854.0405">main()</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="3.6118" x="97.2954" y="854.0405">&nbsp;</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="25.2891" x="100.9072" y="854.0405">runs</text></g><!--SRC=[hLVTK-Cs47_FNw7I5sTQ699m7F3G6JiVN6uEk6cWBwKFYhLs1BBaasIIjDF_lIlR0OKuz0RVKpBUt_xsKoljJxccQKQ9e6jLM68oi5JIZddaCgUQPcHEuyTKgqAoeH9Aav_xlNuuw7a8iw1CBRbCIKA50KzIgsa9clIEFG63X1R2JfIqrpG34cfEHREyjZeQZCv79ysG6VyRI6_W2KEjrNAVPYbyYpfIce6kfU5fD1dwtBVS2l3KzmCglquzqRMo4Eqaz6pG7qIlKRuFeycm_t7Y8M91ZI7_T0ZPPHiFpazEdAGX2a8-0SMlErgz_iduz1JbeRMQpmiBqrZ9Ce3Zphz-iIreK7QTmt27PCVD5_1q1tn-5er6OICut04FewWt73M2nplWyCEm7vxxOFXMW8oXJDXNgYsFUKwbtPyx7zIOnZ2sIk-hv4RSK492ll04ld09pRpFqhq5kiIlUJDr9NfRiwh_RlUxVbdj2yXlW5XbkP8WxJlQp-V9KPEci8Vbj3yPV7pDKWVgiqZ5eAKZZ5ewfwOj3OqjV-9s_QvJEU8qKvBjRwWDeB7kCulj-ffo_78UDfyY-aOcZQKMtkNyzvdtRHK6ulOPZuKgM4iE3J7UTwbewmiEcA8jHwBTLTYIGmcKjsrb77u9zdFR-b3TjZmu85eF6eEZUF-W-LuMBl76mQIqRbeb1FOSLzAqBJLltRLuvkF7bXmBMD5KoPOiSwT4zRfrTgNLIhHamPvxto3tITJy0LeVeOpcBHaUJElQv2-FeH_1v7g_RTykUIQe_05NjjetApSNx_yzG3Plooim1gTCA7WgYO34UXZlDVcLCkOsfUEj8gzgxVAzVVQXGmkhP97DtThKw_ZvF_ZynzK1eORWxxOWTAFoNaPAMMCrpKjKDDi6FJnbAqtNzx8Sh2KalDo6p40QfUyi5wQKp-wQvBLiMnIjyGKH5OoXWTATgE3kEgfSYJhX9Jdy3GsI2tAbM27W9WTS3U_baS8_rISpKRhK3RWqjblhpEvGHoZAQkj1hb45JOFvzJcg8rCAZmww7SGxBLGQkatfA57QxPb1yYsMNRINWXq1Bb4QiE1eHnUk5O8PxZuoTG09oob-frZPm1H9mbTTtts6vWay0GwioYXPBXG-Q91toghn4NG9DuGLkU0nlgpO9XBKvX8F0HLOxAquofg4EiM_Mx6N6cwO82KU7Q3nWapB3tGkeCg8dwSAN0OE9YYaEsygUU7GO71nDbrtfocSl7N3bFa5xLd5QPhmjD1GAjb2uvrrgwaqcCxipxzgP1GXr6rY0JS1FWKn1rsNGhj11Y5xuZ4SMHMKjsWCEIRRGPGC99Q5aL-8fOzWCFWYmoIORhU3j4YERLv6XAKGuaPMJK6Mt2x8x-FHU3AzdjvERwv9G8N6pMPzM0R1gWKP33vb05rdaE1EnOXLQfFLYXXFusnHMAQMyfDIZy6zh7kfhCN5XQc5wCwC73whvHeookKcALYwl2gpIxMJk8GLqlm7]--></g></svg></p>
+<p>Notes on the sequence:</p>
+<ol>
+<li><strong>Agent classes vs injected classes.</strong> <code>AgentBootstrap</code> (<code>Premain-Class</code> in the manifest) creates a <code>URLClassLoader</code> over the agent JAR and calls <code>jvmxrayagent.start</code> through it. <code>-javaagent</code> also puts the agent JAR on the system class path, and <code>URLClassLoader</code> delegates to its parent first, so the agent's classes are defined by the system loader (<code>-Xlog:class+load=debug</code> on JDK 25 shows <code>jvmxrayagent</code>, <code>AgentInitializer</code> and the sensors loaded by <code>AppClassLoader</code>). Advice code, however, is inlined into JDK classes such as <code>java.io.File</code>, which only see the bootstrap classloader. That is why sensors list helper classes in <code>inject()</code>: <code>SensorUtils.injectClasses</code> copies their bytecode into the bootstrap loader with Byte Buddy's <code>ClassInjector.UsingInstrumentation</code>. See <a href="#classloaders">Classloaders</a>.</li>
+<li><strong>Home directory.</strong> <code>jvmxray.test.home</code> uses <code>{test.home}/agent/</code>; <code>jvmxray.home</code> uses <code>{home}/jvmxray/agent/</code>; with neither set the agent uses <code>${project.basedir or user.dir}/.jvmxray/jvmxray/agent/</code>. Setting both is an error. In test mode the agent rewrites <code>logback.xml</code> on every start.</li>
+<li><strong>The initialization order is fixed.</strong> Properties and logging must exist before <code>LogProxy</code> is used; the code marks this block "don't modify".</li>
+<li><strong>One <code>AgentBuilder</code> for all sensors.</strong> It ignores <code>org.jvmxray.agent*</code>, <code>java.util.concurrent*</code>, Logback/SLF4J (relocated and not), <code>org.jvmxray.platform.shared.log*</code> and <code>org.jvmxray.platform.shared.util*</code> so the agent does not instrument its own logging path. <code>disableClassFormatChanges()</code> plus <code>REDEFINITION</code> means advice is limited to what redefinition allows: no new fields or methods on JDK classes.</li>
+<li><strong>Failures are contained.</strong> A sensor that fails to load, initialize or transform is logged to <code>agent-PLATFORM.log</code> and skipped; <code>premain</code> catches everything, so the application still starts.</li>
+</ol>
+<p>On shutdown the hook calls each sensor's <code>shutdown()</code> and <code>LogProxy.shutdown()</code>, and a second hook stops the isolated <code>LoggerContext</code> to flush appenders.</p>
+<h3 id="classloaders">Classloaders</h3>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="DESCRIPTION" height="729px" preserveAspectRatio="none" style="width:660px;height:729px;max-width:100%;height:auto" version="1.1" viewBox="0 0 440 486" width="660px" zoomAndPan="magnify"><defs /><g><rect fill="#212A31" height="486" style="stroke:none;stroke-width:1;" width="440" x="0" y="0" /><!--cluster Bootstrap loader--><g class="cluster" data-entity="Bootstrap loader" data-source-line="170" data-uid="ent0002" id="cluster_Bootstrap loader"><path d="M28,247 L128.0127,247 A7.5,7.5 0 0 1 133.0127,252 L140.0127,267.9487 L242,267.9487 A5,5 0 0 1 247,272.9487 L247,474 A5,5 0 0 1 242,479 L28,479 A5,5 0 0 1 23,474 L23,252 A5,5 0 0 1 28,247" fill="#262F37" style="stroke:#DFC27F;stroke-width:1.5;" /><line style="stroke:#DFC27F;stroke-width:1.5;" x1="23" x2="140.0127" y1="267.9487" y2="267.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="104.0127" x="27" y="261.1938">Bootstrap loader</text></g><!--cluster System loader (application class path)--><g class="cluster" data-entity="System loader .application class path." data-source-line="174" data-uid="ent0005" id="cluster_System loader .application class path."><path d="M19,113 L251.958,113 A7.5,7.5 0 0 1 256.958,118 L263.958,133.9487 L391,133.9487 A5,5 0 0 1 396,138.9487 L396,206 A5,5 0 0 1 391,211 L19,211 A5,5 0 0 1 14,206 L14,118 A5,5 0 0 1 19,113" fill="#262F37" style="stroke:#DFC27F;stroke-width:1.5;" /><line style="stroke:#DFC27F;stroke-width:1.5;" x1="14" x2="263.958" y1="133.9487" y2="133.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="236.958" x="18" y="127.1938">System loader (application class path)</text></g><!--entity URL--><g class="entity" data-entity="URL" data-source-line="178" data-uid="ent0008" id="entity_URL"><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="233.8906" x="163" y="4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="213.8906" x="173" y="26.1938">URLClassLoader over the agent JAR</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="153.9307" x="173" y="41.1426">created by AgentBootstrap</text></g><!--entity JDK--><g class="entity" data-entity="JDK" data-source-line="171" data-uid="ent0003" id="entity_JDK"><rect fill="#2E3944" height="64.8462" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="194.8462" x="34.5" y="272" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="71.519" x="44.5" y="294.1938">JDK classes</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="174.8462" x="44.5" y="309.1426">java.io.File, ProcessBuilder, ...</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="105.5044" x="44.5" y="324.0913">with inlined advice</text></g><!--entity INJ--><g class="entity" data-entity="INJ" data-source-line="172" data-uid="ent0004" id="entity_INJ"><rect fill="#2E3944" height="64.8462" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="207.0972" x="31.5" y="406" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="86.7217" x="41.5" y="428.1938">Injected copies</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="143.019" x="41.5" y="443.1426">MCC, MCCScope, GUID</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="187.0972" x="41.5" y="458.0913">+ union of every sensor's inject()</text></g><!--entity APP--><g class="entity" data-entity="APP" data-source-line="175" data-uid="ent0006" id="entity_APP"><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="130.5571" x="22.5" y="153" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="110.5571" x="32.5" y="175.1938">Application classes</text></g><!--entity AGT--><g class="entity" data-entity="AGT" data-source-line="176" data-uid="ent0007" id="entity_AGT"><rect fill="#2E3944" height="64.8462" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="215.8062" x="172" y="138" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="187.1797" x="182" y="160.1938">Agent JAR, added by -javaagent</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="195.8062" x="182" y="175.1426">jvmxrayagent, sensors, LogProxy,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="129.3716" x="182" y="190.0913">agent.shadow.logback</text></g><g class="link" data-entity-1="APP" data-entity-2="JDK" data-uid="lnk9" id="link_APP_JDK"><polygon fill="#D3D9D4" points="121.4338,271.8014,122.3825,261.9983,119.8527,267.058,114.793,264.5281,121.4338,271.8014" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M93.5726,188.2179 C100.5563,209.1688 110.7735,239.8205 119.5364,266.1093" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="26.0063" x="112" y="235.1938">calls</text></g><g class="link" data-entity-1="JDK" data-entity-2="INJ" data-uid="lnk10" id="link_JDK_INJ"><polygon fill="#D3D9D4" points="134.2769,405.6832,138.0714,396.5946,134.1633,400.6845,130.0734,396.7764,134.2769,405.6832" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M132.7186,337.1173 C133.1901,357.8631 133.6682,378.8987 134.1406,399.6848" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="89.5972" x="141.4209" y="369.1938">advice resolves</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="100.439" x="136" y="384.1426">classes here only</text></g><g class="link" data-entity-1="AGT" data-entity-2="INJ" data-uid="lnk11" id="link_AGT_INJ"><polygon fill="#D3D9D4" points="223.3179,405.845,232.9492,403.7862,227.3615,402.904,228.2437,397.3164,223.3179,405.845" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M283.0138,203.0176 C285.6514,248.6368 283.8775,333.5513 242,388 C236.7591,394.8142 235.2101,397.1957 228.1703,402.3158" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="146.6626" x="285" y="302.1938">SensorUtils.injectClasses</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="141.6416" x="287.5105" y="317.1426">bytecode copy at startup</text></g><g class="link" data-entity-1="URL" data-entity-2="AGT" data-uid="lnk12" id="link_URL_AGT"><polygon fill="#D3D9D4" points="280,137.8834,284,128.8834,280,132.8834,276,128.8834,280,137.8834" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M280,54.299 C280,77.4834 280,106.5343 280,131.8834" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="62.1309" x="282" y="86.1938">parent-first</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="59.998" x="283.0664" y="101.1426">delegation</text></g><!--SRC=[hLTHSzis37xths2pXxKtnrVRcTlqONUI76VEl5okRjxy0akmmuGYDP9oektstmTATg9PKguNzYNd4C1701y8GEyo3TiKc812vPQP52r8w9a7BZFGaB8rn0zRhNAPH4eepNuQ3KV1U5ZJC7UGg4Skjsm3mc1DiZVJ4ZKRVgm94jn0BknCINiDAR90Sn3jylsjq_7qV7hMhhBaVoCRZcl2G6lrs6LP2b-33fLEKE-bmIISHNNiRzmAh9btArH-JMgYQsKnR2JqytWq3e-rwZvCPz7eqwoc4GimXltJOwo9TZ4-FpjpafOe6FiTWKuRLiFHsSLaGlB0MitNkSLvh6GPmCVUltMoBMfKjiWmQe0qt7nHdZUKpp-7qsdGgXmqbACm74RJLkMBXdBmQpGApklA-5UECiOoOJUWBOzv1j9svwwkr9h68BPATp5v4BTGoDY2Rt319RRZFaix2RgaqwmTkXAzRbdntwn-LozFNG7L2o1MQQOaIlk6yglZP6G9M-n0cOncuq_7AFj0woXI9UZfI08Mrc1yOI2sVCTjyQPNEUMGAfbq5zH1ePNtfQLoFOQyU7aFXwCGNicaiM3nJSv_t_NrktA3iN_6Ow7on1D3OqppRYjyVQ46a_jYRBGRXPuOIf3SjvIf-Mseddtv0UrB3pK8xqPZg1LtDvhlHU6I9WubnRjebH1KSrn9uqirzwvQUlFnWoV67Jx1LabFbBKp0bruPrTQhOGd2jNSsnfv7KIjxz7x2QMGUIBS6szkifTbw4SWkThthTj7dWgGFs1agwvUUHYyxGl8k_QlfjvXgJa9bRB6Qg9FABTmdPJNl4oRawlf7zKMZsObxs470wu6CthIVNQZLOp6X3btlRpF1eF1IZvoUqTDID1kc318TZp64mQ64Sx_WUVIrHqfnIhZ3lpFAEep-hEa0qA_l9rFL_8Nbal7Wzemt26zEuFIAFspeJkS_ViF9Vhy-egYVOvgMT3UdUv3OkyXomIFeIIq-YB9mDvzQCGQ7EkXAT63cviZnRBTNmLV-nHYGZ6i2tRgabFE0ShJBdtIK9J_zVSkcpvRg2tbxAdehsGf6bHVf0EXjkxhjRhhyXj5KhlhzkiYShuigc0KPO7PEzoF7F9X9MEDO2ilIi-UIIqH2Q3Nen3OwUblZWRsXIQU4ARdVhipIXwTLLnHb4Q9dUDZdm5gd1gPagBeaMyrWsKPrgtbmWmgCg93dQmBYx7RU8dAWe5r3LpRFEkHBoM2G_hYdXbvUxhXsb3I4XIuBPF_7m00]--></g></svg></p>
+<p>A class in the injected set exists twice: once in the system loader, used by the agent's startup code, and once in the bootstrap loader, used by advice. The two copies are different classes with separate static state. On JDK 25, <code>-Xlog:class+load=debug</code> shows <code>org.jvmxray.platform.shared.util.MCC</code> defined first by <code>AppClassLoader</code> and then by <code>bootstrap</code>.</p>
+<h2 id="sensor-event-flow">Sensor event flow</h2>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="ACTIVITY" height="1271px" preserveAspectRatio="none" style="width:579px;height:1271px;max-width:100%;height:auto" version="1.1" viewBox="0 0 386 847" width="579px" zoomAndPan="magnify"><defs /><g><rect fill="#212A31" height="847" style="stroke:none;stroke-width:1;" width="386" x="0" y="0" /><ellipse cx="180.8403" cy="20" fill="#A6BFC3" rx="10" ry="10" style="stroke:#222222;stroke-width:1;" /><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="201.3398" x="80.1704" y="50" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="181.3398" x="90.1704" y="72.1938">App calls ProcessBuilder.start()</text><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="324.3892" x="18.6458" y="104.9487" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="304.3892" x="28.6458" y="127.1426">@OnMethodEnter: MCCScope.enter: scope Process</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="198.7197" x="28.6458" y="142.0913">first scope on thread: new trace_id</text><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="172.4707" x="94.605" y="174.8462" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="152.4707" x="104.605" y="197.04">Original method body runs</text><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="313.4585" x="24.1111" y="229.7949" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="293.4585" x="34.1111" y="251.9888">@OnMethodExit(onThrowable): shouldCapture('E')</text><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="249.0361" x="56.3223" y="340.1155" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="219.667" x="66.3223" y="362.3093">Build map: operation, command, args,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="229.0361" x="66.3223" y="377.2581">execution_time_ms, status / error_class</text><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="295.2852" x="33.1978" y="410.0129" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="275.2852" x="43.1978" y="432.2068">LogProxy.logMessage(namespace, INFO, map)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="247.1016" x="43.1978" y="447.1555">+ caller, + MCC (trace_id, scope_chain, ...)</text><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="229.5679" x="66.0564" y="479.9104" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="209.5679" x="76.0564" y="502.1042">AgentLogger.logEvent: + AID, + CID</text><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="339.6807" x="11" y="535.936" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="319.6807" x="21" y="558.1299">logger(org.jvmxray.events.system.process).info(k=v, ...)</text><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="272.1987" x="44.741" y="590.8848" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="252.1987" x="54.741" y="613.0786">logback.xml: logger level and appender-refs</text><rect fill="#2E3944" height="34.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="321.2852" x="20.1978" y="645.8335" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="301.2852" x="30.1978" y="668.0273">agent-SYSTEM-events.log, JSON, syslog, SQLite ...</text><polygon fill="#28323B" points="83.645,284.7437,278.0356,284.7437,290.0356,299.6924,278.0356,314.6411,83.645,314.6411,71.645,299.6924,83.645,284.7437" style="stroke:#DFC27F;stroke-width:0.5;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="43.3608" x="184.8403" y="326.835">capture</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="194.3906" x="83.645" y="296.9375">SensorGuard busy on this thread,</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="125.7471" x="83.645" y="311.8862">or op not in captures?</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="23.1182" x="290.0356" y="296.9375">skip</text><polygon fill="#28323B" points="180.8403,700.7822,192.8403,712.7822,180.8403,724.7822,168.8403,712.7822,180.8403,700.7822" style="stroke:#DFC27F;stroke-width:0.5;" /><rect fill="#2E3944" height="49.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="243.2534" x="59.2136" y="744.7822" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="223.2534" x="69.2136" y="766.9761">finally: MCCScope.exit: scope Process</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="212.4624" x="69.2136" y="781.9248">last scope on thread: context cleared</text><ellipse cx="180.8403" cy="825.6797" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1;" /><ellipse cx="180.8403" cy="825.6797" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="30" y2="50" /><polygon fill="#D3D9D4" points="176.8403,40,180.8403,50,184.8403,40,180.8403,44" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="84.9487" y2="104.9487" /><polygon fill="#D3D9D4" points="176.8403,94.9487,180.8403,104.9487,184.8403,94.9487,180.8403,98.9487" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="154.8462" y2="174.8462" /><polygon fill="#D3D9D4" points="176.8403,164.8462,180.8403,174.8462,184.8403,164.8462,180.8403,168.8462" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="209.7949" y2="229.7949" /><polygon fill="#D3D9D4" points="176.8403,219.7949,180.8403,229.7949,184.8403,219.7949,180.8403,223.7949" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="390.0129" y2="410.0129" /><polygon fill="#D3D9D4" points="176.8403,400.0129,180.8403,410.0129,184.8403,400.0129,180.8403,404.0129" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="459.9104" y2="479.9104" /><polygon fill="#D3D9D4" points="176.8403,469.9104,180.8403,479.9104,184.8403,469.9104,180.8403,473.9104" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="514.8591" y2="535.936" /><polygon fill="#D3D9D4" points="176.8403,525.936,180.8403,535.936,184.8403,525.936,180.8403,529.936" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="570.8848" y2="590.8848" /><polygon fill="#D3D9D4" points="176.8403,580.8848,180.8403,590.8848,184.8403,580.8848,180.8403,584.8848" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="625.8335" y2="645.8335" /><polygon fill="#D3D9D4" points="176.8403,635.8335,180.8403,645.8335,184.8403,635.8335,180.8403,639.8335" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="314.6411" y2="340.1155" /><polygon fill="#D3D9D4" points="176.8403,330.1155,180.8403,340.1155,184.8403,330.1155,180.8403,334.1155" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="290.0356" x2="360.6807" y1="299.6924" y2="299.6924" /><polygon fill="#D3D9D4" points="356.6807,505.936,360.6807,515.936,364.6807,505.936,360.6807,509.936" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="360.6807" x2="360.6807" y1="299.6924" y2="712.7822" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="360.6807" x2="192.8403" y1="712.7822" y2="712.7822" /><polygon fill="#D3D9D4" points="202.8403,708.7822,192.8403,712.7822,202.8403,716.7822,198.8403,712.7822" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="680.7822" y2="700.7822" /><polygon fill="#D3D9D4" points="176.8403,690.7822,180.8403,700.7822,184.8403,690.7822,180.8403,694.7822" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="264.7437" y2="284.7437" /><polygon fill="#D3D9D4" points="176.8403,274.7437,180.8403,284.7437,184.8403,274.7437,180.8403,278.7437" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="724.7822" y2="744.7822" /><polygon fill="#D3D9D4" points="176.8403,734.7822,180.8403,744.7822,184.8403,734.7822,180.8403,738.7822" style="stroke:#D3D9D4;stroke-width:1;" /><line style="stroke:#D3D9D4;stroke-width:1;" x1="180.8403" x2="180.8403" y1="794.6797" y2="814.6797" /><polygon fill="#D3D9D4" points="176.8403,804.6797,180.8403,814.6797,184.8403,804.6797,180.8403,808.6797" style="stroke:#D3D9D4;stroke-width:1;" /><!--SRC=[hLTDR-Cs4BthLx3eOMNKKTTswjquA5fPjhSkyh65SobGmA2baSo48bMIIgmM_UyTodQZnbAm2FScQTwy8MUUPiXl2aMpd19EAraQedCmL51FFp1HK4Lpig7nGwPaAP98Sgd8jyF1C1mD6WYzfObyOY8ZAUKQ6fQ3cnAWoE1zmv10Iajk5bAO6ve32HMZlDr-Y3eRpIvcv-sG5ViBo63KC8PAoQSkpzhu6lLKgWJKmHgEfukeoNt738U6UpTWlwvnmtGZ3KnF4lfnD1nDNwAQQvWjek67HGCHSwer-TiZv9HjFheuFxUMbbqGyWjG_7hYDHYUpyTZj8V6ABOf3InZAUeDlFV-QHRRW09fgWAY4vAJPJw3boVWYu_JsIni1OSdu6Ww7KIpLl3y11p-40t3YoOO_Yn1n50dx3DLXiMieC9qvwu9QarZ61kfkYfvDBUKa90hbi8L4z3E-v-riq2Vy6lHJhqtlUwvh_-f-grUTbqRQWeWbdaX1GZp1larUGhqf1bqi8o7Yz67boo7ZJPPX4p0SI49DNH3jIiDZGrxPAPwqryvOpIN8kaMr17GMlULGRc-f9m__m_7JrFwIYQreGRUjFWl2z-CLMg8tJCUSracZXmAOfnt6NTT2pQOqfKZLNOKEd98ZdPNAMFpIr7FhlMXohKys22S6ut6LjpTQBwKXGcSE9WKPz5Apb5pJ0hjMchch5hyv-C7Huujx6WcXIFBnZfHLJbdLnWbkICBQkvjZRn98ZVtuFmBvRHmPBZNphKfdWz3NuF9QjzLjqyivrHyXP4jkthbSV2s7q0yRMUUDmcB0jiSvvfyLZ86hQSbimqugEr-xzAR_7mhhi5iPJAt7MH2hgDe5Si20jY_Q_joTFTIfhGvVCCqcQt2yzg427WYHc7tMRC4EMyLovYWdEGrC_uzIKLKAVJ_uksOyQMus-9jXsuuz33MLfOyYMXXIWN-k_axN21BYRy2eQNwLDg6lIbrjG_Dz25-_m-1kvS5dhOCDaBSSKsWV-eX00JnCQL5pmEy_17_OEnXxYPrDgo89-WDYjhIz-q9CgSYwUESoNGVSR23kBIsjM4vh7FThqyZfIRV4y3BcbhNzvrBItabCypLhWgupAunOzZPVO5pK-Dv4lfaUREuxTk8DlvtTMr0zV49qqxyOmhx-moluorbkA0W27erUMZ73KR8i8B8Ft_4rmawXykPvOYMinh6QuGlLHRSF-OxHQi0B5G7kiABIHuK-shs0YPIwJ_y-DY8WSxsIXtiSZuXUoR2qPqJp0cXHG421NIc8Drlk1w1PwlVLtVpwxD367JharzNjpUuaKhNRwlVhXYUtp3CfOSCBFKcgPK8hvgIGqcyL1ncjaLmjf72pk0P2wW2r1nEqU9V]--></g></svg></p>
+<p>Step by step, using the process sensor (<code>ProcessInterceptor.ProcessBuilderStart</code>):</p>
+<ol>
+<li>Byte Buddy has inlined the interceptor's <code>@Advice.OnMethodEnter</code> and <code>@Advice.OnMethodExit</code> methods into <code>ProcessBuilder.start()</code>.</li>
+<li>On entry, <code>MCCScope.enter("Process")</code> calls <code>MCC.enterScope</code>. If this is the first scope on the thread, MCC clears the context and generates a <code>trace_id</code>; otherwise the new scope inherits the existing one. MCC sets <code>scope_depth</code>, <code>parent_scope</code> and <code>scope_chain</code>.</li>
+<li>On exit, <code>shouldCapture('E')</code> runs inside <code>AbstractSensor.executeSafely</code>, which consults the thread-local <code>SensorGuard</code> so sensors do not report the agent's own work, and checks the <code>jvmxray.agent.sensor.process.captures</code> flags.</li>
+<li>The interceptor builds a <code>Map&lt;String,String&gt;</code> and calls <code>LogProxy.logMessage</code>. <code>LogProxy</code> adds <code>caller</code> (first stack frame outside <code>java.</code>, <code>javax.</code>, <code>sun.</code>, <code>jdk.</code>, <code>net.bytebuddy</code> and <code>org.jvmxray</code>) and merges MCC fields without overwriting sensor fields.</li>
+<li><code>AgentLogger.logEvent</code> adds <code>AID</code> and <code>CID</code> from <code>agent.properties</code> and logs the map, formatted as <code>key=value, key=value</code>, on the logger named after the sensor's namespace.</li>
+<li>Logback applies the level and appenders configured for that namespace.</li>
+<li><code>MCCScope.exit("Process")</code> pops the scope in a <code>finally</code> block. When the last scope on the thread exits, MCC removes the thread's context, which keeps pooled threads from leaking correlation data into the next request.</li>
+</ol>
+<p>Correlation across nested sensors on the same thread:</p>
+<pre><code class="language-text">trace_id=ABC, scope_chain=HTTP,             scope_depth=1, parent_scope=none
+trace_id=ABC, scope_chain=HTTP&gt;SQL,         scope_depth=2, parent_scope=HTTP
+trace_id=ABC, scope_chain=HTTP&gt;SQL&gt;FileIO,  scope_depth=3, parent_scope=SQL
+</code></pre>
+<p>Correlation is per thread. Work handed to another thread starts a new <code>trace_id</code> unless code calls <code>MCC.wrap(...)</code> or <code>MCC.captureContext()</code>/<code>restoreContext()</code>. MCC also runs a defensive TTL cleanup (<code>-Dorg.jvmxray.agent.mcc.ttl.seconds</code>, default 300) for scopes a buggy sensor never closed; the <code>mcc_ttl_cleanups</code> counter in monitor events should stay at 0.</p>
+<h2 id="sensors">Sensors</h2>
+<p>Each sensor is one class under <code>org.jvmxray.agent.sensor</code>, registered in <code>agent.properties</code> by a <code>jvmxray.sensor.&lt;suffix&gt;</code> line. The <strong>State</strong> column comes from a probe program run on JDK 25 (2026-12-01) that exercised each sensor's targets with the agent attached. "Breaks app" means the instrumented JDK method threw <code>IllegalAccessError</code> into the application (<a href="#known-gaps">Known gaps</a>); "not exercised" means the probe did not reach the target.</p>
+<table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Watches</th>
+<th>Namespace (<code>org.jvmxray.events.</code> + ...)</th>
+<th>Fields worth alerting on</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fileio</code></td>
+<td><code>File.delete/createNewFile/renameTo</code>; <code>Files.createFile/write/readString/readAllBytes/delete/copy/move/createSymbolicLink/setPosixFilePermissions/setOwner</code>; <code>FileInputStream</code> and <code>FileOutputStream</code> open, read, write, close</td>
+<td><code>io.fileio</code></td>
+<td><code>is_sensitive</code> (path matches <code>jvmxray.io.monitor.patterns</code>), <code>world_writable</code>, <code>new_permissions</code>, <code>new_owner</code>, <code>target_path</code> (symlinks), <code>bytes_written</code></td>
+<td>Works</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td><code>ProcessBuilder.start()</code>, the six <code>Runtime.exec</code> overloads</td>
+<td><code>system.process</code></td>
+<td><code>command</code>, <code>args</code>, <code>working_dir</code>, <code>caller</code></td>
+<td>Works. One <code>Runtime.exec</code> can log several events, since <code>exec</code> delegates to <code>ProcessBuilder.start</code></td>
+</tr>
+<tr>
+<td><code>serialization</code></td>
+<td><code>ObjectInputStream.readObject/resolveClass</code>, <code>ObjectOutputStream.writeObject</code>; Jackson <code>ObjectMapper.readValue(String, Class)</code>; Gson <code>Gson.fromJson(String, Class)</code>; XStream <code>XStream.fromXML(String)</code></td>
+<td><code>serialization.deserialize</code>, <code>.resolve</code>, <code>.serialize</code>, <code>.json</code>, <code>.gson</code>, <code>.xml</code></td>
+<td><code>dangerous_class</code> (known gadget classes), <code>deserialized_class</code>, <code>polymorphic_deserialization</code>, <code>dangerous_class_reference</code>, <code>xxe_risk</code>, <code>risk_level</code></td>
+<td>Java serialization works. Gson fails to transform (<code>Advice$Thrown</code> error in <code>agent-PLATFORM.log</code>). Jackson and XStream not exercised</td>
+</tr>
+<tr>
+<td><code>configuration</code></td>
+<td><code>System.getProperty/setProperty/getenv</code>, <code>Properties.load/loadFromXML/store</code>, <code>Preferences.get/put</code></td>
+<td><code>config.property</code>, <code>.environment</code>, <code>.file</code>, <code>.preferences</code></td>
+<td><code>critical_security_modification</code> (<code>java.security.manager</code>/<code>policy</code> set), <code>sensitive_property_modification</code>, <code>credential_env_access</code>, <code>bulk_env_access</code></td>
+<td>Works. Noisy: every property and variable read at startup</td>
+</tr>
+<tr>
+<td><code>uncaughtexception</code></td>
+<td><code>Thread.dispatchUncaughtException</code></td>
+<td><code>system.uncaughtexception</code></td>
+<td><code>exception_type</code>, <code>exception_location</code>, <code>stack_trace</code>, <code>incident_id</code>; JVM memory and thread state</td>
+<td>Works</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td><code>HttpServlet.service(request, response)</code> for the servlet API found at startup (Jakarta, then javax, then Spring <code>DispatcherServlet</code>)</td>
+<td><code>http.request</code>, <code>http.response</code></td>
+<td><code>path_traversal_attempt</code>, <code>sql_injection_pattern</code>, <code>xss_pattern</code>, <code>command_injection_pattern</code>, <code>suspicious_user_agent</code>, <code>security_headers_missing</code>; all headers at <code>DEBUG</code></td>
+<td>Transforms <code>javax.servlet.http.HttpServlet</code>; not exercised in a servlet container. See <a href="#what-to-capture">What to capture</a> for Jakarta</td>
+</tr>
+<tr>
+<td><code>lib</code></td>
+<td>Standalone: classpath JARs at startup, then new JARs every 60 s</td>
+<td><code>system.lib</code></td>
+<td><code>jar_path</code>, <code>sha256</code>, <code>groupId</code>, <code>artifactId</code>, <code>version</code>, <code>load_type</code> (<code>static</code>/<code>dynamic</code>)</td>
+<td>Works</td>
+</tr>
+<tr>
+<td><code>appinit</code></td>
+<td>Standalone, once at startup: JVM, OS, process, user, environment and system properties</td>
+<td><code>system.settings</code></td>
+<td><code>process_command</code>, <code>user_name</code>, <code>is_redacted</code></td>
+<td>Works. Values of secret-looking names are masked</td>
+</tr>
+<tr>
+<td><code>monitor</code></td>
+<td>Standalone, every 60 s: heap, threads, GC, deadlocks, agent health</td>
+<td><code>monitor</code></td>
+<td><code>agent_health_status</code>, <code>LogDiscardCount</code>, <code>mcc_ttl_cleanups</code></td>
+<td>Works</td>
+</tr>
+<tr>
+<td><code>socket</code></td>
+<td><code>Socket.connect(SocketAddress, int)</code>, <code>Socket.close()</code>, <code>ServerSocket.bind(SocketAddress, int)</code>, <code>ServerSocket.accept()</code></td>
+<td><code>net.socket.connect</code>, <code>.bind</code>, <code>.accept</code>, <code>.close</code></td>
+<td><code>dst</code>, <code>is_private_ip</code>, <code>ssl_protocol_deprecated</code>, <code>ssl_cipher_weak</code>, <code>ssl_certificate_expired</code></td>
+<td><strong>Breaks app</strong> on <code>Socket.connect</code></td>
+</tr>
+<tr>
+<td><code>crypto</code></td>
+<td><code>Cipher.getInstance(String)</code>, <code>Cipher.init(int, Key)</code>, <code>MessageDigest.getInstance(String)</code>, <code>KeyStore.load(InputStream, char[])</code>, <code>SSLSocket.setEnabledCipherSuites</code></td>
+<td><code>crypto.cipher</code>, <code>.cipher_init</code>, <code>.digest</code>, <code>.keystore</code>, <code>.ssl</code></td>
+<td><code>algorithm</code>, <code>weak_algorithm</code>, <code>weak_key_length</code>, <code>risk_level</code></td>
+<td><strong>Breaks app</strong> on <code>KeyStore.load</code>, so every TLS connection fails. <code>Cipher</code> and <code>MessageDigest</code> events are produced</td>
+</tr>
+<tr>
+<td><code>sql</code></td>
+<td><code>execute</code>, <code>executeQuery</code>, <code>executeUpdate</code>, <code>executeBatch</code> on every <code>PreparedStatement</code> implementation; <code>Connection.prepareStatement</code>; <code>Statement.close</code></td>
+<td><code>sql.query</code></td>
+<td><code>sql_text</code>, <code>is_parameterized</code>, <code>sql_operation_type</code>, <code>db_user</code>, <code>error_message</code></td>
+<td><strong>Breaks app</strong> on <code>PreparedStatement.executeQuery</code></td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td><code>ScriptEngineManager.getEngineByName/getEngineByExtension</code>; <code>ScriptEngine.eval</code>; <code>Compilable.compile</code></td>
+<td><code>script.execution</code></td>
+<td><code>suspicious_patterns</code> (<code>Runtime.exec</code>, <code>ProcessBuilder</code>, <code>Class.forName</code>, ...), <code>script_snippet</code>, <code>script_hash</code></td>
+<td><strong>Breaks app</strong> on <code>ScriptEngineManager.getEngineByName</code></td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td><code>java.net.http.HttpClient.send</code></td>
+<td><code>api.call</code></td>
+<td><code>request_uri</code>, <code>request_host</code>, <code>uses_tls</code>, <code>response_status</code></td>
+<td>Not exercised. Advice calls a private helper, the same defect as <code>socket</code></td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td><code>javax.servlet.http.HttpSession</code> attribute and invalidate calls, JAAS <code>LoginContext.login()</code>, Spring Security <code>AuthenticationManager.authenticate</code>, <code>Principal.getName()</code></td>
+<td><code>auth.session</code></td>
+<td><code>auth_action</code>, <code>auth_mechanism</code>, <code>auth_success</code>, <code>principal_name</code></td>
+<td>Not exercised. Two interceptors call private helpers, the same defect as <code>socket</code></td>
+</tr>
+<tr>
+<td><code>reflection</code></td>
+<td><code>Class.forName</code>, <code>Method.invoke</code>, <code>Constructor.newInstance</code>, <code>Field.get/set/setAccessible</code>, <code>AccessibleObject.setAccessible</code></td>
+<td><code>reflection.*</code></td>
+<td><code>command_execution</code>, <code>credential_access</code>, <code>security_manager_modification</code>, <code>suspicious_class</code></td>
+<td>Not registered by default; not exercised</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>InputStream.read(byte[])</code></td>
+<td><code>data.transfer</code></td>
+<td><code>bytes_transferred</code></td>
+<td>Logger <code>OFF</code> in shipped configurations</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td>Nothing</td>
+<td>none emitted</td>
+<td></td>
+<td><code>configure()</code> returns no transforms (recursive-logging issue)</td>
+</tr>
+<tr>
+<td><code>thread</code></td>
+<td>Nothing</td>
+<td>none emitted</td>
+<td></td>
+<td><code>configure()</code> returns no transforms (recursive-logging issue)</td>
+</tr>
+</tbody>
+</table>
+<p>The Maven build does not catch the breaking sensors: its Turtle workload never calls <code>Socket.connect</code>, <code>KeyStore.load</code>, a JDBC statement or a script engine under the agent. <code>API</code>, <code>AUTH</code>, <code>HTTP</code>, <code>NET</code>, <code>SCRIPT</code> and <code>SQL</code> logs are empty after every build (<a href="java-upgrade.md">java-upgrade.md</a>, step 4).</p>
+<h3 id="turning-sensors-on-and-off">Turning sensors on and off</h3>
+<p>Three independent switches, from coarse to fine:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Where</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jvmxray.sensor.&lt;suffix&gt;=&lt;class&gt;</code></td>
+<td><code>agent.properties</code></td>
+<td>Present: the sensor loads and instruments its targets. Absent or commented out with <code>#</code>: nothing is loaded and there is no overhead. Needs a restart.</td>
+</tr>
+<tr>
+<td><code>jvmxray.agent.sensor.&lt;x&gt;.enabled=false</code></td>
+<td><code>agent.properties</code></td>
+<td>Sensor loads but <code>configure()</code> returns no transforms. Read by <code>api</code>, <code>auth</code>, <code>configuration</code>, <code>crypto</code>, <code>data</code>, <code>reflection</code>, <code>script</code>, <code>serialization</code> and <code>thread</code> only. Needs a restart.</td>
+</tr>
+<tr>
+<td><code>&lt;logger name="org.jvmxray.events.&lt;family&gt;" level="..."/&gt;</code></td>
+<td><code>logback.xml</code></td>
+<td>Instrumentation stays in place; only output changes. <code>OFF</code> silences, <code>INFO</code> is normal, <code>DEBUG</code> adds verbose fields (HTTP headers, full crash state).</td>
+</tr>
+</tbody>
+</table>
+<p>Finer filters: <code>jvmxray.agent.sensor.fileio.captures</code> (<code>C</code>, <code>R</code>, <code>U</code>, <code>D</code>) and <code>jvmxray.agent.sensor.process.captures</code> (<code>E</code>) choose operations; <code>jvmxray.io.monitor.patterns</code> and <code>jvmxray.io.ignore.patterns</code> choose paths. See <a href="#agentproperties"><code>agent.properties</code></a>.</p>
+<h2 id="what-to-capture">What to capture</h2>
+<p>JVMXRay is most useful when you keep the events that are rare in a healthy service and meaningful when they appear. Volume runs the other way: in the quick-start run of <code>Hello.java</code>, 110 of 115 events were <code>system.settings</code> and <code>config.property</code> startup context (<a href="quick-start.html#3-see-events">chart</a>). In rough order of signal:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Namespace</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any process start from a service that has no reason to start one</td>
+<td><code>system.process</code></td>
+<td>The usual end of remote code execution. Baseline per service; alert on the first unexpected <code>command</code>.</td>
+</tr>
+<tr>
+<td>Deserialization of a known gadget class</td>
+<td><code>serialization.*</code> with <code>dangerous_class</code> or <code>dangerous_class_reference</code></td>
+<td>Direct evidence of a deserialization exploit attempt.</td>
+</tr>
+<tr>
+<td>Security-relevant property change</td>
+<td><code>config.property</code> with <code>critical_security_modification=true</code></td>
+<td>Code setting <code>java.security.manager</code> or <code>java.security.policy</code> at runtime.</td>
+</tr>
+<tr>
+<td>JAR loaded after startup</td>
+<td><code>system.lib</code> with <code>load_type=dynamic</code></td>
+<td>Plugins, downloaded code or an attacker's payload. <code>sha256</code> identifies it.</td>
+</tr>
+<tr>
+<td>Sensitive file write, permission or owner change</td>
+<td><code>io.fileio</code> with <code>is_sensitive=true</code>, <code>world_writable=true</code>, <code>new_owner</code></td>
+<td>Credential theft, persistence, tampering.</td>
+</tr>
+<tr>
+<td>Script evaluation with dangerous content</td>
+<td><code>script.execution</code> with <code>suspicious_patterns</code></td>
+<td>Expression and template injection that reaches a script engine. Needs the <code>script</code> fix.</td>
+</tr>
+<tr>
+<td>Weak algorithms and protocols</td>
+<td><code>crypto.*</code> with <code>weak_algorithm</code>, <code>weak_key_length</code>; <code>net.socket.connect</code> with <code>ssl_protocol_deprecated</code></td>
+<td>Compliance and migration inventory, with <code>caller</code> pointing at the code. Needs the <code>crypto</code> and <code>socket</code> fixes.</td>
+</tr>
+<tr>
+<td>Request-level attack patterns</td>
+<td><code>http.request</code> with <code>path_traversal_attempt</code>, <code>sql_injection_pattern</code>, <code>command_injection_pattern</code></td>
+<td>Correlate with the deeper events on the same <code>trace_id</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="third-party-libraries-the-sensors-know-about">Third-party libraries the sensors know about</h3>
+<p>Most targets are JDK classes, which every application uses. Sensors also name these third-party classes:</p>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Class and method</th>
+<th>Sensor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jackson</td>
+<td><code>com.fasterxml.jackson.databind.ObjectMapper.readValue(String, Class)</code></td>
+<td><code>serialization</code></td>
+</tr>
+<tr>
+<td>Gson</td>
+<td><code>com.google.gson.Gson.fromJson(String, Class)</code></td>
+<td><code>serialization</code> (fails to transform today)</td>
+</tr>
+<tr>
+<td>XStream</td>
+<td><code>com.thoughtworks.xstream.XStream.fromXML(String)</code></td>
+<td><code>serialization</code></td>
+</tr>
+<tr>
+<td>Servlet API</td>
+<td><code>jakarta.servlet.http.HttpServlet</code> or <code>javax.servlet.http.HttpServlet</code>, <code>service(request, response)</code></td>
+<td><code>http</code></td>
+</tr>
+<tr>
+<td>Spring MVC</td>
+<td><code>org.springframework.web.servlet.DispatcherServlet</code> (fallback when no full servlet API is found)</td>
+<td><code>http</code></td>
+</tr>
+<tr>
+<td>Spring Security</td>
+<td><code>org.springframework.security.authentication.AuthenticationManager.authenticate</code></td>
+<td><code>auth</code></td>
+</tr>
+<tr>
+<td>Any JDBC driver</td>
+<td>Every class implementing <code>java.sql.PreparedStatement</code>, <code>Connection</code> or <code>Statement</code></td>
+<td><code>sql</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>serialization</code> sensor flags 31 gadget classes by name (<code>SerializationUtils</code>), among them Commons Collections <code>InvokerTransformer</code> and <code>ChainedTransformer</code>, <code>TemplatesImpl</code>, <code>JdbcRowSetImpl</code>, Spring <code>ObjectFactory</code>, Commons BeanUtils <code>BeanComparator</code>, Groovy <code>MethodClosure</code>, C3P0 <code>WrapperConnectionPoolDataSource</code> and <code>BadAttributeValueExpException</code>. The <code>lib</code> sensor covers every library indirectly: its <code>groupId</code>, <code>artifactId</code>, <code>version</code> and <code>sha256</code> fields are a runtime inventory you can match against vulnerability advisories.</p>
+<p><strong>How library classes are found.</strong> A sensor resolves a third-party class once, at startup, with <code>Class.forName</code> through the agent's classloader, whose parent is the system classloader. If the class does not resolve, the sensor skips that target silently. Two consequences:</p>
+<ul>
+<li>The agent JAR bundles the <code>javax.servlet</code> API, Jackson and Gson, so those always resolve. XStream, Spring and Jakarta resolve only when they are on the JVM classpath at startup.</li>
+<li>The HTTP sensor tries Jakarta first. In a Spring Boot fat JAR or an application server, Jakarta lives in the application's own classloader and is not visible at startup, so the sensor falls back to the bundled <code>javax</code> API. Jakarta applications (Spring Boot 3, Tomcat 10 and later) then produce no HTTP events.</li>
+</ul>
+<!-- TODO: verify HTTP and serialization events in a real servlet container and a Spring Boot fat JAR. -->
+<h3 id="gaps-worth-a-custom-sensor">Gaps worth a custom sensor</h3>
+<p>These are common security-relevant calls no sensor covers today. Each is a candidate for <a href="#extending-jvmxray-writing-a-sensor">writing a sensor</a>:</p>
+<ul>
+<li>JNDI lookups (<code>javax.naming.InitialContext.lookup</code>), the Log4Shell path.</li>
+<li>Outbound connections over NIO (<code>SocketChannel</code>), used by <code>java.net.http.HttpClient</code>, Netty and most async clients. The <code>socket</code> sensor covers only <code>java.net.Socket</code>.</li>
+<li>Apache HttpClient and OkHttp requests.</li>
+<li>XML parser configuration (<code>DocumentBuilderFactory</code>, <code>SAXParserFactory</code>) for XXE exposure.</li>
+<li>Jakarta <code>HttpSession</code> (the <code>auth</code> sensor names only <code>javax.servlet.http.HttpSession</code>).</li>
+</ul>
+<h2 id="key-distinctions">Key distinctions</h2>
+<p><strong>Injectable vs standalone sensors.</strong> Injectable sensors (<code>InjectableSensor</code>) observe specific methods and fire when application code calls them: HTTP, file I/O, sockets, SQL, process, crypto, serialization, configuration, authentication, script, API call, reflection, uncaught exception, data transfer, memory, thread. Standalone sensors (<code>Sensor</code> only) observe the JVM from outside and run on their own schedule: <code>MonitorSensor</code> (every 60 s), <code>LibSensor</code> (classpath at start, then polling for new JARs), <code>AppInitSensor</code> (once at start). Injectable events carry a meaningful <code>caller</code>; standalone events usually show <code>caller=unknown:0</code>.</p>
+<p><strong>Loading vs emitting.</strong> A <code>jvmxray.sensor.&lt;suffix&gt;</code> line in <code>agent.properties</code> loads the sensor and instruments its targets, which costs CPU whether or not anything is logged. The logger level in <code>logback.xml</code> decides whether its events are written. To remove a sensor's overhead, remove its property line; to silence it, set its logger to <code>OFF</code>.</p>
+<p><strong>Relocated vs unrelocated Logback.</strong> Inside the agent JAR, Logback is <code>agent.shadow.logback.*</code>. Configuration for the agent's context must use those names (JVMXRay's own appenders, such as <code>org.jvmxray.agent.log.appender.ShadedSQLiteAppender</code>, keep their names). The application's own Logback, if any, is untouched and configured separately.</p>
+<p><strong>Static vs dynamic JARs.</strong> <code>LibSensor</code> reports each classpath JAR once at startup (<code>load_type=static</code>) and then polls loaded classes for JARs it has not seen (<code>load_type=dynamic</code>). Polling defaults to 60 s; change it with the agent argument <code>lib.interval=&lt;seconds&gt;</code>. A JAR loaded and unloaded between polls is not reported.</p>
+<p><strong>Production vs test home.</strong> <code>-Djvmxray.home</code> is for real deployments and adds a <code>jvmxray/</code> level. <code>-Djvmxray.test.home</code> is what the Maven build uses: no extra level, and <code>logback.xml</code> is overwritten on every start.</p>
+<h2 id="packages">Packages</h2>
+<p>All source is under <code>src/main/java/org/jvmxray/</code>. One Maven module produces both JARs.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent.bootstrap</code></td>
+<td><code>AgentBootstrap</code>, the manifest <code>Premain-Class</code>; creates the isolated classloader.</td>
+</tr>
+<tr>
+<td><code>agent.bin</code></td>
+<td><code>jvmxrayagent</code>, the real agent: sensor loading, bootstrap injection, Byte Buddy installation, shutdown.</td>
+</tr>
+<tr>
+<td><code>agent.init</code></td>
+<td><code>AgentInitializer</code>: home directories, default resources, <code>agent.properties</code>, isolated Logback context.</td>
+</tr>
+<tr>
+<td><code>agent.proxy</code></td>
+<td><code>LogProxy</code> (entry point for sensor code), <code>AgentLogger</code> (writes to Logback), <code>ManagementProxy</code> (JMX data for crash reports).</td>
+</tr>
+<tr>
+<td><code>agent.sensor</code></td>
+<td>Sensor contracts: <code>Sensor</code>, <code>InjectableSensor</code>, <code>AbstractSensor</code>, <code>Transform</code>, <code>MethodSpec</code>.</td>
+</tr>
+<tr>
+<td><code>agent.sensor.&lt;family&gt;</code></td>
+<td>One package per sensor family (<code>api</code>, <code>auth</code>, <code>configuration</code>, <code>crypto</code>, <code>data</code>, <code>http</code>, <code>io</code>, <code>memory</code>, <code>monitor</code>, <code>net</code>, <code>reflection</code>, <code>script</code>, <code>serialization</code>, <code>sql</code>, <code>system</code>, <code>thread</code>, <code>uncaughtexception</code>), each with a <code>*Sensor</code>, its <code>*Interceptor</code> advice classes and helpers.</td>
+</tr>
+<tr>
+<td><code>agent.guard</code></td>
+<td><code>SensorGuard</code>, the thread-local re-entrancy guard.</td>
+</tr>
+<tr>
+<td><code>agent.util</code>, <code>agent.util.sensor</code></td>
+<td><code>SensorUtils</code> (loading, bootstrap injection), <code>ModuleOpener</code>, <code>StatsRegistry</code>, <code>JarMetadataExtractor</code>, <code>ServletDetector</code>, <code>RequestContextHolder</code>.</td>
+</tr>
+<tr>
+<td><code>agent.log.appender</code></td>
+<td><code>ShadedSQLiteAppender</code>, a Logback appender that writes <code>STAGE0_EVENT</code> rows to SQLite from inside the agent.</td>
+</tr>
+<tr>
+<td><code>platform.shared.util</code></td>
+<td><code>MCC</code> and <code>MCCScope</code> (correlation context), <code>GUID</code>. Injected into the bootstrap loader.</td>
+</tr>
+<tr>
+<td><code>platform.shared.property</code></td>
+<td><code>PropertyBase</code>, <code>AgentProperties</code>, <code>ComponentProperties</code>: comment-preserving properties files.</td>
+</tr>
+<tr>
+<td><code>platform.shared.init</code></td>
+<td><code>ComponentInitializer</code>, <code>CommonInitializer</code>: home setup for the non-agent tools and tests.</td>
+</tr>
+<tr>
+<td><code>platform.shared.schema</code></td>
+<td>Database schemas (<code>SQLiteSchema</code>, <code>MySQLSchema</code>, <code>CassandraSchema</code>), <code>EventParser</code>, <code>EventPromoter</code>.</td>
+</tr>
+<tr>
+<td><code>platform.shared.log.logback</code></td>
+<td>Appenders for the common side (<code>SQLiteAppender</code>, <code>CassandraAppender</code>) and codec helpers.</td>
+</tr>
+<tr>
+<td><code>platform.shared.bin</code></td>
+<td>CLI tools: <code>SchemaManager</code>, <code>EventPromoterCli</code>, <code>VersionTool</code>, <code>GuidGenerator</code>.</td>
+</tr>
+<tr>
+<td><code>platform.shared.test</code></td>
+<td><code>TurtleTestExecutor</code>, which launches the Turtle program under the agent for integration tests.</td>
+</tr>
+</tbody>
+</table>
+<p>Tests: <code>src/test/java/org/jvmxray/shared/integration/TurtleTest.java</code> (Failsafe entry point) and <code>turtle/TurtleIntegrationTest.java</code> (the workload).</p>
+<h2 id="important-classes">Important classes</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org.jvmxray.agent.bootstrap.AgentBootstrap</code></td>
+<td>JVM entry point. Loads <code>jvmxrayagent</code> in its own <code>URLClassLoader</code> and delegates to <code>start</code>.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.bin.jvmxrayagent</code></td>
+<td>Orchestrates startup (see the sequence above). Holds the single Byte Buddy <code>AgentBuilder</code> and its ignore list.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.init.AgentInitializer</code></td>
+<td>Singleton that resolves the home directory, writes default <code>logback.xml</code> and <code>agent.properties</code>, and builds the <code>JVMXRayAgent-Isolated</code> <code>LoggerContext</code>. Sensors read configuration through <code>AgentInitializer.getInstance().getProperties()</code>.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.util.sensor.SensorUtils</code></td>
+<td><code>loadSensors</code> reads <code>jvmxray.sensor.*</code> and instantiates each class with its <code>(String suffix)</code> constructor. <code>injectClasses</code> pushes bytecode into the bootstrap loader.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.sensor.Sensor</code> / <code>InjectableSensor</code></td>
+<td>The contracts: <code>getIdentity</code>, <code>getDisplayName</code>, <code>initialize</code>, <code>shutdown</code>; plus <code>inject</code> and <code>configure</code> for injectable sensors.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.sensor.AbstractSensor</code></td>
+<td>Base class; supplies <code>executeSafely(BooleanSupplier)</code>, which wraps work in <code>SensorGuard</code>.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.sensor.Transform</code>, <code>MethodSpec</code></td>
+<td><code>new Transform(targetClass, interceptorClass, new MethodSpec("name", paramTypes...))</code>. An empty parameter list matches only the zero-argument overload.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.proxy.LogProxy</code></td>
+<td>The only logging API sensors use. Adds <code>caller</code> and MCC context; <code>logPlatformError</code> sends sensor failures to <code>org.jvmxray.agent.platform</code>.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.proxy.AgentLogger</code></td>
+<td>Adds <code>AID</code>/<code>CID</code>, formats the map and writes to the namespace logger. Has <code>BUFFERED</code>, <code>SYSTEM</code> and <code>LOGBACK</code> modes; <code>LOGBACK</code> is hard-coded.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.platform.shared.util.MCC</code></td>
+<td>Thread-local correlation context, scope stack, TTL cleanup, <code>wrap</code> helpers for executors.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.platform.shared.util.MCCScope</code></td>
+<td>Reflection-based <code>enter</code>/<code>exit</code> facade that advice code calls.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.guard.SensorGuard</code></td>
+<td>Thread-local flag that stops a sensor from reporting activity caused by another sensor.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.util.ModuleOpener</code></td>
+<td>Uses <code>Instrumentation.redefineModule</code> so sensors can reflect into JDK and framework modules without <code>--add-opens</code>.</td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.log.appender.ShadedSQLiteAppender</code></td>
+<td>Async, batched SQLite writer for the agent context; creates <code>STAGE0_EVENT</code> if missing.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="command-line-and-configuration-reference">Command-line and configuration reference</h2>
+<h3 id="jvm-options">JVM options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-javaagent:&lt;path&gt;/jvmxray-0.0.1-agent.jar[=&lt;args&gt;]</code></td>
+<td>Attaches the agent. <code>&lt;args&gt;</code> is a comma-separated string passed to every sensor's <code>initialize</code>.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>-Djvmxray.home=&lt;dir&gt;</code></td>
+<td>Deployment home. Files go under <code>&lt;dir&gt;/jvmxray/agent/{config,logs}</code>.</td>
+<td><code>${project.basedir or user.dir}/.jvmxray</code></td>
+</tr>
+<tr>
+<td><code>-Djvmxray.test.home=&lt;dir&gt;</code></td>
+<td>Test home, used by the Maven build. Files go under <code>&lt;dir&gt;/agent/</code>; <code>logback.xml</code> is rewritten each start. Mutually exclusive with <code>jvmxray.home</code>.</td>
+<td>unset</td>
+</tr>
+<tr>
+<td><code>-Djvmxray.agent.logs=&lt;dir&gt;</code></td>
+<td>Overrides the log directory (exposed to <code>logback.xml</code> as <code>${jvmxray.agent.logs}</code>).</td>
+<td><code>&lt;home&gt;/agent/logs</code></td>
+</tr>
+<tr>
+<td><code>-Djvmxray.agent.config=&lt;dir&gt;</code></td>
+<td>Overrides the directory searched for <code>logback.xml</code> (exposed as <code>${jvmxray.agent.config}</code>). <code>agent.properties</code> is still read from <code>&lt;home&gt;/agent/config</code>.</td>
+<td><code>&lt;home&gt;/agent/config</code></td>
+</tr>
+<tr>
+<td><code>-Dlogback.agent.configurationFile=&lt;file&gt;</code></td>
+<td>Uses this file instead of <code>config/logback.xml</code> for the agent's Logback context.</td>
+<td>unset</td>
+</tr>
+<tr>
+<td><code>-Dorg.jvmxray.agent.mcc.ttl.seconds=&lt;n&gt;</code></td>
+<td>Idle time after which MCC force-cleans a thread's leaked scope.</td>
+<td><code>300</code></td>
+</tr>
+<tr>
+<td><code>-Dnet.bytebuddy.experimental=true</code></td>
+<td>Byte Buddy option for a JDK newer than Byte Buddy supports. Stopgap only; see <a href="java-upgrade.md">java-upgrade.md</a>.</td>
+<td>unset</td>
+</tr>
+</tbody>
+</table>
+<p>Agent arguments: only <code>lib.interval=&lt;seconds&gt;</code> (the <code>LibSensor</code> polling interval) is parsed today.</p>
+<pre><code class="language-bash">java -javaagent:target/jvmxray-0.0.1-agent.jar=lib.interval=30 -Djvmxray.home=/opt/jvmxray -jar app.jar
+</code></pre>
+<h3 id="agentproperties"><code>agent.properties</code></h3>
+<p>Location: <code>&lt;home&gt;/jvmxray/agent/config/agent.properties</code> (production) or <code>&lt;test.home&gt;/agent/config/agent.properties</code>. Created with defaults on first start; never overwritten afterwards. Lines are limited to 1024 characters and the file to 1 MB.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+<th>Default written on first start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AID</code></td>
+<td>Agent instance ID on every event. Set one per host, container or service instance.</td>
+<td>random UUID</td>
+</tr>
+<tr>
+<td><code>CID</code></td>
+<td>Configuration/environment ID on every event.</td>
+<td><code>unit-test</code></td>
+</tr>
+<tr>
+<td><code>jvmxray.sensor.&lt;suffix&gt;=&lt;fqcn&gt;</code></td>
+<td>Registers a sensor. The suffix becomes its display name. Comment out (<code>#</code>) to unload.</td>
+<td>18 sensors; <code>reflection</code> commented out</td>
+</tr>
+<tr>
+<td><code>jvmxray.agent.sensor.fileio.captures</code></td>
+<td>File operations to report: <code>C</code>reate, <code>R</code>ead, <code>U</code>pdate, <code>D</code>elete.</td>
+<td><code>CUD</code></td>
+</tr>
+<tr>
+<td><code>jvmxray.io.threshold.bytes.read</code> / <code>.write</code></td>
+<td>Minimum bytes before an ordinary file's aggregate read/write stats are logged.</td>
+<td><code>10485760</code> (read by the interceptor when absent)</td>
+</tr>
+<tr>
+<td><code>jvmxray.io.monitor.patterns</code></td>
+<td>Regex for sensitive paths that are always logged.</td>
+<td><code>(?i).*(password|credential|secret|token|key|auth|private).*</code></td>
+</tr>
+<tr>
+<td><code>jvmxray.io.ignore.patterns</code></td>
+<td>Regex for paths never logged (temp, cache, swap).</td>
+<td>see <code>FileIOInterceptor</code></td>
+</tr>
+<tr>
+<td><code>jvmxray.agent.sensor.process.captures</code></td>
+<td>Process operations to report (<code>E</code> = execute).</td>
+<td><code>E</code> (read by the interceptor when absent)</td>
+</tr>
+<tr>
+<td><code>monitor.interval</code></td>
+<td>Written by default but not read; <code>MonitorSensor</code> uses a fixed 60 s.</td>
+<td><code>60000</code></td>
+</tr>
+<tr>
+<td><code>org.jvmxray.agent.logproxy.buffer.size</code>, <code>.flush.interval</code>, <code>.overflow.strategy</code></td>
+<td>Buffer settings for <code>AgentLogger</code>'s <code>BUFFERED</code> mode. No effect while the mode is hard-coded to <code>LOGBACK</code>.</td>
+<td><code>10000</code>, <code>10</code>, <code>wait</code></td>
+</tr>
+<tr>
+<td><code>log.message.encoding</code></td>
+<td>Written by default; not read by current code.</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Default sensor registry (suffix → class, all under <code>org.jvmxray.agent.sensor</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Class</th>
+<th>Event namespace(s)</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http</code></td>
+<td><code>http.HttpSensor</code></td>
+<td><code>org.jvmxray.events.http.request</code>, <code>.response</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>fileio</code></td>
+<td><code>io.FileIOSensor</code></td>
+<td><code>org.jvmxray.events.io.fileio</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>sql</code></td>
+<td><code>sql.SQLSensor</code></td>
+<td><code>org.jvmxray.events.sql.query</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>socket</code></td>
+<td><code>net.SocketSensor</code></td>
+<td><code>org.jvmxray.events.net.socket.{bind,connect,accept,close}</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td><code>api.APICallSensor</code></td>
+<td><code>org.jvmxray.events.api.*</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td><code>system.ProcessSensor</code></td>
+<td><code>org.jvmxray.events.system.process</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>crypto</code></td>
+<td><code>crypto.CryptoSensor</code></td>
+<td><code>org.jvmxray.events.crypto.*</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>serialization</code></td>
+<td><code>serialization.SerializationSensor</code></td>
+<td><code>org.jvmxray.events.serialization.*</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>configuration</code></td>
+<td><code>configuration.ConfigurationSensor</code></td>
+<td><code>org.jvmxray.events.config.*</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td><code>auth.AuthenticationSensor</code></td>
+<td><code>org.jvmxray.events.auth.*</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td><code>script.ScriptEngineSensor</code></td>
+<td><code>org.jvmxray.events.script.*</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>uncaughtexception</code></td>
+<td><code>uncaughtexception.UncaughtExceptionSensor</code></td>
+<td><code>org.jvmxray.events.system.uncaughtexception</code></td>
+<td>injectable</td>
+</tr>
+<tr>
+<td><code>reflection</code></td>
+<td><code>reflection.ReflectionSensor</code></td>
+<td><code>org.jvmxray.events.reflection.*</code></td>
+<td>injectable, commented out</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>data.DataTransferSensor</code></td>
+<td><code>org.jvmxray.events.data.*</code></td>
+<td>injectable, logger <code>OFF</code> in shipped configs</td>
+</tr>
+<tr>
+<td><code>memory</code></td>
+<td><code>memory.MemorySensor</code></td>
+<td><code>org.jvmxray.events.memory</code></td>
+<td>injectable, instruments nothing (recursive-logging issue)</td>
+</tr>
+<tr>
+<td><code>thread</code></td>
+<td><code>thread.ThreadSensor</code></td>
+<td><code>org.jvmxray.events.thread</code></td>
+<td>injectable, instruments nothing (recursive-logging issue)</td>
+</tr>
+<tr>
+<td><code>monitor</code></td>
+<td><code>monitor.MonitorSensor</code></td>
+<td><code>org.jvmxray.events.monitor</code></td>
+<td>standalone, every 60 s</td>
+</tr>
+<tr>
+<td><code>lib</code></td>
+<td><code>system.LibSensor</code></td>
+<td><code>org.jvmxray.events.system.lib</code></td>
+<td>standalone</td>
+</tr>
+<tr>
+<td><code>appinit</code></td>
+<td><code>system.AppInitSensor</code></td>
+<td><code>org.jvmxray.events.system.settings</code></td>
+<td>standalone, once</td>
+</tr>
+</tbody>
+</table>
+<p>When trimming the registry, keep <code>fileio</code>. <code>FileIOSensor</code> is the only sensor that injects <code>AbstractSensor</code> and <code>SensorGuard</code> into the bootstrap loader, and interceptors that call <code>AbstractSensor.executeSafely</code> (the process sensor, for one) record nothing without it. A registry of only <code>crypto</code> and <code>process</code> produced crypto events and no process events; adding <code>fileio</code> restored them.</p>
+<h3 id="command-line-tools">Command-line tools</h3>
+<p>All tools run from the shaded agent JAR, which contains their dependencies.</p>
+<pre><code class="language-bash">J=target/jvmxray-0.0.1-agent.jar
+</code></pre>
+<p><strong><code>SchemaManager</code></strong> creates, validates or drops the event tables.</p>
+<pre><code class="language-bash">java -cp $J org.jvmxray.platform.shared.bin.SchemaManager --create-schema \
+     --database-type sqlite --connection-url jdbc:sqlite:/opt/jvmxray/jvmxray/agent/data/jvmxray-events.db
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--create-schema</code>, <code>--validate-schema</code>, <code>--drop-schema</code></td>
+<td>Action. <code>--drop-schema</code> destroys data.</td>
+</tr>
+<tr>
+<td><code>--database-type &lt;cassandra|mysql|sqlite&gt;</code></td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>--connection-url &lt;url&gt;</code></td>
+<td>JDBC URL for MySQL and SQLite.</td>
+</tr>
+<tr>
+<td><code>--host</code>, <code>--port</code>, <code>--datacenter</code>, <code>--replication</code></td>
+<td>Cassandra connection and keyspace replication (default 1).</td>
+</tr>
+<tr>
+<td><code>--username</code>, <code>--password</code>, <code>--database-name</code></td>
+<td>Credentials; database or keyspace name.</td>
+</tr>
+<tr>
+<td><code>--help</code></td>
+<td>Usage with examples.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>EventPromoterCli</code></strong> copies <code>STAGE0_EVENT</code> rows into <code>STAGE1_EVENT</code> and splits their JSON <code>KEYPAIRS</code> into one <code>STAGE1_EVENT_KEYPAIR</code> row per field. It takes one optional argument, a SQLite path or <code>jdbc:sqlite:</code> URL; without one it searches <code>&lt;home&gt;/agent/data/jvmxray-events.db</code>, then the test database. The STAGE1 tables must exist: run <code>SchemaManager --create-schema</code> first.</p>
+<pre><code class="language-bash">java -cp $J org.jvmxray.platform.shared.bin.EventPromoterCli /opt/jvmxray/jvmxray/agent/data/jvmxray-events.db
+</code></pre>
+<p><code>scripts/etl-stage0-to-stage1.sh [db]</code> runs the same class from a source checkout (it builds the classpath with Maven).</p>
+<p><strong><code>VersionTool</code></strong> prints the build metadata of a JAR (version, git commit, build time, agent manifest entries).</p>
+<pre><code class="language-bash">java -cp $J org.jvmxray.platform.shared.bin.VersionTool --target $J
+</code></pre>
+<p><strong><code>GuidGenerator</code></strong> prints identifiers for <code>AID</code> values or new sensor identities: <code>-s/--standard</code> (default, uppercase RFC 4122), <code>-c/--compact</code> (Base36), <code>-r/--short</code> (8 characters), <code>-n/--count &lt;n&gt;</code>, <code>-h/--help</code>.</p>
+<pre><code class="language-bash">java -cp $J org.jvmxray.platform.shared.bin.GuidGenerator
+</code></pre>
+<p><strong><code>TurtleIntegrationTest</code></strong> (test classpath) is the workload the build runs under the agent: <code>-d/--duration &lt;seconds&gt;</code> (default 30), <code>-i/--intensity low|medium|high</code> (default <code>medium</code>), <code>-v/--verbose</code>, <code>-help</code>. <code>TurtleTest</code> runs it for 1 second at <code>medium</code>.</p>
+<h2 id="event-format">Event format</h2>
+<p>An event is one Logback logging event:</p>
+<ul>
+<li><strong>Logger name</strong> = sensor namespace, such as <code>org.jvmxray.events.system.process</code>. Route and filter on it.</li>
+<li><strong>Level</strong> = the sensor's choice, mostly <code>INFO</code>; some sensors add fields only when the logger is at <code>DEBUG</code> (HTTP headers, full crash diagnostics), and SQL and script failures use <code>ERROR</code>.</li>
+<li><strong>Message</strong> = the sensor's fields as <code>key=value</code> pairs joined by <code>", "</code>, in no fixed order.</li>
+</ul>
+<p>Fields present on most events:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Source</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AID</code>, <code>CID</code></td>
+<td><code>agent.properties</code> via <code>AgentLogger</code></td>
+<td><code>AID=payments-api-01</code>, <code>CID=production</code></td>
+</tr>
+<tr>
+<td><code>caller</code></td>
+<td><code>LogProxy</code> stack walk</td>
+<td><code>com.example.OrderService:127</code>, or <code>unknown:0</code></td>
+</tr>
+<tr>
+<td><code>trace_id</code>, <code>scope_chain</code>, <code>parent_scope</code>, <code>scope_depth</code></td>
+<td><code>MCC</code></td>
+<td><code>scope_chain=HTTP&gt;SQL</code></td>
+</tr>
+<tr>
+<td><code>operation</code>, <code>status</code>, <code>risk_level</code>, ...</td>
+<td>the sensor</td>
+<td>see <a href="#sensors">Sensors</a></td>
+</tr>
+</tbody>
+</table>
+<p>Values are not escaped. A value can contain <code>", "</code> (command lines, class paths), so a naive split on commas can mis-parse long fields. Parse known keys explicitly when accuracy matters, or use the SQLite path, which stores fields as JSON.</p>
+<h2 id="logback-configurations">Logback configurations</h2>
+<p>Every example below uses relocated class names (<code>agent.shadow.logback.*</code>) and was loaded by the agent on JDK 25 unless marked otherwise. Use one by copying it to <code>&lt;home&gt;/jvmxray/agent/config/logback.xml</code> before first start, or point to it with <code>-Dlogback.agent.configurationFile=/path/to/file.xml</code>. <code>${jvmxray.agent.logs}</code> and <code>${jvmxray.agent.config}</code> are set by the agent.</p>
+<p>When a configuration seems to do nothing, add <code>debug="true"</code> to <code>&lt;configuration&gt;</code>; Logback then prints its status, including class-not-found and appender errors, to the console.</p>
+<h3 id="developer-console">Developer console</h3>
+<p>Events on stderr while you run an app or tests locally. Startup noise (every property and environment variable read) is switched off.</p>
+<pre><code class="language-xml">&lt;configuration&gt;
+  &lt;appender name="CONSOLE" class="agent.shadow.logback.core.ConsoleAppender"&gt;
+    &lt;target&gt;System.err&lt;/target&gt;
+    &lt;encoder&gt;
+      &lt;pattern&gt;[jvmxray] %-5level %logger{0}: %msg%n&lt;/pattern&gt;
+    &lt;/encoder&gt;
+  &lt;/appender&gt;
+
+  &lt;!-- All sensor events at INFO; DEBUG adds verbose fields (HTTP headers, crash dumps). --&gt;
+  &lt;logger name="org.jvmxray.events" level="INFO" additivity="false"&gt;
+    &lt;appender-ref ref="CONSOLE" /&gt;
+  &lt;/logger&gt;
+  &lt;!-- Too noisy for a terminal: every System.getProperty() and env var at startup. --&gt;
+  &lt;logger name="org.jvmxray.events.config" level="OFF" /&gt;
+  &lt;logger name="org.jvmxray.events.system.settings" level="OFF" /&gt;
+  &lt;logger name="org.jvmxray.events.data" level="OFF" /&gt;
+
+  &lt;!-- Agent's own diagnostics: errors only. --&gt;
+  &lt;logger name="org.jvmxray" level="ERROR" additivity="false"&gt;
+    &lt;appender-ref ref="CONSOLE" /&gt;
+  &lt;/logger&gt;
+  &lt;root level="OFF" /&gt;
+&lt;/configuration&gt;
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">[jvmxray] INFO  digest: trace_id=bsx8745bbvmkw18ivhihs65c6, digest_class=..., weak_algorithm=true, scope_depth=1, risk_level=CRITICAL, caller=Hello:8, ...
+[jvmxray] INFO  process: args=hi, caller=Hello:10, trace_id=30owa37uxs2iq0cvv34w7kw64, execution_time_ms=6, ..., command=echo, scope_chain=Process, status=started, ...
+</code></pre>
+<h3 id="sqlite-for-ad-hoc-sql-testing">SQLite for ad hoc SQL (testing)</h3>
+<p>Writes every event into a local database you can query with <code>sqlite3</code>. <code>ShadedSQLiteAppender</code> creates <code>STAGE0_EVENT</code> on first use and stores each event's fields as JSON in <code>KEYPAIRS</code>.</p>
+<pre><code class="language-xml">&lt;configuration&gt;
+  &lt;appender name="DATABASE" class="org.jvmxray.agent.log.appender.ShadedSQLiteAppender"&gt;
+    &lt;databasePath&gt;${jvmxray.agent.logs}/../data/jvmxray-events.db&lt;/databasePath&gt;
+    &lt;batchSize&gt;50&lt;/batchSize&gt;
+    &lt;flushIntervalMs&gt;2000&lt;/flushIntervalMs&gt;
+    &lt;queueSize&gt;5000&lt;/queueSize&gt;
+  &lt;/appender&gt;
+  &lt;logger name="org.jvmxray.events" level="INFO" additivity="false"&gt;
+    &lt;appender-ref ref="DATABASE" /&gt;
+  &lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.data" level="OFF" /&gt;
+  &lt;root level="OFF" /&gt;
+&lt;/configuration&gt;
+</code></pre>
+<pre><code class="language-bash">DB=/opt/jvmxray/jvmxray/agent/data/jvmxray-events.db
+sqlite3 $DB "SELECT NAMESPACE, COUNT(*) FROM STAGE0_EVENT GROUP BY NAMESPACE ORDER BY 2 DESC;"
+sqlite3 $DB "SELECT json_extract(KEYPAIRS,'$.algorithm'), json_extract(KEYPAIRS,'$.caller')
+             FROM STAGE0_EVENT WHERE json_extract(KEYPAIRS,'$.weak_algorithm')='true';"
+</code></pre>
+<p>For one row per field, create the full schema and promote (see <a href="#command-line-tools">Command-line tools</a>):</p>
+<pre><code class="language-bash">java -cp $J org.jvmxray.platform.shared.bin.SchemaManager --create-schema --database-type sqlite --connection-url jdbc:sqlite:$DB
+java -cp $J org.jvmxray.platform.shared.bin.EventPromoterCli $DB
+</code></pre>
+<p>Expect HikariCP to print its configuration at <code>DEBUG</code> on the console when this appender starts.</p>
+<h3 id="json-lines-for-log-shippers-deployment">JSON lines for log shippers (deployment)</h3>
+<p>One JSON object per line, compressed daily and size-capped, written through an <code>AsyncAppender</code> that never blocks application threads. This is the simplest robust way into Elastic, OpenSearch, Splunk, Datadog or Loki: let the host's log shipper tail the file.</p>
+<pre><code class="language-xml">&lt;configuration&gt;
+  &lt;property name="LOG_HOME" value="${jvmxray.agent.logs}" /&gt;
+  &lt;appender name="JSON" class="agent.shadow.logback.core.rolling.RollingFileAppender"&gt;
+    &lt;file&gt;${LOG_HOME}/jvmxray-events.jsonl&lt;/file&gt;
+    &lt;rollingPolicy class="agent.shadow.logback.core.rolling.SizeAndTimeBasedRollingPolicy"&gt;
+      &lt;fileNamePattern&gt;${LOG_HOME}/jvmxray-events.%d{yyyy-MM-dd}.%i.jsonl.gz&lt;/fileNamePattern&gt;
+      &lt;maxFileSize&gt;100MB&lt;/maxFileSize&gt;
+      &lt;maxHistory&gt;7&lt;/maxHistory&gt;
+      &lt;totalSizeCap&gt;2GB&lt;/totalSizeCap&gt;
+    &lt;/rollingPolicy&gt;
+    &lt;encoder class="agent.shadow.logback.classic.encoder.JsonEncoder"&gt;
+      &lt;withMDC&gt;false&lt;/withMDC&gt;
+      &lt;withArguments&gt;false&lt;/withArguments&gt;
+      &lt;withContext&gt;false&lt;/withContext&gt;
+    &lt;/encoder&gt;
+  &lt;/appender&gt;
+  &lt;appender name="ASYNC_JSON" class="agent.shadow.logback.classic.AsyncAppender"&gt;
+    &lt;queueSize&gt;8192&lt;/queueSize&gt;
+    &lt;discardingThreshold&gt;0&lt;/discardingThreshold&gt;
+    &lt;neverBlock&gt;true&lt;/neverBlock&gt;
+    &lt;appender-ref ref="JSON" /&gt;
+  &lt;/appender&gt;
+  &lt;logger name="org.jvmxray.events" level="INFO" additivity="false"&gt;
+    &lt;appender-ref ref="ASYNC_JSON" /&gt;
+  &lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.data" level="OFF" /&gt;
+  &lt;root level="OFF" /&gt;
+&lt;/configuration&gt;
+</code></pre>
+<p>A line looks like this (trimmed); the sensor fields are inside <code>message</code>:</p>
+<pre><code class="language-json">{"sequenceNumber":0,"timestamp":1796139414588,"nanoseconds":588453000,"level":"INFO","threadName":"jvmxray.monitor-1","loggerName":"org.jvmxray.events.monitor","message":"GCCount=0, ThreadNew=0, ..., AID=D59C2DDC-..., CID=unit-test, agent_health_status=healthy, ..."}
+</code></pre>
+<p><code>neverBlock=true</code> trades completeness for latency: under a burst that fills the queue, events are dropped rather than slowing the application. Set it to <code>false</code> where losing events is worse than slowing requests.</p>
+<h3 id="everything-plus-a-watch-file">Everything plus a watch file</h3>
+<p>Keeps a complete daily log and copies high-signal namespaces (process launches, deserialization, script evaluation, crypto) to a short file that is easy to tail or alert on. Child loggers keep <code>additivity="true"</code>, so their events also reach the parent's <code>ALL</code> appender.</p>
+<pre><code class="language-xml">&lt;configuration&gt;
+  &lt;property name="LOG_HOME" value="${jvmxray.agent.logs}" /&gt;
+  &lt;property name="FMT" value="%d{ISO8601} | %-5level | %logger | %msg%n" /&gt;
+
+  &lt;appender name="ALL" class="agent.shadow.logback.core.rolling.RollingFileAppender"&gt;
+    &lt;file&gt;${LOG_HOME}/jvmxray-all.log&lt;/file&gt;
+    &lt;rollingPolicy class="agent.shadow.logback.core.rolling.TimeBasedRollingPolicy"&gt;
+      &lt;fileNamePattern&gt;${LOG_HOME}/jvmxray-all.%d{yyyy-MM-dd}.log.gz&lt;/fileNamePattern&gt;
+      &lt;maxHistory&gt;14&lt;/maxHistory&gt;
+    &lt;/rollingPolicy&gt;
+    &lt;encoder&gt;&lt;pattern&gt;${FMT}&lt;/pattern&gt;&lt;/encoder&gt;
+  &lt;/appender&gt;
+
+  &lt;appender name="WATCH" class="agent.shadow.logback.core.FileAppender"&gt;
+    &lt;file&gt;${LOG_HOME}/jvmxray-watch.log&lt;/file&gt;
+    &lt;encoder&gt;&lt;pattern&gt;${FMT}&lt;/pattern&gt;&lt;/encoder&gt;
+  &lt;/appender&gt;
+
+  &lt;logger name="org.jvmxray.events" level="INFO" additivity="false"&gt;
+    &lt;appender-ref ref="ALL" /&gt;
+  &lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.data" level="OFF" /&gt;
+
+  &lt;!-- High-signal namespaces: also copied to the watch file (additivity=true). --&gt;
+  &lt;logger name="org.jvmxray.events.system.process" level="INFO"&gt;&lt;appender-ref ref="WATCH" /&gt;&lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.serialization"  level="INFO"&gt;&lt;appender-ref ref="WATCH" /&gt;&lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.script"         level="INFO"&gt;&lt;appender-ref ref="WATCH" /&gt;&lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.crypto"         level="INFO"&gt;&lt;appender-ref ref="WATCH" /&gt;&lt;/logger&gt;
+
+  &lt;logger name="org.jvmxray" level="WARN" additivity="false"&gt;
+    &lt;appender-ref ref="ALL" /&gt;
+  &lt;/logger&gt;
+  &lt;root level="OFF" /&gt;
+&lt;/configuration&gt;
+</code></pre>
+<h3 id="syslog-to-a-collector-deployment">Syslog to a collector (deployment)</h3>
+<p>Sends events over UDP syslog to rsyslog, syslog-ng or a SIEM's syslog input. Startup inventory is switched off to keep the stream small. The configuration loads cleanly; delivery was not tested because the test sandbox blocks UDP sockets.</p>
+<pre><code class="language-xml">&lt;configuration&gt;
+  &lt;appender name="SYSLOG" class="agent.shadow.logback.classic.net.SyslogAppender"&gt;
+    &lt;syslogHost&gt;syslog.example.internal&lt;/syslogHost&gt;
+    &lt;port&gt;514&lt;/port&gt;
+    &lt;facility&gt;AUTH&lt;/facility&gt;
+    &lt;suffixPattern&gt;jvmxray[%thread]: %logger %msg&lt;/suffixPattern&gt;
+  &lt;/appender&gt;
+  &lt;logger name="org.jvmxray.events" level="INFO" additivity="false"&gt;
+    &lt;appender-ref ref="SYSLOG" /&gt;
+  &lt;/logger&gt;
+  &lt;logger name="org.jvmxray.events.config" level="OFF" /&gt;
+  &lt;logger name="org.jvmxray.events.system.settings" level="OFF" /&gt;
+  &lt;logger name="org.jvmxray.events.data" level="OFF" /&gt;
+  &lt;root level="OFF" /&gt;
+&lt;/configuration&gt;
+</code></pre>
+<p>UDP syslog is lossy and limits message size; long events (command lines, class paths) can be truncated by the receiver. For anything beyond a pilot, prefer the JSON-lines file with a local shipper.</p>
+<h3 id="the-shipped-templates">The shipped templates</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/main/resources/agent-logback-shaded.xml2</code></td>
+<td>One rolling file per sensor family plus <code>agent-PLATFORM.log</code>. Relocated names; works standalone. Start here.</td>
+</tr>
+<tr>
+<td><code>src/main/resources/agent-logback-production.xml2</code></td>
+<td>Same layout with unrelocated names and a commented-out <code>SocketAppender</code>. This is the file the agent copies by default; it only works when unrelocated Logback is on the application classpath.</td>
+</tr>
+<tr>
+<td><code>src/test/resources/agent-db-logback-test.xml</code></td>
+<td>What Turtle uses: per-family files plus <code>ShadedSQLiteAppender</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="integrating-with-centralized-logging">Integrating with centralized logging</h2>
+<p>Choose the transport by what your pipeline already runs.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File + shipper (recommended)</td>
+<td>JSON-lines config above; Filebeat, Fluent Bit, Vector, Splunk Universal Forwarder or the Datadog Agent tails the file.</td>
+<td>Survives collector outages through the file buffer; no network code inside the monitored JVM.</td>
+</tr>
+<tr>
+<td>Syslog</td>
+<td><code>SyslogAppender</code> to rsyslog/syslog-ng, which forwards to the SIEM.</td>
+<td>Fits existing syslog estates. UDP only in this appender.</td>
+</tr>
+<tr>
+<td>Logback socket</td>
+<td><code>agent.shadow.logback.classic.net.SocketAppender</code> or <code>SSLSocketAppender</code> to a Logback receiver.</td>
+<td>Sends serialized Java objects; only for a Logback-based receiver you control.</td>
+</tr>
+<tr>
+<td>Third-party appender (Kafka, Logstash TCP, cloud SDKs)</td>
+<td>Add the dependency to <code>pom.xml</code> and rebuild, so the shade plugin relocates its Logback references into <code>agent.shadow.logback</code>.</td>
+<td>A third-party appender JAR dropped on the classpath is compiled against <code>ch.qos.logback</code> and cannot attach to the agent's relocated context.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parsing-the-fields">Parsing the fields</h3>
+<p>The pipeline receives the sensor fields inside the message text. Split them into structured fields at ingest.</p>
+<p>Filebeat input for the JSON-lines file (untested starting point):</p>
+<pre><code class="language-yaml">filebeat.inputs:
+  - type: filestream
+    id: jvmxray
+    paths:
+      - /opt/jvmxray/jvmxray/agent/logs/jvmxray-events.jsonl
+    parsers:
+      - ndjson:
+          target: "jvmxray"
+</code></pre>
+<p>Elasticsearch ingest processor to expand the key=value message (untested starting point):</p>
+<pre><code class="language-json">{ "kv": { "field": "jvmxray.message", "field_split": ", ", "value_split": "=", "target_field": "jvmxray.event", "ignore_failure": true } }
+</code></pre>
+<p>Whatever the tool, index or tag on <code>loggerName</code>, <code>AID</code>, <code>CID</code> and <code>trace_id</code> first. They answer which sensor, which instance, which environment and which request chain.</p>
+<h3 id="fleet-hygiene">Fleet hygiene</h3>
+<ul>
+<li>Set a unique <code>AID</code> per instance and a <code>CID</code> per environment before rollout. The default <code>CID=unit-test</code> mislabels production data.</li>
+<li>Ship <code>agent-PLATFORM.log</code> (or the <code>org.jvmxray</code> logger) too, at <code>WARN</code> or above. It tells you when a sensor failed to load or a class failed to transform.</li>
+<li>Treat the events as sensitive. They contain file paths, command lines, SQL text, user names, environment variables and system properties. <code>AppInitSensor</code> masks values whose names look secret, but redaction is name-based. Apply the same access controls and retention as for application logs, and review before sending events to external AI services.</li>
+</ul>
+<h2 id="using-jvmxray-in-the-data-center">Using JVMXRay in the data center</h2>
+<h3 id="rollout-patterns">Rollout patterns</h3>
+<ul>
+<li><strong>VMs and bare metal.</strong> Install the agent JAR and a seeded <code>config/</code> directory with configuration management. Add <code>-Djvmxray.home=... -javaagent:...</code> to the service's JVM options, or set <code>JAVA_TOOL_OPTIONS</code> in the service unit.</li>
+<li><strong>Containers.</strong> Copy the agent JAR into the image (or mount it), set <code>JAVA_TOOL_OPTIONS</code>, and point <code>jvmxray.home</code> at a volume. Generate <code>agent.properties</code> in the entrypoint so <code>AID</code> can carry the pod or container name, since the agent reads <code>AID</code> only from that file.</li>
+<li><strong>Kubernetes.</strong> An init container copies the JAR and configuration into an <code>emptyDir</code>; the application container gets <code>JAVA_TOOL_OPTIONS</code>; a node-level shipper (Fluent Bit, Vector, Filebeat) collects <code>jvmxray-events.jsonl</code> from the volume.</li>
+<li><strong>Stage it.</strong> Start in a test or staging environment, then canary a few production instances. Compare latency and CPU with and without the agent on your workload before a wide rollout; the project publishes no overhead benchmarks.</li>
+</ul>
+<h3 id="what-to-do-with-the-events">What to do with the events</h3>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Sensors</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime SBOM</td>
+<td><code>lib</code></td>
+<td>Every JAR actually loaded, with SHA-256 and Maven coordinates. Answer "which services load <code>log4j-core</code> 2.14 right now?" from evidence rather than build manifests, including plugins loaded at runtime.</td>
+</tr>
+<tr>
+<td>Egress map and firewall policy</td>
+<td><code>socket</code>, <code>api</code> (both need fixes first; see <a href="#known-gaps">Known gaps</a>)</td>
+<td>Collect <code>connect</code> destinations per <code>AID</code> for a week, then turn them into network policy or service-mesh allowlists. New destinations after that are worth a look.</td>
+</tr>
+<tr>
+<td>Crypto inventory</td>
+<td><code>crypto</code> (needs a fix first)</td>
+<td>Find MD5, SHA-1, DES and short keys with the line of code (<code>caller</code>) that uses them. Feeds FIPS, PCI and post-quantum migration plans.</td>
+</tr>
+<tr>
+<td>Process-spawn baseline</td>
+<td><code>process</code></td>
+<td>Most services never start a process. Alert on the first <code>org.jvmxray.events.system.process</code> event from a service that has no baseline.</td>
+</tr>
+<tr>
+<td>Deserialization and script abuse</td>
+<td><code>serialization</code>, <code>script</code>, <code>reflection</code></td>
+<td><code>dangerous_class</code>, <code>suspicious_patterns</code> and chains such as <code>...&gt;Serialization&gt;Reflection&gt;Process</code> mark likely exploitation.</td>
+</tr>
+<tr>
+<td>Secrets and config access</td>
+<td><code>fileio</code>, <code>configuration</code></td>
+<td><code>is_sensitive=true</code> file events and reads of security-relevant system properties show which code touches credentials.</td>
+</tr>
+<tr>
+<td>Behavioral diff in CI</td>
+<td>all</td>
+<td>Run integration tests under the agent on every build. Diff the set of outbound hosts, loaded JARs, spawned commands and weak algorithms against the previous release; fail or flag the build on new entries.</td>
+</tr>
+<tr>
+<td>Incident forensics</td>
+<td>all</td>
+<td>Pull every event with one <code>trace_id</code>, or one <code>AID</code> over a time window, to rebuild what an instance did. Keep <code>jvmxray-*</code> logs at least as long as access logs.</td>
+</tr>
+<tr>
+<td>JVM health context</td>
+<td><code>monitor</code>, <code>uncaughtexception</code></td>
+<td>Heap, threads, GC, deadlocks and crash diagnostics next to the security events from the same instance and minute.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="using-jvmxray-with-otto">Using JVMXRay with Otto</h2>
+<p>Otto is an AI coding harness: it reads the repository, runs builds and programs through its <code>Shell</code> tool (inside a sandbox), loads skills such as <code>/review</code> and <code>/security-review</code>, and runs sub-agents. Static review says what code might do; JVMXRay says what it did. Together they make reviews evidence-based.</p>
+<p><strong>Evidence-backed security review.</strong> Run the application's tests under the agent with the developer-console or JSON configuration, then ask for a review that uses the events:</p>
+<pre><code class="language-text">/security-review
+Then read /opt/jvmxray/jvmxray/agent/logs/jvmxray-events.jsonl from the test run. For each finding,
+say whether a JVMXRay event shows that code path executing (match `caller=Class:line`), and list
+any HIGH or CRITICAL events that no finding explains.
+</code></pre>
+<p>The <code>caller</code> field turns an event into a file and line, so Otto can open the code behind <code>risk_level=CRITICAL, caller=Hello:8</code> directly.</p>
+<p><strong>Reviewing a change to JVMXRay itself.</strong> This repository's <code>CLAUDE.md</code> tells AI assistants that a passing <code>mvn verify</code> does not prove instrumentation works and points to the sensor-count procedure in <a href="java-upgrade.md">java-upgrade.md</a>. Otto loads that file, so <code>/review</code> of a Byte Buddy or JDK update can be followed by "run the java-upgrade procedure and report the sensor counts". <code>/goal</code> keeps Otto working until a condition holds:</p>
+<pre><code class="language-text">/goal CONFIG, CRYPTO, IO and SERIALIZATION logs in target/test-jvmxray/agent/logs are non-empty after mvn clean verify on JDK 17, 21 and 25
+</code></pre>
+<p><strong>Behavioral diff between branches.</strong> Ask Otto to build <code>master</code> and a feature branch, run the same workload under the agent for each, and compare the sets of <code>loggerName</code>, outbound <code>dst</code> values, <code>jar_path</code>/<code>sha256</code> and <code>command</code> values. A new outbound host or a new JAR in a pull request is a review comment that static diff tools miss.</p>
+<p><strong>Soak-test triage.</strong> While a long test runs, <code>/loop</code> re-sends a prompt on an interval:</p>
+<pre><code class="language-text">/loop 10m Summarize new events in /opt/jvmxray/jvmxray/agent/logs/jvmxray-watch.log since your last check. Flag new commands, new dangerous classes and new callers.
+</code></pre>
+<p><strong>Large logs.</strong> Hand bulk log analysis to a sub-agent (for example the read-only <code>Explore</code> agent) so the main conversation keeps only the summary.</p>
+<p><strong>Seeing the harness itself.</strong> JVMXRay also shows what an AI harness does to a JVM it launches. In this repository's own test run under Otto, <code>AppInitSensor</code> recorded the sandbox's injected environment (<code>HTTPS_PROXY</code>, <code>http_proxy</code>, <code>OTTO_SANDBOX_ID</code>). Otto's own egress audit (<code>OttoLogs</code> with type <code>egress</code>) shows the harness side of the same network activity.</p>
+<p>Keep the privacy note above in mind: event logs carry environment variables and paths, and an AI reviewer sends what it reads to its model provider.</p>
+<h2 id="extending-jvmxray-writing-a-sensor">Extending JVMXRay: writing a sensor</h2>
+<p>Sensors are the extension point. Every shipped sensor extends <code>AbstractSensor</code>; injectable ones also implement <code>InjectableSensor</code>:</p>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" data-diagram-type="CLASS" height="675px" preserveAspectRatio="none" style="width:1068px;height:675px;max-width:100%;height:auto" version="1.1" viewBox="0 0 712 450" width="1068px" zoomAndPan="magnify"><defs /><g><rect fill="#212A31" height="450" style="stroke:none;stroke-width:1;" width="712" x="0" y="0" /><!--class Sensor--><g class="entity" data-entity="Sensor" data-source-line="168" data-uid="ent0002" id="entity_Sensor"><rect fill="#2E3944" height="105.7949" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="368.5986" x="275" y="12" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="368.5986" x="275" y="12" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="368.5986" x="275" y="37" /><rect fill="none" height="105.7949" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="368.5986" x="275" y="12" /><ellipse cx="434.7043" cy="27" fill="#98BDDA" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M431.7961,24.1733 L431.7961,22.5229 L437.4392,22.5229 L437.4392,24.1733 L435.554,24.1733 L435.554,30.3496 L437.4392,30.3496 L437.4392,32 L431.7961,32 L431.7961,30.3496 L433.6814,30.3496 L433.6814,24.1733 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="41.1899" x="453.7043" y="31.7195">Sensor</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="276" x2="642.5986" y1="42" y2="42" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="276" x2="642.5986" y1="50" y2="50" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="121.0308" x="281" y="66.1938">+getIdentity() : String</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="156.4189" x="281" y="81.1426">+getDisplayName() : String</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="356.5986" x="281" y="96.0913">+initialize(AgentProperties, String agentArgs, Instrumentation)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="71.8999" x="281" y="111.04">+shutdown()</text></g><!--class InjectableSensor--><g class="entity" data-entity="InjectableSensor" data-source-line="174" data-uid="ent0003" id="entity_InjectableSensor"><rect fill="#2E3944" height="75.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="159.0181" x="266" y="155" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="159.0181" x="266" y="155" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="159.0181" x="266" y="180" /><rect fill="none" height="75.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="159.0181" x="266" y="155" /><ellipse cx="294.4802" cy="170" fill="#98BDDA" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M291.572,167.1733 L291.572,165.5229 L297.2151,165.5229 L297.2151,167.1733 L295.3298,167.1733 L295.3298,173.3496 L297.2151,173.3496 L297.2151,175 L291.572,175 L291.572,173.3496 L293.4573,173.3496 L293.4573,167.1733 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="96.8398" x="310.698" y="174.7195">InjectableSensor</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="267" x2="424.0181" y1="185" y2="185" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="267" x2="424.0181" y1="193" y2="193" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="119.5771" x="272" y="209.1938">+inject() : Class&lt;?&gt;[]</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="147.0181" x="272" y="224.1426">+configure() : Transform[]</text></g><!--class AbstractSensor--><g class="entity" data-entity="AbstractSensor" data-source-line="178" data-uid="ent0004" id="entity_AbstractSensor"><rect fill="#2E3944" height="75.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="262.4214" x="443.5" y="155" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="262.4214" x="443.5" y="155" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="262.4214" x="443.5" y="180" /><rect fill="none" height="75.8975" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="262.4214" x="443.5" y="155" /><ellipse cx="526.2739" cy="170" fill="#CBB1CD" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M526.1841,166.4868 L525.3018,170.3652 L527.0728,170.3652 Z M525.0415,164.7729 L527.333,164.7729 L529.8911,174.25 L528.0186,174.25 L527.4346,171.9077 L524.9272,171.9077 L524.356,174.25 L522.4834,174.25 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" font-style="italic" lengthAdjust="spacing" textLength="88.8735" x="545.2739" y="174.7195">AbstractSensor</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="444.5" x2="704.9214" y1="185" y2="185" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="444.5" x2="704.9214" y1="193" y2="193" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="222.5361" x="449.5" y="209.1938">#AbstractSensor(String propertySuffix)</text><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="250.4214" x="449.5" y="224.1426">+executeSafely(BooleanSupplier) : boolean</text></g><!--class Transform--><g class="entity" data-entity="Transform" data-source-line="182" data-uid="ent0005" id="entity_Transform"><rect fill="#2E3944" height="60.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="397.4805" x="6" y="285" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="397.4805" x="6" y="285" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="397.4805" x="6" y="310" /><rect fill="none" height="60.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="397.4805" x="6" y="285" /><ellipse cx="171.1252" cy="300" fill="#DFC27F" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M172.9871,304.2271 Q172.5427,304.4556 172.054,304.5698 Q171.5652,304.6841 171.0256,304.6841 Q169.1086,304.6841 168.0994,303.4209 Q167.0901,302.1577 167.0901,299.771 Q167.0901,297.3779 168.0994,296.1147 Q169.1086,294.8516 171.0256,294.8516 Q171.5652,294.8516 172.0603,294.9658 Q172.5554,295.0801 172.9871,295.3086 L172.9871,297.3906 Q172.5046,296.9463 172.0508,296.74 Q171.5969,296.5337 171.1145,296.5337 Q170.0862,296.5337 169.5625,297.3494 Q169.0388,298.165 169.0388,299.771 Q169.0388,301.3706 169.5625,302.1863 Q170.0862,303.002 171.1145,303.002 Q171.5969,303.002 172.0508,302.7957 Q172.5046,302.5894 172.9871,302.145 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="59.23" x="190.1252" y="304.7195">Transform</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="7" x2="402.4805" y1="315" y2="315" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="7" x2="402.4805" y1="323" y2="323" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="385.4805" x="12" y="339.1938">+Transform(Class&lt;?&gt; target, Class&lt;?&gt; interceptor, MethodSpec...)</text></g><!--class MethodSpec--><g class="entity" data-entity="MethodSpec" data-source-line="185" data-uid="ent0006" id="entity_MethodSpec"><rect fill="#2E3944" height="60.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="388.0923" x="10.5" y="383" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="388.0923" x="10.5" y="383" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="388.0923" x="10.5" y="408" /><rect fill="none" height="60.9487" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="388.0923" x="10.5" y="383" /><ellipse cx="164.0503" cy="398" fill="#DFC27F" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M165.9121,402.2271 Q165.4678,402.4556 164.979,402.5698 Q164.4902,402.6841 163.9507,402.6841 Q162.0337,402.6841 161.0244,401.4209 Q160.0151,400.1577 160.0151,397.771 Q160.0151,395.3779 161.0244,394.1147 Q162.0337,392.8516 163.9507,392.8516 Q164.4902,392.8516 164.9854,392.9658 Q165.4805,393.0801 165.9121,393.3086 L165.9121,395.3906 Q165.4297,394.9463 164.9758,394.74 Q164.522,394.5337 164.0396,394.5337 Q163.0112,394.5337 162.4875,395.3494 Q161.9639,396.165 161.9639,397.771 Q161.9639,399.3706 162.4875,400.1863 Q163.0112,401.002 164.0396,401.002 Q164.522,401.002 164.9758,400.7957 Q165.4297,400.5894 165.9121,400.145 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="72.9917" x="183.0503" y="402.7195">MethodSpec</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="11.5" x2="397.5923" y1="413" y2="413" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="11.5" x2="397.5923" y1="421" y2="421" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="376.0923" x="16.5" y="437.1938">+MethodSpec(String methodName, Class&lt;?&gt;... parameterTypes)</text></g><!--class MonitorSensor--><g class="entity" data-entity="MonitorSensor" data-source-line="188" data-uid="ent0007" id="entity_MonitorSensor"><rect fill="#2E3944" height="46" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="114.5381" x="558" y="292.5" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="114.5381" x="558" y="292.5" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="114.5381" x="558" y="317.5" /><rect fill="none" height="46" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="114.5381" x="558" y="292.5" /><ellipse cx="572" cy="307.5" fill="#DFC27F" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M573.8618,311.7271 Q573.4175,311.9556 572.9287,312.0698 Q572.4399,312.1841 571.9004,312.1841 Q569.9834,312.1841 568.9741,310.9209 Q567.9648,309.6577 567.9648,307.271 Q567.9648,304.8779 568.9741,303.6147 Q569.9834,302.3516 571.9004,302.3516 Q572.4399,302.3516 572.9351,302.4658 Q573.4302,302.5801 573.8618,302.8086 L573.8618,304.8906 Q573.3794,304.4463 572.9255,304.24 Q572.4717,304.0337 571.9893,304.0337 Q570.9609,304.0337 570.4373,304.8494 Q569.9136,305.665 569.9136,307.271 Q569.9136,308.8706 570.4373,309.6863 Q570.9609,310.502 571.9893,310.502 Q572.4717,310.502 572.9255,310.2957 Q573.3794,310.0894 573.8618,309.645 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="84.5381" x="585" y="312.2195">MonitorSensor</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="559" x2="671.5381" y1="322.5" y2="322.5" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="559" x2="671.5381" y1="330.5" y2="330.5" /></g><!--class ProcessSensor--><g class="entity" data-entity="ProcessSensor" data-source-line="189" data-uid="ent0008" id="entity_ProcessSensor"><rect fill="#2E3944" height="46" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="118.1499" x="421.5" y="292.5" /><rect fill="#124E66" height="30" rx="5" ry="5" style="stroke:#124E66;stroke-width:0.5;" width="118.1499" x="421.5" y="292.5" /><rect fill="#124E66" height="5" style="stroke:#124E66;stroke-width:0.5;" width="118.1499" x="421.5" y="317.5" /><rect fill="none" height="46" rx="5" ry="5" style="stroke:#A6BFC3;stroke-width:0.5;" width="118.1499" x="421.5" y="292.5" /><ellipse cx="435.5" cy="307.5" fill="#DFC27F" rx="10" ry="10" style="stroke:#181818;stroke-width:1;" /><path d="M437.3618,311.7271 Q436.9175,311.9556 436.4287,312.0698 Q435.9399,312.1841 435.4004,312.1841 Q433.4834,312.1841 432.4741,310.9209 Q431.4648,309.6577 431.4648,307.271 Q431.4648,304.8779 432.4741,303.6147 Q433.4834,302.3516 435.4004,302.3516 Q435.9399,302.3516 436.4351,302.4658 Q436.9302,302.5801 437.3618,302.8086 L437.3618,304.8906 Q436.8794,304.4463 436.4255,304.24 Q435.9717,304.0337 435.4893,304.0337 Q434.4609,304.0337 433.9373,304.8494 Q433.4136,305.665 433.4136,307.271 Q433.4136,308.8706 433.9373,309.6863 Q434.4609,310.502 435.4893,310.502 Q435.9717,310.502 436.4255,310.2957 Q436.8794,310.0894 437.3618,309.645 Z " fill="#D3D9D4" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="88.1499" x="448.5" y="312.2195">ProcessSensor</text><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="422.5" x2="538.6499" y1="322.5" y2="322.5" /><line style="stroke:#A6BFC3;stroke-width:0.5;" x1="422.5" x2="538.6499" y1="330.5" y2="330.5" /></g><g class="link" data-entity-1="Sensor" data-entity-2="InjectableSensor" data-uid="lnk9" id="link_Sensor_InjectableSensor"><polygon fill="none" points="412.1441,118.3407,395.6185,127.6629,404.5169,135.7138,412.1441,118.3407" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M400.0677,131.6884 C388.9339,143.9941 389.371,143.511 378.9923,154.9822" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /></g><g class="link" data-entity-1="Sensor" data-entity-2="AbstractSensor" data-uid="lnk10" id="link_Sensor_AbstractSensor"><polygon fill="none" points="507.2713,118.3407,514.974,135.6805,523.8373,127.591,507.2713,118.3407" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M519.4056,131.6357 C530.6371,143.9415 530.2442,143.511 540.7139,154.9822" fill="none" style="stroke:#D3D9D4;stroke-width:1;stroke-dasharray:7,7;" /></g><g class="link" data-entity-1="AbstractSensor" data-entity-2="MonitorSensor" data-uid="lnk11" id="link_AbstractSensor_MonitorSensor"><polygon fill="none" points="587.1359,231.1372,587.2537,250.1105,598.6142,246.2451,587.1359,231.1372" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M592.934,248.1778 C599.7573,268.2319 602.1527,275.272 607.9751,292.3842" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="63.6099" x="601.5" y="263.1938">standalone</text></g><g class="link" data-entity-1="AbstractSensor" data-entity-2="ProcessSensor" data-uid="lnk12" id="link_AbstractSensor_ProcessSensor"><polygon fill="none" points="545.5299,231.1372,529.7278,241.6393,539.1894,249.0201,545.5299,231.1372" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M534.4586,245.3297 C518.8148,265.3837 511.1011,275.272 497.7522,292.3842" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="54.9263" x="532.5" y="263.1938">injectable</text></g><g class="link" data-entity-1="InjectableSensor" data-entity-2="ProcessSensor" data-uid="lnk13" id="link_InjectableSensor_ProcessSensor"><polygon fill="none" points="387.106,231.1372,396.5392,247.5997,404.5301,238.6473,387.106,231.1372" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M400.5347,243.1235 C423.0018,263.1776 436.5516,275.272 455.723,292.3842" fill="none" style="stroke:#D3D9D4;stroke-width:1;stroke-dasharray:7,7;" /></g><g class="link" data-entity-1="InjectableSensor" data-entity-2="Transform" data-uid="lnk14" id="link_InjectableSensor_Transform"><polygon fill="#D3D9D4" points="239.0954,284.9344,248.536,282.1281,242.8965,281.686,243.3386,276.0464,239.0954,284.9344" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M302.0448,231.1372 C281.8158,248.4252 262.6464,264.8075 243.6567,281.0363" fill="none" style="stroke:#D3D9D4;stroke-width:1;stroke-dasharray:7,7;" /><text fill="#D3D9D4" font-family="Arial" font-size="13" lengthAdjust="spacing" textLength="106.209" x="281.5" y="263.1938">configure() returns</text></g><g class="link" data-entity-1="Transform" data-entity-2="MethodSpec" data-uid="lnk15" id="link_Transform_MethodSpec"><polygon fill="none" points="204.5,346.0865,200.5,352.0865,204.5,358.0865,208.5,352.0865,204.5,346.0865" style="stroke:#D3D9D4;stroke-width:1;" /><path d="M204.5,358.0865 C204.5,369.766 204.5,371.1599 204.5,382.8459" fill="none" style="stroke:#D3D9D4;stroke-width:1;" /></g><!--SRC=[hLVVRzis47xtNy6XBmwM6hMTkKrHT93iU3FG5GMSjs4FP-caiA58ZQIMU5t-zvr-sA8jAIZ2Fkhk-Dtnkqz7ygTSGve14x1NXMKcGmiIHkQUonmqP6m7qNsgLI7ZfH9AirUpwIoOJvq8SmUnUk0oPGa8WuwdMQObQZPzupXYJA0GTgsa_GmPia1p4Ft-9kjglhfUNVM7RFc_oAPpnnbehHw6LbREvw13fMFKZJTOXEkbYttBhK1d-N10NTV2SNrM5iCEeU_citbu7kNMi5elPs_NJaGam1ZsRSHO5-rcVdrrLNfwTi7OxmXaxQoQpgvk5Wlo1zPglYiiRY8bgmsy6JsvpRQeKTbzZiiEIAVCDdZJ2Rv-5wvMGMzmq0bUXk5qkUeDlka41xyiPy6r6un_5oWZh0Zx0jhoYESWxJ1tRb0lZK5abHxgvC7TqqB6Fl44Ft69_RX7xs23VYDhtWzTkvvVMVU_g_vIBuz36t854AaiLnAbVO7yN9oSLaAA0oYBsNh-zXobsQYB8bMCdeN4O647nXS68il_uNR_ehzonI5JCXuMr26Wj-zRIt8zXxnf_uU3AOHdc3GMBBwe-EzBx-Og34R-Z4T25R4dXiQ8phjK-DP20wRmnKXqUHHwOYX1Vbyfq_1BIC- -_G7jsnuQ4Dw3nj0e7Xuqtul29PquH8gtQ9KGf3ckfF5jDVTMBVtpqRqdnXq-Ggga9ygkN0Hwxyskj5e9JnJItCi6kGkYTb_H-nVA8FT4-6gyUvEtbw4VWLHgtrUt3pmJ87_0aQs6PkNXuEs_WBJJO8lID20_fsWtSIsUyGLxJmUZfbTHurbnazCZgtpkd3cv94v0q5rx79JpxejMEH9HQ2wRg7eE1ZeboqOQgukClg5ayg94C7U5fIUO75-SrBQHfGHX9z2jabVMgePb-OpuyEl7F_yg7VJp93mjT5tVhGPf4gKpSZwDO4TPooEXVda4pQU3- -hKDcugp-lDxBT5al37gjflvLM3HqyC7p6YbyOM4XJxSQYKG93R8iy5HrtMiAjDbBzEUwoftidnStpO2AEh275zUTnPFRSZpAdJb-mFj7SgtkOOJIQJYoDiQwvns-_3BhBAKlQkXIO8Lka8ASCjlKICWwYefqhNL3GsQck4nZIsKKFTX_zUl-uqgdLIZbDUHsVKL-jFqX5lH31DKq7NzDxmaqeed1_JZpgIgKeuBRqJCvbyT5hpdhb2qcWBBSsezQkou2F3_mC0]--></g></svg></p>
+<p>The contract in brief:</p>
+<ol>
+<li>Extend <code>AbstractSensor</code> and provide a public constructor taking the property suffix: <code>public MySensor(String propertySuffix) { super(propertySuffix); }</code>. <code>SensorUtils</code> calls exactly this constructor.</li>
+<li>Return a hard-coded GUID from <code>getIdentity()</code> (<code>GuidGenerator</code> prints one). Two sensors with the same identity are both dropped at startup.</li>
+<li>For method interception, implement <code>InjectableSensor</code> (imports omitted):</li>
+</ol>
+<pre><code class="language-java">public class MyProcessSensor extends AbstractSensor implements InjectableSensor {
+    public MyProcessSensor(String propertySuffix) { super(propertySuffix); }
+
+    @Override public String getIdentity() { return "00000000-0000-0000-0000-000000000000"; } // use GuidGenerator
+
+    @Override public Class&lt;?&gt;[] inject() {
+        // Everything the advice touches must be visible from the bootstrap loader.
+        return new Class&lt;?&gt;[] { Sensor.class, InjectableSensor.class, LogProxy.class,
+                                AbstractSensor.class, SensorGuard.class, MyInterceptor.class };
+    }
+
+    @Override public Transform[] configure() {
+        return new Transform[] {
+            new Transform(ProcessBuilder.class, MyInterceptor.class, new MethodSpec("start"))
+        };
+    }
+}
+
+public class MyInterceptor {
+    public static final String NAMESPACE = "org.jvmxray.events.custom.process";
+
+    @Advice.OnMethodEnter
+    public static void enter() { MCCScope.enter("MyProcess"); }
+
+    @Advice.OnMethodExit(onThrowable = Throwable.class)
+    public static void exit(@Advice.This ProcessBuilder pb) {
+        try {
+            Map&lt;String, String&gt; m = new HashMap&lt;&gt;();
+            m.put("command", String.join(" ", pb.command()));
+            LogProxy.getInstance().logMessage(NAMESPACE, "INFO", m);
+        } catch (Throwable ignored) {
+            // never let advice throw into the application
+        } finally {
+            MCCScope.exit("MyProcess");
+        }
+    }
+}
+</code></pre>
+<ol start="4">
+<li>Register it: <code>jvmxray.sensor.myprocess=com.example.MyProcessSensor</code> in <code>agent.properties</code>. Its events go to the nearest configured ancestor logger of its namespace (<code>org.jvmxray.events</code> in the examples above); add a <code>&lt;logger name="org.jvmxray.events.custom"&gt;</code> to route them separately.</li>
+<li>Put the classes where the agent's classloader finds them: inside the agent JAR (add them to this project), or on the JVM classpath, since the agent's <code>URLClassLoader</code> delegates to the system classloader. <code>inject()</code> reads their bytecode through that loader. The example above, compiled with <code>javac -cp target/jvmxray-0.0.1-agent.jar</code> and loaded from <code>-cp</code>, produced <code>org.jvmxray.events.custom.process</code> events with <code>caller</code> and <code>trace_id</code> filled in.</li>
+</ol>
+<p>Rules that keep the target application safe:</p>
+<ul>
+<li>Advice methods are <code>static</code> and get inlined; they cannot use instance state of the interceptor class.</li>
+<li>Advice may call only <code>public</code> methods of public classes. Inlined code runs inside the target class, so a call to a <code>private</code> helper throws <code>IllegalAccessError</code> in the application (<a href="#known-gaps">Known gaps</a>).</li>
+<li>Never let an exception escape advice. Catch <code>Throwable</code>.</li>
+<li>Pair <code>MCCScope.enter</code>/<code>exit</code> in a <code>finally</code>.</li>
+<li>Wrap any work that could trigger another sensor (files, sockets, reflection) in <code>AbstractSensor.executeSafely</code>, or the sensors will report each other.</li>
+<li>Instrumentation can only add advice to existing methods (<code>disableClassFormatChanges</code> with <code>REDEFINITION</code>).</li>
+<li>After a change, verify with event counts, not only with <code>mvn verify</code> (<a href="java-upgrade.md">java-upgrade.md</a>, step 4).</li>
+</ul>
+<h2 id="operational-concerns">Operational concerns</h2>
+<ul>
+<li><strong>Startup.</strong> On JDK 25 the test program's agent startup redefined 29 already-loaded classes in one batch. Startup prints a banner and progress lines on stdout/stderr; that output is not configurable.</li>
+<li><strong>Steady-state cost.</strong> Every call to an instrumented method runs advice, and each emitted event does a stack walk for <code>caller</code>, a reflective MCC read and a synchronous Logback call on the application thread. <code>LogProxy.logMessage</code> is <code>synchronized</code>, so heavy event volume serializes across threads. Use <code>AsyncAppender</code>, keep noisy namespaces (<code>config</code>, <code>system.settings</code>, <code>data</code>) off in production, and leave <code>reflection</code> disabled unless you need it.</li>
+<li><strong>Health signals.</strong> <code>monitor</code> events every 60 s carry <code>agent_health_status</code>, <code>LogDiscardCount</code>, <code>mcc_active_contexts</code> and <code>mcc_ttl_cleanups</code>. <code>agent-PLATFORM.log</code> (or the <code>org.jvmxray</code> logger) records sensor loading, <code>Transformed &lt;class&gt;</code> lines and <code>Error transforming</code> lines.</li>
+<li><strong>Expected transformation errors</strong> (Byte Buddy 1.18.17): <code>Error transforming com.google.gson.Gson: Usage of interface net.bytebuddy.asm.Advice$Thrown is not allowed ...</code>, and load failures for some HikariCP and SQLite prepared-statement classes. Others are new and worth investigating.</li>
+<li><strong>JDK upgrades.</strong> Byte Buddy must recognize the JDK's class-file version or instrumentation silently records nothing. Follow <a href="java-upgrade.md">java-upgrade.md</a>.</li>
+<li><strong>Failure isolation.</strong> Sensor load, initialize and transform failures are logged and skipped; <code>premain</code> catches all exceptions so the application starts even when the agent cannot.</li>
+</ul>
+<h2 id="known-gaps">Known gaps</h2>
+<p>Found while preparing this document (2026-12-01). Each is a code issue, documented here rather than changed.</p>
+<table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Effect</th>
+<th>Workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advice in six sensors calls <code>private static</code> helper methods of the interceptor class: <code>ConnectInterceptor.isAgentInternalConnection</code> (<code>socket</code>), <code>KeyStoreInterceptor.extractFilePath</code> (<code>crypto</code>), <code>SQLInterceptor.isAgentInternalOperation</code> (<code>sql</code>), <code>ScriptEngineInterceptor.isScriptEngine</code> and others (<code>script</code>), <code>APICallInterceptor.invokeMethod</code> (<code>api</code>), <code>AuthenticateInterceptor.getPrincipalName</code> and <code>getHashedSessionId</code> (<code>auth</code>). Byte Buddy inlines advice into the target class, which may not call another class's private methods.</td>
+<td>The instrumented method throws <code>IllegalAccessError</code> into the application. Observed on JDK 25: <code>Socket.connect</code>, <code>KeyStore.load</code> (so <code>SSLContext.getDefault()</code> and every TLS client fail), <code>PreparedStatement.executeQuery</code>, <code>ScriptEngineManager.getEngineByName</code>. <code>api</code> and <code>auth</code> were not exercised. The Turtle integration test does not reach these methods, so the build passes.</td>
+<td>Leave these sensors out of <code>agent.properties</code> (<a href="quick-start.html#2-create-a-jvmxray-home">quick-start.md</a>). The fix is to make the helpers <code>public</code> (or move them to a public utility class that <code>inject()</code> lists).</td>
+</tr>
+<tr>
+<td>HTTP sensor picks one servlet API at startup, from what the agent's classloader sees; the agent JAR bundles <code>javax.servlet</code>. <code>auth</code> names only <code>javax.servlet.http.HttpSession</code>.</td>
+<td>Jakarta applications in their own classloader (Spring Boot 3, Tomcat 10+) are probably not instrumented. Not tested in a container.</td>
+<td>None.</td>
+</tr>
+<tr>
+<td><code>MemorySensor</code> and <code>ThreadSensor</code> return no transforms.</td>
+<td>Registered by default; they cost a class load and produce nothing.</td>
+<td>Remove their lines.</td>
+</tr>
+<tr>
+<td>Default agent <code>logback.xml</code> uses unrelocated <code>ch.qos.logback.*</code> class names (<code>AgentInitializer.copyResources</code> copies <code>agent-logback-production.xml2</code>).</td>
+<td>Standalone, the agent writes no event logs. The Maven integration test passes because its classpath carries unrelocated Logback and the thin <code>jvmxray-0.0.1.jar</code>, which the agent's parent-first classloader picks up.</td>
+<td>Seed <code>agent-logback-shaded.xml2</code> (or any config with <code>agent.shadow.logback.*</code> names) as <code>config/logback.xml</code>, or pass <code>-Dlogback.agent.configurationFile</code>.</td>
+</tr>
+<tr>
+<td>First-start <code>agent.properties</code> is generated in code with <code>CID=unit-test</code> and registers 18 sensors, including the six above that break applications and the inert <code>memory</code> and <code>thread</code>. <code>src/main/resources/agent.properties</code> is not used.</td>
+<td>Production events are labelled <code>unit-test</code>, and the application can fail on its first TLS, socket, JDBC or script-engine call.</td>
+<td>Seed <code>agent.properties</code> before first start.</td>
+</tr>
+<tr>
+<td><code>FileIOSensor</code> is the only sensor that injects <code>AbstractSensor</code>/<code>SensorGuard</code> into the bootstrap loader.</td>
+<td>Without <code>fileio</code>, sensors whose advice calls <code>executeSafely</code> (process, at least) emit nothing.</td>
+<td>Keep <code>fileio</code> registered.</td>
+</tr>
+<tr>
+<td><code>AgentLogger</code> mode is hard-coded to <code>LOGBACK</code>.</td>
+<td><code>org.jvmxray.agent.logproxy.buffer.*</code> settings have no effect; events are written on the calling thread.</td>
+<td>Use Logback's <code>AsyncAppender</code>.</td>
+</tr>
+<tr>
+<td><code>monitor.interval</code> is not read.</td>
+<td>Monitor events are fixed at 60 s.</td>
+<td>None.</td>
+</tr>
+<tr>
+<td><code>java -jar target/jvmxray-0.0.1.jar</code> fails with <code>NoClassDefFoundError: org/apache/commons/cli/ParseException</code>.</td>
+<td>The thin JAR's <code>Main-Class</code> (<code>VersionTool</code>) has no dependencies on its classpath.</td>
+<td><code>java -cp target/jvmxray-0.0.1-agent.jar org.jvmxray.platform.shared.bin.VersionTool --target &lt;jar&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>ShadedSQLiteAppender</code> creates only <code>STAGE0_EVENT</code>.</td>
+<td><code>EventPromoterCli</code> fails with <code>no such table: STAGE1_EVENT</code>.</td>
+<td>Run <code>SchemaManager --create-schema</code> on the database first.</td>
+</tr>
+<tr>
+<td>Event messages are <code>key=value</code> pairs joined by <code>", "</code> with no escaping.</td>
+<td>Values containing <code>", "</code> are ambiguous to generic key-value parsers.</td>
+<td>Parse known keys, or use the SQLite JSON <code>KEYPAIRS</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="technology-stack">Technology stack</h2>
+<p>From <code>pom.xml</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Choice</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language / bytecode level</td>
+<td>Java (<code>maven.compiler.release</code>)</td>
+<td>17; runs on 17 and later, tested here on 25</td>
+</tr>
+<tr>
+<td>Instrumentation</td>
+<td>Byte Buddy, Byte Buddy Agent</td>
+<td>1.18.17</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Logback Classic/Core, SLF4J API (relocated to <code>agent.shadow.*</code> in the agent JAR)</td>
+<td>1.5.34, 2.0.17</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Gson</td>
+<td>2.10.1</td>
+</tr>
+<tr>
+<td>Servlet API (HTTP sensor)</td>
+<td><code>javax.servlet-api</code></td>
+<td>4.0.1</td>
+</tr>
+<tr>
+<td>Storage (testing/demo)</td>
+<td>SQLite JDBC, MySQL Connector/J, DataStax Java driver, HikariCP</td>
+<td>3.50.3.0, 8.2.0, 4.13.0, 5.0.1</td>
+</tr>
+<tr>
+<td>CLI parsing</td>
+<td>Commons CLI</td>
+<td>1.5.0</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>JUnit 4 (Surefire unit tests, Failsafe <code>TurtleTest</code>)</td>
+<td>4.13.1</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>Maven Shade (agent JAR, classifier <code>agent</code>)</td>
+<td>3.6.1</td>
+</tr>
+</tbody>
+</table>
+<p>Related documents: <a href="quick-start.html">quick-start.md</a>, <a href="java-upgrade.md">java-upgrade.md</a>, <a href="CHANGES.md">CHANGES.md</a>.</p>
+</body></html>

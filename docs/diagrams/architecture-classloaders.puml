@@ -1,0 +1,18 @@
+@startuml
+!pragma layout smetana
+
+package "Bootstrap loader" {
+  rectangle "JDK classes\njava.io.File, ProcessBuilder, ...\nwith inlined advice" as JDK
+  rectangle "Injected copies\nMCC, MCCScope, GUID\n+ union of every sensor's inject()" as INJ
+}
+package "System loader (application class path)" {
+  rectangle "Application classes" as APP
+  rectangle "Agent JAR, added by -javaagent\njvmxrayagent, sensors, LogProxy,\nagent.shadow.logback" as AGT
+}
+rectangle "URLClassLoader over the agent JAR\ncreated by AgentBootstrap" as URL
+
+APP --> JDK : calls
+JDK --> INJ : advice resolves\nclasses here only
+AGT --> INJ : SensorUtils.injectClasses\nbytecode copy at startup
+URL --> AGT : parent-first\ndelegation
+@enduml

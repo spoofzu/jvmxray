@@ -1,0 +1,27 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor #F4F6F8
+  BorderColor #5A6B7B
+}
+
+
+rectangle "Application code" as App
+rectangle "Instrumented class\ne.g. java.lang.ProcessBuilder" as Target
+rectangle "Sensor interceptor" as Int
+rectangle "LogProxy\n+ caller, + MCC context" as LP
+rectangle "AgentLogger" as AL
+rectangle "Agent Logback\nconfig/logback.xml" as LB
+database "Log sinks / SIEM" as Sink
+
+App --> Target : calls JDK /\nframework API
+Target --> Int : inlined @Advice
+Int --> LP : namespace, level,\nkey=value map
+LP --> AL : adds AID, CID
+AL --> LB : SLF4J call on isolated\nLoggerContext
+LB --> Sink : files, JSON,\nsyslog, SQLite
+@enduml
