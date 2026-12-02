@@ -263,29 +263,50 @@ Correlation is per thread. Work handed to another thread starts a new `trace_id`
 
 ## Sensors
 
-Each sensor is one class under `org.jvmxray.agent.sensor`, registered in `agent.properties` by a `jvmxray.sensor.<suffix>` line. The **State** column comes from a probe program run on JDK 25 (2026-12-01) that exercised each sensor's targets with the agent attached. "Breaks app" means the instrumented JDK method threw `IllegalAccessError` into the application ([Known gaps](#known-gaps)); "not exercised" means the probe did not reach the target.
+Each sensor is one class under `org.jvmxray.agent.sensor`, registered in `agent.properties` by a `jvmxray.sensor.<suffix>` line. The **State** column comes from a probe program run on JDK 25 (2026-12-01) that exercised each sensor's targets with the agent attached. "Breaks app" means the instrumented JDK method threw `IllegalAccessError` into the application ([Known gaps](#known-gaps)); "not exercised" means the probe did not reach the target. The list below the table gives each sensor's instrumented methods, namespaces and state details.
 
-| Suffix | Watches | Namespace (`org.jvmxray.events.` + ...) | Fields worth alerting on | State |
-|---|---|---|---|---|
-| `fileio` | `File.delete/createNewFile/renameTo`; `Files.createFile/write/readString/readAllBytes/delete/copy/move/createSymbolicLink/setPosixFilePermissions/setOwner`; `FileInputStream` and `FileOutputStream` open, read, write, close | `io.fileio` | `is_sensitive` (path matches `jvmxray.io.monitor.patterns`), `world_writable`, `new_permissions`, `new_owner`, `target_path` (symlinks), `bytes_written` | Works |
-| `process` | `ProcessBuilder.start()`, the six `Runtime.exec` overloads | `system.process` | `command`, `args`, `working_dir`, `caller` | Works. One `Runtime.exec` can log several events, since `exec` delegates to `ProcessBuilder.start` |
-| `serialization` | `ObjectInputStream.readObject/resolveClass`, `ObjectOutputStream.writeObject`; Jackson `ObjectMapper.readValue(String, Class)`; Gson `Gson.fromJson(String, Class)`; XStream `XStream.fromXML(String)` | `serialization.deserialize`, `.resolve`, `.serialize`, `.json`, `.gson`, `.xml` | `dangerous_class` (known gadget classes), `deserialized_class`, `polymorphic_deserialization`, `dangerous_class_reference`, `xxe_risk`, `risk_level` | Java serialization works. Gson fails to transform (`Advice$Thrown` error in `agent-PLATFORM.log`). Jackson and XStream not exercised |
-| `configuration` | `System.getProperty/setProperty/getenv`, `Properties.load/loadFromXML/store`, `Preferences.get/put` | `config.property`, `.environment`, `.file`, `.preferences` | `critical_security_modification` (`java.security.manager`/`policy` set), `sensitive_property_modification`, `credential_env_access`, `bulk_env_access` | Works. Noisy: every property and variable read at startup |
-| `uncaughtexception` | `Thread.dispatchUncaughtException` | `system.uncaughtexception` | `exception_type`, `exception_location`, `stack_trace`, `incident_id`; JVM memory and thread state | Works |
-| `http` | `HttpServlet.service(request, response)` for the servlet API found at startup (Jakarta, then javax, then Spring `DispatcherServlet`) | `http.request`, `http.response` | `path_traversal_attempt`, `sql_injection_pattern`, `xss_pattern`, `command_injection_pattern`, `suspicious_user_agent`, `security_headers_missing`; all headers at `DEBUG` | Transforms `javax.servlet.http.HttpServlet`; not exercised in a servlet container. See [What to capture](#what-to-capture) for Jakarta |
-| `lib` | Standalone: classpath JARs at startup, then new JARs every 60 s | `system.lib` | `jar_path`, `sha256`, `groupId`, `artifactId`, `version`, `load_type` (`static`/`dynamic`) | Works |
-| `appinit` | Standalone, once at startup: JVM, OS, process, user, environment and system properties | `system.settings` | `process_command`, `user_name`, `is_redacted` | Works. Values of secret-looking names are masked |
-| `monitor` | Standalone, every 60 s: heap, threads, GC, deadlocks, agent health | `monitor` | `agent_health_status`, `LogDiscardCount`, `mcc_ttl_cleanups` | Works |
-| `socket` | `Socket.connect(SocketAddress, int)`, `Socket.close()`, `ServerSocket.bind(SocketAddress, int)`, `ServerSocket.accept()` | `net.socket.connect`, `.bind`, `.accept`, `.close` | `dst`, `is_private_ip`, `ssl_protocol_deprecated`, `ssl_cipher_weak`, `ssl_certificate_expired` | **Breaks app** on `Socket.connect` |
-| `crypto` | `Cipher.getInstance(String)`, `Cipher.init(int, Key)`, `MessageDigest.getInstance(String)`, `KeyStore.load(InputStream, char[])`, `SSLSocket.setEnabledCipherSuites` | `crypto.cipher`, `.cipher_init`, `.digest`, `.keystore`, `.ssl` | `algorithm`, `weak_algorithm`, `weak_key_length`, `risk_level` | **Breaks app** on `KeyStore.load`, so every TLS connection fails. `Cipher` and `MessageDigest` events are produced |
-| `sql` | `execute`, `executeQuery`, `executeUpdate`, `executeBatch` on every `PreparedStatement` implementation; `Connection.prepareStatement`; `Statement.close` | `sql.query` | `sql_text`, `is_parameterized`, `sql_operation_type`, `db_user`, `error_message` | **Breaks app** on `PreparedStatement.executeQuery` |
-| `script` | `ScriptEngineManager.getEngineByName/getEngineByExtension`; `ScriptEngine.eval`; `Compilable.compile` | `script.execution` | `suspicious_patterns` (`Runtime.exec`, `ProcessBuilder`, `Class.forName`, ...), `script_snippet`, `script_hash` | **Breaks app** on `ScriptEngineManager.getEngineByName` |
-| `api` | `java.net.http.HttpClient.send` | `api.call` | `request_uri`, `request_host`, `uses_tls`, `response_status` | Not exercised. Advice calls a private helper, the same defect as `socket` |
-| `auth` | `javax.servlet.http.HttpSession` attribute and invalidate calls, JAAS `LoginContext.login()`, Spring Security `AuthenticationManager.authenticate`, `Principal.getName()` | `auth.session` | `auth_action`, `auth_mechanism`, `auth_success`, `principal_name` | Not exercised. Two interceptors call private helpers, the same defect as `socket` |
-| `reflection` | `Class.forName`, `Method.invoke`, `Constructor.newInstance`, `Field.get/set/setAccessible`, `AccessibleObject.setAccessible` | `reflection.*` | `command_execution`, `credential_access`, `security_manager_modification`, `suspicious_class` | Not registered by default; not exercised |
-| `data` | `InputStream.read(byte[])` | `data.transfer` | `bytes_transferred` | Logger `OFF` in shipped configurations |
-| `memory` | Nothing | none emitted | | `configure()` returns no transforms (recursive-logging issue) |
-| `thread` | Nothing | none emitted | | `configure()` returns no transforms (recursive-logging issue) |
+| Suffix | Watches | Fields worth alerting on | State |
+|---|---|---|---|
+| `fileio` | File create, read, write, delete, copy, move, symlink, permission and owner changes | `is_sensitive`, `world_writable`, `new_permissions`, `new_owner`, `target_path`, `bytes_written` | Works |
+| `process` | Process starts | `command`, `args`, `working_dir`, `caller` | Works |
+| `serialization` | Java serialization; Jackson, Gson and XStream deserialization | `dangerous_class`, `deserialized_class`, `polymorphic_deserialization`, `dangerous_class_reference`, `xxe_risk`, `risk_level` | Partly works |
+| `configuration` | System properties, environment variables, properties files, preferences | `critical_security_modification`, `sensitive_property_modification`, `credential_env_access`, `bulk_env_access` | Works; noisy |
+| `uncaughtexception` | Uncaught exceptions | `exception_type`, `exception_location`, `stack_trace`, `incident_id` | Works |
+| `http` | Servlet requests and responses | `path_traversal_attempt`, `sql_injection_pattern`, `xss_pattern`, `command_injection_pattern`, `suspicious_user_agent`, `security_headers_missing` | Not exercised |
+| `lib` | JARs on the classpath and loaded later | `jar_path`, `sha256`, `groupId`, `artifactId`, `version`, `load_type` | Works |
+| `appinit` | Startup context | `process_command`, `user_name`, `is_redacted` | Works |
+| `monitor` | JVM and agent health | `agent_health_status`, `LogDiscardCount`, `mcc_ttl_cleanups` | Works |
+| `socket` | Socket connect, bind, accept, close | `dst`, `is_private_ip`, `ssl_protocol_deprecated`, `ssl_cipher_weak`, `ssl_certificate_expired` | **Breaks app** |
+| `crypto` | Ciphers, digests, keystores, SSL cipher suites | `algorithm`, `weak_algorithm`, `weak_key_length`, `risk_level` | **Breaks app** |
+| `sql` | JDBC prepared statements | `sql_text`, `is_parameterized`, `sql_operation_type`, `db_user`, `error_message` | **Breaks app** |
+| `script` | Script engine lookup, evaluation, compilation | `suspicious_patterns`, `script_snippet`, `script_hash` | **Breaks app** |
+| `api` | Outbound `HttpClient` requests | `request_uri`, `request_host`, `uses_tls`, `response_status` | Not exercised |
+| `auth` | Sessions, JAAS and Spring Security logins | `auth_action`, `auth_mechanism`, `auth_success`, `principal_name` | Not exercised |
+| `reflection` | Reflective class loading, invocation and field access | `command_execution`, `credential_access`, `security_manager_modification`, `suspicious_class` | Not registered |
+| `data` | `InputStream` reads | `bytes_transferred` | Logger `OFF` |
+| `memory` | Nothing | none | Inert |
+| `thread` | Nothing | none | Inert |
+
+Instrumented methods, event namespaces (after `org.jvmxray.events.`) and state details for each sensor:
+
+- **`fileio`** → `io.fileio`. `File.delete`, `createNewFile`, `renameTo`; `Files.createFile`, `write`, `readString`, `readAllBytes`, `delete`, `copy`, `move`, `createSymbolicLink`, `setPosixFilePermissions`, `setOwner`; `FileInputStream` and `FileOutputStream` open, read, write, close. `is_sensitive` means the path matches `jvmxray.io.monitor.patterns`; `target_path` is set for symlinks.
+- **`process`** → `system.process`. `ProcessBuilder.start()` and the six `Runtime.exec` overloads. One `Runtime.exec` can log several events, since `exec` delegates to `ProcessBuilder.start`.
+- **`serialization`** → `serialization.deserialize`, `.resolve`, `.serialize`, `.json`, `.gson`, `.xml`. `ObjectInputStream.readObject` and `resolveClass`, `ObjectOutputStream.writeObject`; Jackson `ObjectMapper.readValue(String, Class)`; Gson `Gson.fromJson(String, Class)`; XStream `XStream.fromXML(String)`. `dangerous_class` names known gadget classes. Java serialization works. Gson fails to transform (`Advice$Thrown` error in `agent-PLATFORM.log`). Jackson and XStream were not exercised.
+- **`configuration`** → `config.property`, `.environment`, `.file`, `.preferences`. `System.getProperty`, `setProperty`, `getenv`; `Properties.load`, `loadFromXML`, `store`; `Preferences.get`, `put`. `critical_security_modification` means `java.security.manager` or `java.security.policy` was set. Noisy: every property and variable read at startup is logged.
+- **`uncaughtexception`** → `system.uncaughtexception`. `Thread.dispatchUncaughtException`. Events also carry JVM memory and thread state.
+- **`http`** → `http.request`, `http.response`. `HttpServlet.service(request, response)` for the servlet API found at startup: Jakarta, then javax, then Spring `DispatcherServlet`. All headers are logged at `DEBUG`. Transforms `javax.servlet.http.HttpServlet`; not exercised in a servlet container. See [What to capture](#what-to-capture) for Jakarta.
+- **`lib`** → `system.lib`. Standalone: classpath JARs at startup, then new JARs every 60 s. `load_type` is `static` or `dynamic`.
+- **`appinit`** → `system.settings`. Standalone, once at startup: JVM, OS, process, user, environment and system properties. Values of secret-looking names are masked.
+- **`monitor`** → `monitor`. Standalone, every 60 s: heap, threads, GC, deadlocks, agent health.
+- **`socket`** → `net.socket.connect`, `.bind`, `.accept`, `.close`. `Socket.connect(SocketAddress, int)`, `Socket.close()`, `ServerSocket.bind(SocketAddress, int)`, `ServerSocket.accept()`. Breaks the application on `Socket.connect`.
+- **`crypto`** → `crypto.cipher`, `.cipher_init`, `.digest`, `.keystore`, `.ssl`. `Cipher.getInstance(String)`, `Cipher.init(int, Key)`, `MessageDigest.getInstance(String)`, `KeyStore.load(InputStream, char[])`, `SSLSocket.setEnabledCipherSuites`. Breaks the application on `KeyStore.load`, so every TLS connection fails. `Cipher` and `MessageDigest` events are produced.
+- **`sql`** → `sql.query`. `execute`, `executeQuery`, `executeUpdate`, `executeBatch` on every `PreparedStatement` implementation; `Connection.prepareStatement`; `Statement.close`. Breaks the application on `PreparedStatement.executeQuery`.
+- **`script`** → `script.execution`. `ScriptEngineManager.getEngineByName` and `getEngineByExtension`; `ScriptEngine.eval`; `Compilable.compile`. `suspicious_patterns` flags content such as `Runtime.exec`, `ProcessBuilder` and `Class.forName`. Breaks the application on `ScriptEngineManager.getEngineByName`.
+- **`api`** → `api.call`. `java.net.http.HttpClient.send`. Not exercised; its advice calls a private helper, the same defect as `socket`.
+- **`auth`** → `auth.session`. `javax.servlet.http.HttpSession` attribute and invalidate calls, JAAS `LoginContext.login()`, Spring Security `AuthenticationManager.authenticate`, `Principal.getName()`. Not exercised; two interceptors call private helpers, the same defect as `socket`.
+- **`reflection`** → `reflection.*`. `Class.forName`, `Method.invoke`, `Constructor.newInstance`, `Field.get`, `set`, `setAccessible`, `AccessibleObject.setAccessible`. Not registered by default; not exercised.
+- **`data`** → `data.transfer`. `InputStream.read(byte[])`. The logger is `OFF` in the shipped configurations.
+- **`memory`**, **`thread`** → no events. `configure()` returns no transforms (recursive-logging issue).
 
 The Maven build does not catch the breaking sensors: its Turtle workload never calls `Socket.connect`, `KeyStore.load`, a JDBC statement or a script engine under the agent. `API`, `AUTH`, `HTTP`, `NET`, `SCRIPT` and `SQL` logs are empty after every build ([java-upgrade.md](java-upgrade.md), step 4).
 
@@ -942,7 +963,7 @@ Found while preparing this document (2026-12-01). Each is a code issue, document
 
 | Gap | Effect | Workaround |
 |---|---|---|
-| Advice in six sensors calls `private static` helper methods of the interceptor class: `ConnectInterceptor.isAgentInternalConnection` (`socket`), `KeyStoreInterceptor.extractFilePath` (`crypto`), `SQLInterceptor.isAgentInternalOperation` (`sql`), `ScriptEngineInterceptor.isScriptEngine` and others (`script`), `APICallInterceptor.invokeMethod` (`api`), `AuthenticateInterceptor.getPrincipalName` and `getHashedSessionId` (`auth`). Byte Buddy inlines advice into the target class, which may not call another class's private methods. | The instrumented method throws `IllegalAccessError` into the application. Observed on JDK 25: `Socket.connect`, `KeyStore.load` (so `SSLContext.getDefault()` and every TLS client fail), `PreparedStatement.executeQuery`, `ScriptEngineManager.getEngineByName`. `api` and `auth` were not exercised. The Turtle integration test does not reach these methods, so the build passes. | Leave these sensors out of `agent.properties` ([quick-start.md](quick-start.md#2-create-a-jvmxray-home)). The fix is to make the helpers `public` (or move them to a public utility class that `inject()` lists). |
+| Advice in six sensors (`socket`, `crypto`, `sql`, `script`, `api`, `auth`) calls `private static` helpers of the interceptor class; see [private helpers in advice](#private-helpers-in-advice). | The instrumented method throws `IllegalAccessError` into the application. The build passes, because the Turtle integration test does not reach these methods. | Leave these sensors out of `agent.properties` ([quick-start.md](quick-start.md#2-create-a-jvmxray-home)). |
 | HTTP sensor picks one servlet API at startup, from what the agent's classloader sees; the agent JAR bundles `javax.servlet`. `auth` names only `javax.servlet.http.HttpSession`. | Jakarta applications in their own classloader (Spring Boot 3, Tomcat 10+) are probably not instrumented. Not tested in a container. | None. |
 | `MemorySensor` and `ThreadSensor` return no transforms. | Registered by default; they cost a class load and produce nothing. | Remove their lines. |
 | Default agent `logback.xml` uses unrelocated `ch.qos.logback.*` class names (`AgentInitializer.copyResources` copies `agent-logback-production.xml2`). | Standalone, the agent writes no event logs. The Maven integration test passes because its classpath carries unrelocated Logback and the thin `jvmxray-0.0.1.jar`, which the agent's parent-first classloader picks up. | Seed `agent-logback-shaded.xml2` (or any config with `agent.shadow.logback.*` names) as `config/logback.xml`, or pass `-Dlogback.agent.configurationFile`. |
@@ -953,6 +974,21 @@ Found while preparing this document (2026-12-01). Each is a code issue, document
 | `java -jar target/jvmxray-0.0.1.jar` fails with `NoClassDefFoundError: org/apache/commons/cli/ParseException`. | The thin JAR's `Main-Class` (`VersionTool`) has no dependencies on its classpath. | `java -cp target/jvmxray-0.0.1-agent.jar org.jvmxray.platform.shared.bin.VersionTool --target <jar>`. |
 | `ShadedSQLiteAppender` creates only `STAGE0_EVENT`. | `EventPromoterCli` fails with `no such table: STAGE1_EVENT`. | Run `SchemaManager --create-schema` on the database first. |
 | Event messages are `key=value` pairs joined by `", "` with no escaping. | Values containing `", "` are ambiguous to generic key-value parsers. | Parse known keys, or use the SQLite JSON `KEYPAIRS`. |
+
+### Private helpers in advice
+
+Byte Buddy inlines advice into the target class, which may not call another class's private methods. These advice methods call `private static` helpers:
+
+- `socket`: `ConnectInterceptor.isAgentInternalConnection`
+- `crypto`: `KeyStoreInterceptor.extractFilePath`
+- `sql`: `SQLInterceptor.isAgentInternalOperation`
+- `script`: `ScriptEngineInterceptor.isScriptEngine` and others
+- `api`: `APICallInterceptor.invokeMethod`
+- `auth`: `AuthenticateInterceptor.getPrincipalName` and `getHashedSessionId`
+
+Observed on JDK 25, the following methods threw `IllegalAccessError`: `Socket.connect`, `KeyStore.load` (so `SSLContext.getDefault()` and every TLS client fail), `PreparedStatement.executeQuery` and `ScriptEngineManager.getEngineByName`. `api` and `auth` were not exercised.
+
+The fix is to make the helpers `public`, or to move them to a public utility class that `inject()` lists.
 
 ## Technology stack
 

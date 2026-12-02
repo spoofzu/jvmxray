@@ -30,6 +30,13 @@ body.otto-doc { font-family: 'Otto Sans', 'Otto Unicode', -apple-system, 'Segoe 
 .otto-doc th, .otto-doc td { border: 1px solid #E2D3C1; padding: 4pt 7pt; vertical-align: top; text-align: left; }
 .otto-doc th { background: #865D36; color: #ffffff; font-weight: bold; }
 .otto-doc tr:nth-child(even) td { background: #FAF4EC; }
+/* SP185: Otto sizes a table's columns (TableLayout); rows stay whole across pages, the header repeats,
+   and on a narrow screen a wide table scrolls instead of crushing its columns */
+.otto-doc table.otto-fit { table-layout: fixed; -fs-table-paginate: paginate; }
+.otto-doc table.otto-dense { font-size: 8pt; }
+.otto-doc table.otto-fit th, .otto-doc table.otto-fit td { overflow-wrap: break-word; word-wrap: break-word; }
+.otto-doc tr, .otto-doc td, .otto-doc th { page-break-inside: avoid; }
+@media screen { .otto-doc .otto-table { overflow-x: auto; } .otto-doc table.otto-fit { min-width: var(--otto-words, 36em); } }
 .otto-doc blockquote { padding: 4pt 10pt; border-left: 3pt solid #AC8968; background: #F8EFE4; color: #5C5043; }
 .otto-doc blockquote p:last-child { margin-bottom: 0; }
 .otto-doc img { display: block; max-width: 100%; margin: 8pt auto; page-break-inside: avoid; }
@@ -42,44 +49,11 @@ body.otto-doc { font-family: 'Otto Sans', 'Otto Unicode', -apple-system, 'Segoe 
 
 /* technical: reference and architecture documents (the default). */
 .otto-doc h1 { border-bottom: 2.5pt solid #865D36; padding-bottom: 5pt; }
-
-/* SP180/SP181: Otto Cosmic, the dark theme (the default), over any style: slate page, moon-gray
-   text, the otter's moon gray for headings and rules, ocean blue for panels, the kit's pastel
-   blue for links and sand for highlights (docs/brand, dark). */
-@page { background-color: #212A31;
-  @bottom-center { color: #8DA4AA; } @top-center { color: #8DA4AA; } }
-html, body.otto-doc { background: #212A31; }
-body.otto-doc { color: #D3D9D4; }
-.otto-doc h1, .otto-doc h2, .otto-doc h3, .otto-doc h4, .otto-doc h5, .otto-doc h6 { color: #A6BFC3; }
-.otto-doc h1 { border-bottom-color: #A6BFC3; }
-.otto-doc h2 { border-bottom-color: #2E3944; }
-.otto-doc a { color: #98BDDA; }
-.otto-doc strong { color: #F2F5F1; }
-.otto-doc code { background: #2E3944; color: #C3D7D8; }
-.otto-doc pre { background: #28323B; border-color: #3A4955; border-left-color: #A6BFC3; color: #D3D9D4; }
-.otto-doc pre code { background: none; color: inherit; }
-.otto-doc th, .otto-doc td { border-color: #3A4955; }
-.otto-doc th { background: #124E66; color: #F2F5F1; }
-.otto-doc tr:nth-child(even) td { background: #28323B; }
-.otto-doc blockquote { background: #2E3944; border-left-color: #DFC27F; color: #C9D0CB; }
-.otto-doc hr { border-top-color: #3A4955; }
-.otto-doc .otto-meta { color: #8DA4AA; }
-.otto-doc .otto-caption { color: #A6BFC3; }
-/* memo */
-.otto-memo-head { border-bottom-color: #A6BFC3; }
-.otto-memo-head .otto-memo-title { color: #A6BFC3; }
-.otto-memo-head td.k { color: #8DA4AA; }
-/* book */
-.otto-doc h1 { border-bottom-color: #A6BFC3; }
-.otto-title-page .otto-title { color: #A6BFC3; }
-.otto-title-page .otto-rule { border-top-color: #DFC27F; }
-.otto-title-page .otto-sub { color: #A6BFC3; }
-.otto-toc a { color: #D3D9D4; }
 </style><meta charset="utf-8"><title>JVMXRay Quick Start</title></head><body class="otto-doc"><h1 id="jvmxray-quick-start">JVMXRay Quick Start</h1>
 <p>Build the agent, attach it to a Java program, and read security events within a few minutes. Then deploy the same setup to a server.</p>
 <p>Every command here was run on JDK 25 against <code>target/jvmxray-0.0.1-agent.jar</code> (2026-12-01). For how the agent works, see <a href="architecture.html">architecture.md</a>.</p>
 <h2 id="requirements">Requirements</h2>
-<table>
+<div class="otto-table"><table class="otto-fit" style="--otto-words: 40ch"><colgroup><col style="width: 36.4%"><col style="width: 26.2%"><col style="width: 37.4%"></colgroup>
 <thead>
 <tr>
 <th>Requirement</th>
@@ -104,7 +78,7 @@ body.otto-doc { color: #D3D9D4; }
 <td><code>git --version</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The agent's bytecode targets Java 17, so it attaches to applications running on Java 17 or later. It works on a new JDK only when the bundled Byte Buddy supports that JDK's class-file version; see <a href="java-upgrade.md">java-upgrade.md</a>. It needs no external service.</p>
 <h2 id="1-build">1. Build</h2>
 <pre><code class="language-bash">git clone https://github.com/spoofzu/jvmxray.git
@@ -174,7 +148,7 @@ grep -h -E 'events.io.fileio|events.system.process' agent-IO-events.log agent-SY
 <pre><code class="language-text">2026-12-01 18:02:54 |  INFO | o.j.events.system.process | args=hi, caller=Hello:8, trace_id=t7zgjcb73hbbzsxyfq5lbxw8, execution_time_ms=6, parent_scope=none, AID=quickstart-01, operation=EXECUTE, scope_depth=1, command=echo, scope_chain=Process, status=started, CID=dev
 </code></pre>
 <p><code>caller=Hello:8</code> is the source line that started the process. <code>AID</code> and <code>CID</code> come from <code>agent.properties</code>. The other files show what any Java program does at startup:</p>
-<table>
+<div class="otto-table"><table class="otto-fit" style="--otto-words: 46ch"><colgroup><col style="width: 30.4%"><col style="width: 69.6%"></colgroup>
 <thead>
 <tr>
 <th>File</th>
@@ -183,29 +157,29 @@ grep -h -E 'events.io.fileio|events.system.process' agent-IO-events.log agent-SY
 </thead>
 <tbody>
 <tr>
-<td><code>agent-SYSTEM-events.log</code></td>
+<td><code>agent-SYSTEM-events.<wbr>log</code></td>
 <td>JVM and OS context, environment variables (secret-looking values redacted), and every JAR on the classpath with its SHA-256</td>
 </tr>
 <tr>
-<td><code>agent-CONFIG-events.log</code></td>
+<td><code>agent-CONFIG-events.<wbr>log</code></td>
 <td>System properties and environment variables the program read</td>
 </tr>
 <tr>
-<td><code>agent-IO-events.log</code></td>
+<td><code>agent-IO-events.<wbr>log</code></td>
 <td>Files created, written and deleted</td>
 </tr>
 <tr>
-<td><code>agent-MONITOR-events.log</code></td>
+<td><code>agent-MONITOR-events.<wbr>log</code></td>
 <td>Heap, threads, GC and agent health, every 60 seconds</td>
 </tr>
 <tr>
-<td><code>agent-PLATFORM.log</code></td>
+<td><code>agent-PLATFORM.<wbr>log</code></td>
 <td>The agent's own diagnostics: sensors loaded, classes transformed, errors</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Most of what you see is that startup context, not <code>Hello</code> itself. One run on JDK 25 (2026-12-02) wrote 115 events. Three of them (the file write, the delete and the process start) record what <code>Hello</code> did; the rest are startup context, one classpath JAR and one monitor sample:</p>
-<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, &quot;DejaVu Sans&quot;, sans-serif"><g transform="translate(56,30)"><g class="axis-x" transform="translate(0,282)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><path class="domain" stroke="#3A4955" d="M0.5,6V0.5H568.5V6"></path><g class="tick" opacity="1" transform="translate(53.10569105691059,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">system.settings</text></g><g class="tick" opacity="1" transform="translate(145.46341463414637,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">config.property</text></g><g class="tick" opacity="1" transform="translate(237.82113821138213,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">io.fileio</text></g><g class="tick" opacity="1" transform="translate(330.1788617886179,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">system.process</text></g><g class="tick" opacity="1" transform="translate(422.5365853658537,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">system.lib</text></g><g class="tick" opacity="1" transform="translate(514.8943089430895,0)"><line stroke="#3A4955" y2="6"></line><text fill="#8DA4AA" y="9" dy="0.71em">monitor</text></g></g><g class="axis-y" fill="none" font-size="10" font-family="sans-serif" text-anchor="end"><path class="domain" stroke="#3A4955" d="M-6,282.5H0.5V0.5H-6"></path><g class="tick" opacity="1" transform="translate(0,282.5)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">0</text></g><g class="tick" opacity="1" transform="translate(0,247.25)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">10</text></g><g class="tick" opacity="1" transform="translate(0,212)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">20</text></g><g class="tick" opacity="1" transform="translate(0,176.75)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">30</text></g><g class="tick" opacity="1" transform="translate(0,141.5)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">40</text></g><g class="tick" opacity="1" transform="translate(0,106.25)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">50</text></g><g class="tick" opacity="1" transform="translate(0,71)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">60</text></g><g class="tick" opacity="1" transform="translate(0,35.75)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">70</text></g><g class="tick" opacity="1" transform="translate(0,0.5)"><line stroke="#3A4955" x2="-6"></line><text fill="#8DA4AA" x="-9" dy="0.32em">80</text></g></g><rect class="bar" x="13.853658536585385" y="3.5249999999999875" width="78.5040650406504" height="278.475" fill="#4E8CA3"></rect><rect class="bar" x="106.21138211382116" y="172.72500000000002" width="78.5040650406504" height="109.27499999999998" fill="#4E8CA3"></rect><rect class="bar" x="198.56910569105693" y="274.95" width="78.5040650406504" height="7.050000000000011" fill="#4E8CA3"></rect><rect class="bar" x="290.9268292682927" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#4E8CA3"></rect><rect class="bar" x="383.2845528455285" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#4E8CA3"></rect><rect class="bar" x="475.64227642276427" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#4E8CA3"></rect></g><text class="title" x="320" y="18" text-anchor="middle" fill="#D3D9D4">Events from one run of Hello.java (115 total)</text></svg></p><p class="otto-caption"><em>JDK 25, quick-start agent.properties and agent-logback-shaded.xml2, 2026-12-02.</em></p>
+<p class="otto-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, &quot;DejaVu Sans&quot;, sans-serif"><g transform="translate(56,30)"><g class="axis-x" transform="translate(0,282)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle"><path class="domain" stroke="#D8C9B8" d="M0.5,6V0.5H568.5V6"></path><g class="tick" opacity="1" transform="translate(53.10569105691059,0)"><line stroke="#D8C9B8" y2="6"></line><text fill="#6F6051" y="9" dy="0.71em">system.settings</text></g><g class="tick" opacity="1" transform="translate(145.46341463414637,0)"><line stroke="#D8C9B8" y2="6"></line><text fill="#6F6051" y="9" dy="0.71em">config.property</text></g><g class="tick" opacity="1" transform="translate(237.82113821138213,0)"><line stroke="#D8C9B8" y2="6"></line><text fill="#6F6051" y="9" dy="0.71em">io.fileio</text></g><g class="tick" opacity="1" transform="translate(330.1788617886179,0)"><line stroke="#D8C9B8" y2="6"></line><text fill="#6F6051" y="9" dy="0.71em">system.process</text></g><g class="tick" opacity="1" transform="translate(422.5365853658537,0)"><line stroke="#D8C9B8" y2="6"></line><text fill="#6F6051" y="9" dy="0.71em">system.lib</text></g><g class="tick" opacity="1" transform="translate(514.8943089430895,0)"><line stroke="#D8C9B8" y2="6"></line><text fill="#6F6051" y="9" dy="0.71em">monitor</text></g></g><g class="axis-y" fill="none" font-size="10" font-family="sans-serif" text-anchor="end"><path class="domain" stroke="#D8C9B8" d="M-6,282.5H0.5V0.5H-6"></path><g class="tick" opacity="1" transform="translate(0,282.5)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">0</text></g><g class="tick" opacity="1" transform="translate(0,247.25)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">10</text></g><g class="tick" opacity="1" transform="translate(0,212)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">20</text></g><g class="tick" opacity="1" transform="translate(0,176.75)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">30</text></g><g class="tick" opacity="1" transform="translate(0,141.5)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">40</text></g><g class="tick" opacity="1" transform="translate(0,106.25)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">50</text></g><g class="tick" opacity="1" transform="translate(0,71)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">60</text></g><g class="tick" opacity="1" transform="translate(0,35.75)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">70</text></g><g class="tick" opacity="1" transform="translate(0,0.5)"><line stroke="#D8C9B8" x2="-6"></line><text fill="#6F6051" x="-9" dy="0.32em">80</text></g></g><rect class="bar" x="13.853658536585385" y="3.5249999999999875" width="78.5040650406504" height="278.475" fill="#865D36"></rect><rect class="bar" x="106.21138211382116" y="172.72500000000002" width="78.5040650406504" height="109.27499999999998" fill="#865D36"></rect><rect class="bar" x="198.56910569105693" y="274.95" width="78.5040650406504" height="7.050000000000011" fill="#865D36"></rect><rect class="bar" x="290.9268292682927" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#865D36"></rect><rect class="bar" x="383.2845528455285" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#865D36"></rect><rect class="bar" x="475.64227642276427" y="278.475" width="78.5040650406504" height="3.5249999999999773" fill="#865D36"></rect></g><text class="title" x="320" y="18" text-anchor="middle" fill="#3E362E">Events from one run of Hello.java (115 total)</text></svg></p><p class="otto-caption"><em>JDK 25, quick-start agent.properties and agent-logback-shaded.xml2, 2026-12-02.</em></p>
 <p>The share shrinks in a long-running service, since the startup burst happens once per JVM. To keep it out of a terminal or a SIEM, set <code>org.jvmxray.events.config</code> and <code>org.jvmxray.events.system.settings</code> to <code>OFF</code> (see <a href="#turn-a-sensor-up-down-or-off">Turn a sensor up, down or off</a>).</p>
 <p>If the event files stay empty, check <code>agent-PLATFORM.log</code> and confirm that <code>logback.xml</code> came from <code>agent-logback-shaded.xml2</code>.</p>
 <h2 id="4-attach-to-your-application">4. Attach to your application</h2>
@@ -249,7 +223,7 @@ grep -h -E 'events.io.fileio|events.system.process' agent-IO-events.log agent-SY
 </ol>
 <p>Treat the event logs as sensitive. They contain file paths, command lines, user names, environment variable names and system properties.</p>
 <h2 id="turn-a-sensor-up-down-or-off">Turn a sensor up, down or off</h2>
-<table>
+<div class="otto-table"><table class="otto-fit" style="--otto-words: 30ch"><colgroup><col style="width: 22.8%"><col style="width: 77.2%"></colgroup>
 <thead>
 <tr>
 <th>To</th>
@@ -259,18 +233,18 @@ grep -h -E 'events.io.fileio|events.system.process' agent-IO-events.log agent-SY
 <tbody>
 <tr>
 <td>Remove a sensor and its overhead</td>
-<td>Comment out its <code>jvmxray.sensor.&lt;name&gt;</code> line in <code>agent.properties</code> and restart.</td>
+<td>Comment out its <code>jvmxray.<wbr>sensor.&lt;name&gt;</code> line in <code>agent.<wbr>properties</code> and restart.</td>
 </tr>
 <tr>
 <td>Keep it loaded but silence it</td>
-<td>Set its logger to <code>OFF</code> in <code>logback.xml</code>, for example <code>&lt;logger name="org.jvmxray.events.config" level="OFF" /&gt;</code>.</td>
+<td>Set its logger to <code>OFF</code> in <code>logback.xml</code>, for example <code>&lt;logger name="org.<wbr>jvmxray.<wbr>events.<wbr>config" level="OFF" /&gt;</code>.</td>
 </tr>
 <tr>
 <td>Get more detail</td>
 <td>Set the logger to <code>DEBUG</code>. HTTP adds request and response headers; uncaught exceptions add the full stack and JVM state.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="next-steps">Next steps</h2>
 <ul>
 <li><a href="architecture.html">architecture.md</a>: how the agent starts, what each sensor watches, Logback configurations for testing and deployment, centralized logging, and known gaps.</li>
